@@ -1,0 +1,15 @@
+{
+  "name": "Workshop Verisure",
+  "short_name": "Verisure",
+  "description": "Ferramentas e roteiro do Workshop Verisure (GQT · Canvas · Vendas · Storytelling).",
+  "lang": "pt-BR",
+  "start_url": "ferramentas.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1526",
+  "theme_color": "#132542",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

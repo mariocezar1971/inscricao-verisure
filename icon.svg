@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Workshop Verisure">
+  <defs>
+    <radialGradient id="bg" cx="80%" cy="12%" r="85%">
+      <stop offset="0" stop-color="#1C355C"/>
+      <stop offset="1" stop-color="#0B1526"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#E8A33D" stroke-width="20" opacity="0.28"/>
+  <path d="M166 262 l60 60 l126 -134" fill="none" stroke="#E8A33D" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
