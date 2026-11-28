@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recepção · Workshop Verisure</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B1526">
+<link rel="apple-touch-icon" href="icon.svg">
+<script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#0B1526; --bg2:#132542; --ink:#EAF0F8; --ink-2:#AFC0DA; --muted:#7E90AE; --line:rgba(255,255,255,.14);
+    --amber:#E8A33D; --amber-deep:#C7841F; --teal:#2C8C89; --blue:#3B6FB0; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:radial-gradient(1100px 600px at 82% -15%,rgba(232,163,61,.18),transparent 55%),radial-gradient(900px 600px at 10% 110%,rgba(44,140,137,.16),transparent 55%),linear-gradient(165deg,var(--bg2),var(--bg));
+    color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;line-height:1.4}
+  h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.03}
+  b,strong{color:#fff}
+
+  .wrap{position:fixed;inset:0;display:flex;flex-direction:column;padding:clamp(20px,3.2vw,48px)}
+  /* topo */
+  .top{display:flex;align-items:center;gap:16px}
+  .top .brand{display:flex;align-items:center;gap:14px}
+  .top .mk{width:clamp(44px,4vw,64px);height:clamp(44px,4vw,64px);border-radius:16px;background:rgba(232,163,61,.16);color:var(--amber);
+    display:grid;place-items:center;font-size:clamp(24px,2.6vw,36px);border:1px solid rgba(232,163,61,.35)}
+  .top .kick{font:700 clamp(11px,1.1vw,14px) "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+  .top .ev{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(18px,2vw,30px)}
+  .top .sp{flex:1}
+  .top .clock{font:700 clamp(30px,4.4vw,64px) "IBM Plex Mono",monospace;color:#fff;letter-spacing:1px}
+  .top .date{font:600 clamp(11px,1.1vw,15px) "IBM Plex Sans";color:var(--ink-2);text-align:right;text-transform:capitalize}
+
+  /* corpo: mensagens girando + coluna fixa */
+  .body{flex:1;display:grid;grid-template-columns:1.6fr .9fr;gap:clamp(18px,2.4vw,40px);align-items:stretch;margin-top:clamp(14px,2vw,26px);min-height:0}
+  @media (max-width:860px){ .body{grid-template-columns:1fr} .side{display:none} }
+
+  /* palco das mensagens */
+  .stage{position:relative;min-height:0}
+  .panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(14px);
+    transition:opacity .5s,transform .5s;pointer-events:none}
+  .panel.on{opacity:1;transform:none;pointer-events:auto}
+  .panel .big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(34px,6.4vw,86px);letter-spacing:-.01em;max-width:16ch}
+  .panel .big .hl{color:var(--amber)}
+  .panel .lead{font-size:clamp(17px,2.2vw,30px);color:var(--ink-2);margin-top:16px;max-width:26ch;font-weight:500}
+  .panel ol{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:clamp(10px,1.6vh,20px)}
+  .panel ol li{display:flex;align-items:center;gap:16px;font-size:clamp(18px,2.5vw,34px);font-weight:600}
+  .panel ol li .n{flex:none;width:clamp(34px,3.4vw,52px);height:clamp(34px,3.4vw,52px);border-radius:13px;background:rgba(44,140,137,.18);
+    color:var(--teal);display:grid;place-items:center;font:800 clamp(16px,1.7vw,24px) "IBM Plex Mono",monospace}
+  .panel .ag{display:flex;flex-direction:column;gap:clamp(6px,1vh,12px);margin-top:14px}
+  .panel .ag .r{display:flex;align-items:baseline;gap:16px;font-size:clamp(16px,2vw,28px)}
+  .panel .ag .r .t{font:700 clamp(15px,1.7vw,24px) "IBM Plex Mono",monospace;color:var(--amber);min-width:3.2em}
+  .panel .ag .r .n2{font-weight:600}
+
+  /* dots */
+  .dots{display:flex;gap:9px;margin-top:20px}
+  .dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .3s,width .3s;display:block}
+  .dots i.on{background:var(--amber);width:28px;border-radius:7px}
+
+  /* coluna fixa: QR + wifi */
+  .side{display:flex;flex-direction:column;gap:clamp(14px,1.8vw,22px);min-height:0}
+  .card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,1.8vw,26px);text-align:center}
+  .card .lab{font:700 clamp(11px,1.1vw,14px) "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+  .qrbox{background:#fff;border-radius:16px;padding:14px;display:inline-flex;justify-content:center;align-items:center;min-height:170px;min-width:170px}
+  .card .cap{margin-top:12px;font-size:clamp(14px,1.5vw,19px);color:var(--ink-2);font-weight:600}
+  .wifi .lab{color:var(--amber)}
+  .wifi .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .wifi .row:last-child{border-bottom:none}
+  .wifi .k{font-size:clamp(12px,1.2vw,15px);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .wifi .v{font:700 clamp(16px,1.9vw,26px) "IBM Plex Mono",monospace;color:#fff;word-break:break-all;text-align:right}
+
+  /* rodapé: contagem */
+  .foot{display:flex;align-items:center;gap:16px;margin-top:clamp(12px,1.6vw,22px);flex-wrap:wrap}
+  .foot .count{display:inline-flex;align-items:center;gap:12px;background:rgba(232,163,61,.14);border:1px solid rgba(232,163,61,.4);
+    border-radius:40px;padding:10px 20px;font-size:clamp(15px,1.8vw,24px);font-weight:700;color:#F0C274}
+  .foot .count b{color:#fff;font-family:"IBM Plex Mono",monospace}
+  .foot .sp{flex:1}
+  .foot .ctl{display:flex;gap:9px}
+  .foot .ctl button{appearance:none;cursor:pointer;height:44px;min-width:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(255,255,255,.08);color:var(--ink);font-size:18px}
+  .foot .ctl button:hover{background:rgba(255,255,255,.18)}
+  .foot.hide .ctl{opacity:0;pointer-events:none;transition:opacity .3s}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="mk">👋</div>
+      <div><div class="kick">Workshop Verisure · Credenciamento</div><div class="ev" id="ev">Seja bem-vindo(a)!</div></div>
+    </div>
+    <span class="sp"></span>
+    <div><div class="clock" id="clock">--:--</div><div class="date" id="date">—</div></div>
+  </div>
+
+  <div class="body">
+    <div class="stage" id="stage"></div>
+
+    <div class="side">
+      <div class="card">
+        <div class="lab">📲 Entre no app</div>
+        <div class="qrbox"><div id="qr"></div></div>
+        <div class="cap">Aponte a câmera para o <b>QR da sua mesa</b> — ou para este.</div>
+      </div>
+      <div class="card wifi" id="wifiCard">
+        <div class="lab">📶 Wi-Fi</div>
+        <div id="wifiBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot" id="foot">
+    <div class="count" id="count">A abertura começa às <b id="inicio">08:00</b></div>
+    <span class="sp"></span>
+    <div class="ctl">
+      <button id="muteBtn" title="Som de fundo">🔈</button>
+      <button id="fsBtn" title="Tela cheia">⛶</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function qp(k,d){ try{ var v=new URLSearchParams(location.search).get(k); return (v===null||v==="")?d:v; }catch(e){ return d; } }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+
+  /* ---- config via URL ---- */
+  var TITULO = qp("titulo","Workshop Verisure");
+  var INICIO = qp("inicio","08:00");                 // horário da abertura (HH:MM)
+  var WIFI   = qp("wifi","");                         // nome da rede
+  var SENHA  = qp("senha","");                        // senha do wi-fi
+  $("ev").textContent = "Bem-vindo(a) ao " + TITULO + "!";
+  $("inicio").textContent = INICIO;
+
+  /* ---- QR para o app (hub) ---- */
+  var PUB = "https://mariocezar1971.github.io/inscricao-verisure/";
+  function base(){ var local=(["localhost","127.0.0.1",""].indexOf(location.hostname)>=0||location.protocol==="file:"); return local?PUB:(location.origin+location.pathname.replace(/[^/]*$/,"")); }
+  var hubUrl = base()+"ferramentas.html";
+  try{ new QRCode($("qr"),{text:hubUrl,width:170,height:170,correctLevel:QRCode.CorrectLevel.M}); }
+  catch(e){ $("qr").textContent="(QR requer internet)"; $("qr").style.color="#333"; }
+
+  /* ---- Wi-Fi ---- */
+  if(WIFI){
+    $("wifiBody").innerHTML =
+      '<div class="row"><span class="k">Rede</span><span class="v">'+esc(WIFI)+'</span></div>' +
+      (SENHA ? '<div class="row"><span class="k">Senha</span><span class="v">'+esc(SENHA)+'</span></div>' : '');
+  } else {
+    $("wifiBody").innerHTML = '<div style="color:var(--ink-2);font-size:clamp(14px,1.6vw,20px);font-weight:600;padding:6px 0">Peça a senha na recepção 🙂</div>';
+  }
+
+  /* ---- painéis que giram ---- */
+  var PANELS = [
+    '<div class="big">Bem-vindo(a) ao <span class="hl">Workshop Verisure</span></div><div class="lead">Quatro competências, uma jornada: Qualidade · Projetos · Vendas · Storytelling.</div>',
+    '<div class="big">Vamos <span class="hl">começar bem</span></div><ol>'+
+      '<li><span class="n">1</span><span>Pegue seu <b>crachá colorido</b> — a cor é o seu grupo</span></li>'+
+      '<li><span class="n">2</span><span>Sente na <b>ilha da sua cor</b></span></li>'+
+      '<li><span class="n">3</span><span>Pegue um <b>café</b> ☕ e relaxe</span></li>'+
+      '<li><span class="n">4</span><span>Entre no app pelo <b>QR da mesa</b></span></li></ol>',
+    '<div class="big">Como vai ser <span class="hl">o dia</span></div><div class="ag">'+
+      '<div class="r"><span class="t">08:00</span><span class="n2">Abertura e contrato de convivência</span></div>'+
+      '<div class="r"><span class="t">08:30</span><span class="n2">Gestão da Qualidade Total</span></div>'+
+      '<div class="r"><span class="t">10:30</span><span class="n2">Project Model Canvas</span></div>'+
+      '<div class="r"><span class="t">13:15</span><span class="n2">Buyer Focusing Selling</span></div>'+
+      '<div class="r"><span class="t">15:20</span><span class="n2">Storytelling</span></div>'+
+      '<div class="r"><span class="t">17:05</span><span class="n2">Encerramento e plano de ação</span></div></div>',
+    '<div class="big">Hoje a gente <span class="hl">faz junto</span></div><div class="lead">Traga um <b>problema real</b> do seu dia a dia — ele vai virar projeto, virar venda e virar história ao longo do dia.</div>'
+  ];
+  var stage=$("stage");
+  stage.innerHTML = PANELS.map(function(h,i){ return '<div class="panel'+(i===0?' on':'')+'">'+h+'</div>'; }).join("") +
+    '<div class="dots" style="position:absolute;left:0;bottom:0">'+PANELS.map(function(_,i){return '<i'+(i===0?' class="on"':'')+'></i>';}).join("")+'</div>';
+  var panels=stage.querySelectorAll(".panel"), dots=stage.querySelectorAll(".dots i"), pi=0, swapping=false;
+  function go(n){ if(swapping)return; var old=pi; pi=(n+panels.length)%panels.length; if(pi===old)return;
+    swapping=true;
+    panels[old].classList.remove("on"); dots[old].classList.remove("on"); dots[pi].classList.add("on");
+    setTimeout(function(){ panels[pi].classList.add("on"); swapping=false; }, 380); }
+  var rot=setInterval(function(){ go(pi+1); }, 9000);
+
+  /* ---- relógio + contagem ---- */
+  var DIAS=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+  var MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  function pad(n){return String(n).padStart(2,"0");}
+  function tick(){
+    var d=new Date();
+    $("clock").textContent=pad(d.getHours())+":"+pad(d.getMinutes());
+    $("date").textContent=DIAS[d.getDay()]+", "+d.getDate()+" "+MES[d.getMonth()];
+    var pm=INICIO.split(":"); var alvo=parseInt(pm[0],10)*60+parseInt(pm[1],10); var agora=d.getHours()*60+d.getMinutes();
+    var falta=alvo-agora;
+    if(falta>1) $("count").innerHTML='A abertura começa às <b>'+INICIO+'</b> · faltam <b>'+falta+' min</b>';
+    else if(falta===1||falta===0) $("count").innerHTML='<b>Vamos começar!</b> Tomem seus lugares, por favor 🙂';
+    else $("count").innerHTML='<b>Bons trabalhos!</b> O workshop já começou.';
+  }
+  tick(); setInterval(tick,15000);
+
+  /* ---- tela cheia ---- */
+  $("fsBtn").addEventListener("click",function(){ var el=document.documentElement;
+    if(!document.fullscreenElement){ (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el); }
+    else{ (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document); } });
+
+  /* ---- música de fundo opcional (audio/recepcao.mp3) ---- */
+  var amb=new Audio("audio/recepcao.mp3"); amb.loop=true; amb.volume=0.2;
+  var want=false;
+  function setBtn(){ $("muteBtn").textContent = want ? "🔊" : "🔈"; }
+  $("muteBtn").addEventListener("click",function(e){ e.stopPropagation(); want=!want; if(want){ amb.play().catch(function(){ want=false; setBtn(); }); } else { try{amb.pause();}catch(_){} } setBtn(); });
+  setBtn();
+
+  /* ---- auto-ocultar os botões ---- */
+  var idle=null;
+  function wake(){ $("foot").classList.remove("hide"); clearTimeout(idle); idle=setTimeout(function(){ $("foot").classList.add("hide"); },4000); }
+  ["mousemove","keydown","touchstart"].forEach(function(ev){ document.addEventListener(ev,wake,{passive:true}); });
+  wake();
+})();
+</script>
+</body>
+</html>

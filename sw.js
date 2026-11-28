@@ -6,7 +6,7 @@ var CACHE = "verisure-v1";
 /* Páginas públicas do app (as locais — central/admin/painel — ficam de fora de propósito).
    O cache é resiliente: se algum arquivo faltar, o resto é guardado mesmo assim. */
 var CORE = [
-  "./", "index.html", "ferramentas.html", "roteiro.html", "fundamentacao.html", "inscricao.html",
+  "./", "index.html", "ferramentas.html", "roteiro.html", "fundamentacao.html", "recepcao.html", "inscricao.html",
   "ferramenta-pareto.html", "ferramenta-ishikawa.html", "ferramenta-5w1h.html", "ferramenta-folha.html",
   "ferramenta-controle.html", "ferramenta-brainstorming.html", "ferramenta-5s.html", "ferramenta-pmcanvas.html",
   "ferramenta-persona.html", "ferramenta-spin.html", "ferramenta-persuasao.html", "ferramenta-storytelling.html",
