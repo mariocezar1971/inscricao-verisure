@@ -58,6 +58,13 @@
   .debrief .dt{font:700 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);margin-bottom:6px}
   .debrief p{margin:5px 0;font-size:clamp(14px,1.7vw,19px);font-weight:600}
 
+  /* links/ferramentas da etapa */
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+  .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:700 clamp(12px,1.4vw,14px) system-ui;padding:7px 13px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink)}
+  .links a:hover{background:rgba(255,255,255,.18)}
+  .links a.fund{background:rgba(142,90,168,.2);border-color:rgba(142,90,168,.5);color:#DCBDEB}
+  .links a.din{background:rgba(44,140,137,.18);border-color:rgba(44,140,137,.45);color:#8FD3D0}
+
   /* coluna direita: avisos check + refazer */
   .side{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:16px}
   .side h3{font-size:16px;margin:0 0 10px}
@@ -160,6 +167,26 @@
     ]}
   };
 
+  /* ferramentas do app (rótulo + arquivo) e quais entram em cada etapa */
+  var TOOLS={
+    pareto:["Pareto","ferramenta-pareto.html"], ishikawa:["Ishikawa","ferramenta-ishikawa.html"],
+    "5w1h":["5W1H","ferramenta-5w1h.html"], folha:["Folha de Verificação","ferramenta-folha.html"],
+    controle:["Gráfico de Controle","ferramenta-controle.html"], brainstorming:["Brainstorming","ferramenta-brainstorming.html"],
+    "5s":["5S","ferramenta-5s.html"], pmcanvas:["Project Model Canvas","ferramenta-pmcanvas.html"],
+    persona:["Persona + Jornada","ferramenta-persona.html"], spin:["Perguntas SPIN","ferramenta-spin.html"],
+    persuasao:["6 Armas da Persuasão","ferramenta-persuasao.html"], storytelling:["Estrutura da História","ferramenta-storytelling.html"],
+    storyvideo:["🎬 Gravar vídeo","ferramenta-storytelling-video.html"],
+    lua:["Sobrevivência na Lua","ferramenta-lua.html"], rota:["Rota da Qualidade","ferramenta-rota.html"],
+    linha:["Linha de Produção","ferramenta-linha.html"], defeito:["Caça ao Defeito","ferramenta-defeito.html"], alvo:["Alvo do Processo","ferramenta-alvo.html"]
+  };
+  /* uma entrada por atividade, na mesma ordem dos cards (ponte não entra) */
+  var LINKS={
+    b1:[{fund:true},{tools:["ishikawa","pareto","folha","brainstorming"]},{tools:["5w1h","controle"]},{tools:["storyvideo"]},{tools:["linha","defeito","alvo","lua","rota"],din:true}],
+    b2:[{fund:true},{tools:["pmcanvas"]},{},{tools:["storyvideo"]},{tools:["rota","linha","lua"],din:true}],
+    b3:[{fund:true},{tools:["persona","spin","persuasao"]},{},{tools:["storyvideo"]},{tools:["persuasao","lua"],din:true}],
+    b4:[{fund:true},{tools:["storytelling"]},{tools:["storytelling"]},{tools:["storyvideo"]},{}]
+  };
+
   var BID=(qp("bloco","b1")).toLowerCase(); if(!BLOCOS[BID]) BID="b1";
   var B=BLOCOS[BID];
   document.documentElement.style.setProperty("--ac",B.cor);
@@ -177,12 +204,19 @@
       '<li><span class="k">Material</span><span class="v">'+a.material+'</span></li>'+
     '</ul>';
   }
+  function linksHTML(lk){
+    var items=[];
+    if(lk.fund) items.push('<a class="fund" href="fundamentacao.html?bloco='+BID+'" target="_blank" rel="noopener">🎞️ Abrir apresentação (datashow)</a>');
+    (lk.tools||[]).forEach(function(k){ var t=TOOLS[k]; if(t) items.push('<a class="'+(lk.din?"din":"")+'" href="'+t[1]+'" target="_blank" rel="noopener">'+(lk.din?"▶ ":"🔧 ")+t[0]+'</a>'); });
+    return items.length ? '<div class="links">'+items.join("")+'</div>' : '';
+  }
   function cardHTML(c,i){
     if(c.tipo==="ponte"){
       return '<section class="card ponte" data-i="'+i+'"><div class="kick">🌉 Ponte · '+esc(B.titulo)+'</div>'+
         '<div class="big">'+B.ponte+'</div><div class="hintp">Leia em voz alta (30 s) e siga para a 1ª atividade →</div></section>';
     }
     var a=c.a;
+    var links=linksHTML((LINKS[BID]||[])[i-1]||{});
     var flags=(a.refazer?'<span class="flag re">🔁 refazer após feedback</span>':'')+(a.plateia?'<span class="flag pl">👀 ficha de observação</span>':'');
     var avisos='<div class="side"><h3>🚦 Largada (anuncie e marque)</h3>'+
       '<label><input type="checkbox"> Disse <b>o quê</b> e <b>para quê</b></label>'+
@@ -197,6 +231,7 @@
     return '<section class="card ativ" data-i="'+i+'" data-min="'+a.m+'">'+
       '<div class="kick">'+esc(B.titulo)+'</div>'+
       '<div class="ahd"><h2>'+esc(a.n)+'</h2>'+flags+'</div>'+
+      links+
       '<div class="cols"><div>'+largaHTML(a)+
         '<div class="papeis">🎭 <b>Papéis:</b> '+a.papeis+'</div>'+debrief+
       '</div>'+avisos+'</div></section>';
