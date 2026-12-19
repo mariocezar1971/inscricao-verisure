@@ -207,13 +207,12 @@
       '<li><span class="k">Material</span><span class="v">'+a.material+'</span></li>'+
     '</ul>';
   }
-  var QRTOOLS={satisfacao:1,pareto:1};   /* estes mostram o QR do questionário em tela, para os participantes */
   function linksHTML(lk){
     var items=[];
     if(lk.fund) items.push('<a class="fund" href="fundamentacao.html?bloco='+BID+'" target="_blank" rel="noopener">🎞️ Abrir apresentação (datashow)</a>');
     (lk.tools||[]).forEach(function(k){ var t=TOOLS[k]; if(!t) return;
-      if(QRTOOLS[k]) items.push('<a class="qr" href="#" data-qr="1">📱 '+t[0]+'</a>');
-      else items.push('<a class="'+(lk.din?"din":"")+'" href="'+t[1]+'" target="_blank" rel="noopener">'+(lk.din?"▶ ":"🔧 ")+t[0]+'</a>');
+      /* toda ferramenta vira um QR em tela, para os participantes abrirem no celular */
+      items.push('<a class="qr" href="#" data-file="'+t[1]+'" data-label="'+t[0].replace(/"/g,"&quot;")+'">📱 '+t[0]+'</a>');
     });
     return items.length ? '<div class="links">'+items.join("")+'</div>' : '';
   }
@@ -247,7 +246,7 @@
   var stage=$("stage");
   stage.innerHTML=CARDS.map(cardHTML).join("");
   var cards=stage.querySelectorAll(".card"), N=cards.length, cur=0;
-  stage.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[data-qr]'); if(a){ e.preventDefault(); showQuestionarioQR(); } });
+  stage.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[data-file]'); if(a){ e.preventDefault(); toolQR(a.getAttribute('data-file'),a.getAttribute('data-label')); } });
 
   /* ---------- cronômetro ---------- */
   var dur=0,left=0,running=false,iv=null,beep2=false,beep0=false;
@@ -294,18 +293,21 @@
     else if(e.key===" "){ e.preventDefault(); if(CARDS[cur].tipo==="ativ") tStart(); }
   });
 
-  /* ---------- overlays: contrato + energizador ---------- */
+  /* ---------- overlays: contrato + energizador + QR das ferramentas ---------- */
   function openOv(html){ $("ovbody").innerHTML=html; $("ov").classList.add("on"); }
   function closeOv(){ $("ov").classList.remove("on"); }
   function base(){ var local=(["localhost","127.0.0.1",""].indexOf(location.hostname)>=0||location.protocol==="file:"); return local?"https://mariocezar1971.github.io/inscricao-verisure/":(location.origin+location.pathname.replace(/[^/]*$/,"")); }
-  function showQuestionarioQR(){
-    var url=base()+"questionario-satisfacao.html?qr=1";
-    openOv('<h3>📋 Questionário de Satisfação</h3>'+
-      '<p>Os participantes escaneiam e respondem no celular — as respostas montam o Pareto.</p>'+
+  function toolQR(file,label){
+    var url=base()+file; var qurl=url+(url.indexOf("?")>=0?"&":"?")+"qr=1";
+    var extra=(file.indexOf("questionario-satisfacao")>=0)
+      ? '<p style="text-align:center;margin:12px 0 0"><a href="questionario-satisfacao.html?modo=resultado" target="_blank" rel="noopener" style="color:var(--ac);font-weight:700">Ver o Pareto ao vivo →</a></p>'
+      : '<p style="text-align:center;margin:12px 0 0"><a href="'+file+'" target="_blank" rel="noopener" style="color:var(--ac);font-weight:700">Abrir no telão →</a></p>';
+    openOv('<h3>📱 '+esc(label||"Ferramenta")+'</h3>'+
+      '<p>Os participantes apontam a câmera e abrem no celular.</p>'+
       '<div style="display:flex;justify-content:center;margin:14px 0"><div id="cQR" style="background:#fff;padding:12px;border-radius:12px;line-height:0"></div></div>'+
-      '<div style="font:10px ui-monospace,monospace;color:var(--muted);word-break:break-all;text-align:center">'+url+'</div>'+
-      '<p style="text-align:center;margin:12px 0 0"><a href="questionario-satisfacao.html?modo=resultado" target="_blank" rel="noopener" style="color:var(--ac);font-weight:700">Ver o Pareto ao vivo →</a></p>');
-    var h=$("cQR"); if(h){ try{ new QRCode(h,{text:url,width:220,height:220,correctLevel:QRCode.CorrectLevel.M}); }catch(e){ h.style.padding="16px"; h.style.color="#333"; h.textContent="(o QR aparece com internet na 1ª vez)"; } }
+      '<div style="font:10px ui-monospace,monospace;color:var(--muted);word-break:break-all;text-align:center">'+qurl+'</div>'+
+      extra);
+    var h=$("cQR"); if(h){ try{ new QRCode(h,{text:qurl,width:220,height:220,correctLevel:QRCode.CorrectLevel.M}); }catch(e){ h.style.padding="16px"; h.style.color="#333"; h.textContent="(o QR aparece com internet na 1ª vez)"; } }
   }
   $("ovx").addEventListener("click",closeOv);
   $("ov").addEventListener("click",function(e){ if(e.target===$("ov")) closeOv(); });
