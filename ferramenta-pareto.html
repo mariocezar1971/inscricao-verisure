@@ -129,6 +129,7 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
         <div class="actions">
           <button class="btn primary" id="salvar">Salvar</button>
           <button class="btn ghost sm" id="carregar">Carregar</button>
+          <button class="btn ghost sm" id="importar" title="Puxar as respostas do questionário de satisfação">📥 Importar respostas</button>
           <button class="btn ghost sm" id="png">Baixar PNG</button>
           <button class="btn ghost sm" id="imprimir">Imprimir / PDF</button>
           <button class="btn ghost sm" id="limpar">Limpar</button>
@@ -148,6 +149,7 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
 
 <script>
   const API = "https://ssolrvckfnchrwpnvegb.supabase.co/functions/v1/trabalhos-verisure";
+  const MURAL = "https://ssolrvckfnchrwpnvegb.supabase.co/functions/v1/mural-verisure";
   const FERRAMENTA = "pareto";
   const $ = (id)=>document.getElementById(id);
   const GKEY = "verisure_grupo";
@@ -281,11 +283,25 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
     const a=document.createElement("a"); a.href=$("chart").toDataURL("image/png");
     a.download=("pareto_"+($("grupo").value.trim()||"grupo")+".png").replace(/\s+/g,"_"); a.click();
   }
+  async function importar(){
+    status("importando respostas…");
+    try{
+      const r=await fetch(MURAL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"tally",tipo:"satisfacao"})});
+      const o=await r.json().catch(()=>({ok:false}));
+      if(o && o.ok && o.counts){
+        const entries=Object.keys(o.counts).map(k=>({item:k,freq:o.counts[k]})).sort((a,b)=>b.freq-a.freq);
+        if(!entries.length){ status("sem respostas ainda", false); return; }
+        DATA=entries.map(e=>({item:e.item,freq:String(e.freq)})); renderRows(); draw();
+        status((o.respondentes||0)+" respostas ✓");
+      } else status("erro ao importar", false);
+    }catch(e){ status("falha de rede", false); }
+  }
 
   $("add").addEventListener("click",()=>addRow());
   $("exemplo").addEventListener("click",()=>{ DATA=EXEMPLO.map(([item,freq])=>({item,freq})); renderRows(); draw(); });
   $("salvar").addEventListener("click",salvar);
   $("carregar").addEventListener("click",carregar);
+  $("importar").addEventListener("click",importar);
   $("png").addEventListener("click",baixarPNG);
   $("imprimir").addEventListener("click",()=>window.print());
   $("limpar").addEventListener("click",()=>{ if(confirm("Limpar todos os itens?")){ DATA=[]; renderRows(); draw(); } });

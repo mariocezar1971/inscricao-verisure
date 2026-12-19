@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questionário de Satisfação · Verisure</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#132542">
+<link rel="apple-touch-icon" href="icon.svg">
+<script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#0E1729; --ink-2:#33415A; --muted:#647089; --paper:#F4F6FA; --card:#FFFFFF; --line:#E4E9F1;
+    --navy:#132542; --amber:#E8A33D; --amber-deep:#C7841F; --teal:#2C8C89; --red:#C0392B; --green:#4E9A51;
+    --shadow:0 12px 34px -20px rgba(13,30,60,.5); }
+  @media (prefers-color-scheme: dark){ :root{ --ink:#E9EEF6; --ink-2:#B9C5D8; --muted:#8598B2; --paper:#0A111E; --card:#131E33; --line:#233248; --navy:#0E1B30; } }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+  h1,h2{font-family:"Bricolage Grotesque",sans-serif;margin:0}
+  a{color:var(--amber-deep)}
+  .brand{display:flex;align-items:center;gap:12px;margin:10px 0 6px}
+  .brand .mk{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:22px;background:rgba(232,163,61,.15);color:var(--amber-deep)}
+  .brand h1{font-size:20px}
+  .sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin:14px 0}
+  .q{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  label.opt{display:flex;gap:11px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;margin:8px 0;cursor:pointer;font-size:15px;transition:border-color .12s,background .12s}
+  label.opt:hover{border-color:var(--amber)}
+  label.opt.on{border-color:var(--teal);background:rgba(44,140,137,.08)}
+  label.opt input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--teal)}
+  label.fld{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:block;margin:14px 0 5px}
+  input[type=text]{width:100%;font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px}
+  input[type=text]:focus{outline:none;border-color:var(--amber)}
+  .btn{width:100%;border:none;cursor:pointer;font:inherit;font-weight:800;font-size:16px;border-radius:12px;padding:14px;margin-top:14px;background:linear-gradient(180deg,var(--amber),var(--amber-deep));color:#20160A}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .status{font-size:14px;font-weight:600;min-height:20px;margin-top:10px;text-align:center}
+  .ok{color:var(--green)} .err{color:var(--red)}
+  .done{text-align:center;padding:10px 0}.done .big{font-size:46px;line-height:1}
+  .note{background:rgba(44,140,137,.09);border:1px solid rgba(44,140,137,.25);border-radius:12px;padding:11px 13px;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+  .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:4px;gap:4px;margin:4px 0 2px}
+  .seg button{appearance:none;border:none;background:transparent;cursor:pointer;font:700 13.5px system-ui;color:var(--ink-2);border-radius:8px;padding:8px 14px}
+  .seg button.on{background:var(--navy);color:#EAF0F8}
+  /* resultado */
+  .rowbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .rbtn{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer;font:700 13px system-ui;border-radius:10px;padding:9px 12px}
+  .rbtn.primary{background:linear-gradient(180deg,var(--amber),var(--amber-deep));color:#20160A;border:none}
+  .rbtn.danger{color:var(--red);border-color:rgba(192,57,43,.4)}
+  canvas{width:100%;height:auto;display:block;margin-top:8px}
+  .insight{margin-top:10px;font-size:13.5px;color:var(--ink-2);background:rgba(44,140,137,.08);border:1px solid rgba(44,140,137,.25);border-radius:10px;padding:10px 12px}
+  .insight b{color:var(--teal)}
+  .qrbox{text-align:center;margin-top:6px}
+  .qrbox #qrimg{display:flex;justify-content:center;min-height:180px}
+  .qrbox .u{font:10px ui-monospace,monospace;color:var(--muted);word-break:break-all;margin-top:6px}
+  .meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:4px}
+  .meta b{color:var(--ink);font-size:15px}
+</style>
+</head>
+<body>
+<div class="vz-nav noprint" style="position:sticky;top:0;z-index:55;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:9px 12px;background:#0B1526;box-shadow:0 2px 10px rgba(0,0,0,.25)"><a href="ferramentas.html" style="color:#EAF0F8;text-decoration:none;font:700 13.5px system-ui,sans-serif;border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:9px 13px;white-space:nowrap">🏠 Hub</a><a href="roteiro.html" style="color:#EAF0F8;text-decoration:none;font:700 13.5px system-ui,sans-serif;border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:9px 13px;white-space:nowrap">📋 Roteiro</a><a href="ferramenta-pareto.html" style="color:#EAF0F8;text-decoration:none;font:700 13.5px system-ui,sans-serif;border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:9px 13px;white-space:nowrap">▦ Pareto</a><span style="flex:1"></span></div>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="mk">📋</div>
+    <div><h1>Questionário de Satisfação</h1><p class="sub">Atendimento Verisure — a voz do cliente vira o Pareto</p></div>
+  </div>
+
+  <div class="seg noprint" id="seg" hidden>
+    <button id="tabResp" class="on">✍️ Responder</button>
+    <button id="tabRes">📊 Resultado (Pareto)</button>
+  </div>
+
+  <!-- ============ RESPONDER ============ -->
+  <div id="modoResp">
+    <div class="card" id="form">
+      <p class="q">O que mais te incomodou no atendimento?</p>
+      <p class="hint">Marque <b>tudo</b> o que você já enfrentou (pode marcar vários).</p>
+      <div id="opts"></div>
+
+      <label class="fld" for="nome">Seu nome <span style="text-transform:none;font-weight:500">(opcional)</span></label>
+      <input type="text" id="nome" placeholder="Pode deixar em branco" autocomplete="name">
+
+      <button class="btn" id="btn">Enviar resposta</button>
+      <p class="status" id="status"></p>
+    </div>
+
+    <div class="card" id="pronto" style="display:none">
+      <div class="done">
+        <div class="big">💛</div>
+        <h2>Obrigado!</h2>
+        <p id="prontoMsg" style="color:var(--ink-2);margin:4px 0 0"></p>
+        <button class="rbtn" id="denovo" style="margin-top:12px">Responder novamente</button>
+      </div>
+    </div>
+
+    <div class="note">🔒 Anônimo por padrão — o nome é opcional. As respostas somam no gráfico de Pareto para priorizarmos os <b>poucos vitais</b>.</div>
+  </div>
+
+  <!-- ============ RESULTADO ============ -->
+  <div id="modoRes" style="display:none">
+    <div class="card">
+      <div class="meta"><span>Respostas: <b id="nResp">0</b></span><span>Marcações: <b id="nMarcas">0</b></span></div>
+      <canvas id="chart" width="760" height="430"></canvas>
+      <div class="insight" id="insight">Sem respostas ainda. Peça para o grupo escanear o QR e responder.</div>
+      <div class="rowbtns">
+        <button class="rbtn primary" id="atualizar">↻ Atualizar</button>
+        <button class="rbtn" id="png">Baixar PNG</button>
+        <a class="rbtn" id="abrirPareto" href="ferramenta-pareto.html" style="text-decoration:none">Abrir no Pareto completo</a>
+        <button class="rbtn danger" id="limpar">Limpar respostas</button>
+      </div>
+      <p class="hint" style="margin-top:8px">Atualiza sozinho a cada 15 s enquanto esta tela estiver aberta.</p>
+    </div>
+
+    <div class="card qrbox">
+      <p class="q" style="font-size:16px">📷 Para os participantes responderem</p>
+      <p class="hint">Projete este QR — cada pessoa aponta a câmera e responde no celular.</p>
+      <div id="qrimg"></div>
+      <div class="u" id="qrurl"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>(function(){
+  var API="https://ssolrvckfnchrwpnvegb.supabase.co/functions/v1/mural-verisure";
+  var PUB="https://mariocezar1971.github.io/inscricao-verisure/";
+  var NKEY="verisure_nome", GKEY="verisure_grupo", DONE="verisure_satisf_ok", TKEY="verisure_admin_token";
+  var FATORES=[
+    "Demora no atendimento / resposta",
+    "Dificuldade de falar com alguém",
+    "Erro de cadastro / dados errados",
+    "Atraso ou falta do técnico na visita",
+    "Equipamento com defeito / falta de peça",
+    "Problema não resolvido na 1ª vez",
+    "Falso alarme / alarme falhou",
+    "Cobrança indevida / fatura errada",
+    "Outros"
+  ];
+  function $(id){return document.getElementById(id);}
+  function ls(k){ try{return localStorage.getItem(k)||"";}catch(e){return"";} }
+  function lss(k,v){ try{localStorage.setItem(k,v);}catch(e){} }
+  function lsd(k){ try{localStorage.removeItem(k);}catch(e){} }
+  function qp(k){ try{return new URLSearchParams(location.search).get(k)||"";}catch(e){return"";} }
+  var isQR=(qp("qr")==="1");
+  if(isQR){ document.querySelectorAll(".vz-nav").forEach(function(n){n.style.display="none"}); }
+
+  /* ---------- responder ---------- */
+  $("opts").innerHTML=FATORES.map(function(f,i){
+    return '<label class="opt"><input type="checkbox" value="'+f.replace(/"/g,"&quot;")+'" data-i="'+i+'"><span>'+f+'</span></label>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("#opts .opt"),function(l){
+    var cb=l.querySelector("input");
+    cb.addEventListener("change",function(){ l.classList.toggle("on",cb.checked); });
+  });
+  $("nome").value=ls(NKEY);
+  $("nome").addEventListener("input",function(){ var v=$("nome").value.trim(); if(v) lss(NKEY,v); });
+
+  function showDone(msg){ $("form").style.display="none"; $("pronto").style.display="block"; $("prontoMsg").innerHTML=msg; }
+  if(ls(DONE)==="1"){ showDone("Você já respondeu neste aparelho. 👍"); }
+  $("denovo").addEventListener("click",function(){ lsd(DONE); $("pronto").style.display="none"; $("form").style.display="block";
+    Array.prototype.forEach.call(document.querySelectorAll("#opts input"),function(c){c.checked=false;c.closest(".opt").classList.remove("on");}); });
+
+  $("btn").addEventListener("click",async function(){
+    var marcados=Array.prototype.slice.call(document.querySelectorAll("#opts input:checked")).map(function(c){return c.value;});
+    if(!marcados.length){ $("status").textContent="Marque ao menos um item."; $("status").className="status err"; return; }
+    $("btn").disabled=true; $("status").textContent="Enviando…"; $("status").className="status";
+    try{
+      var r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},
+        body:JSON.stringify({action:"add",tipo:"satisfacao",nome:$("nome").value.trim(),grupo:ls(GKEY),conteudo:marcados.join("|")})});
+      var o=await r.json().catch(function(){return{ok:false};});
+      if(o&&o.ok){ lss(DONE,"1"); showDone("Resposta registrada. Obrigado por ajudar a melhorar o atendimento! 💛"); }
+      else { $("status").textContent="Não deu para enviar ("+((o&&o.message)||r.status)+"). Tente de novo."; $("status").className="status err"; $("btn").disabled=false; }
+    }catch(e){ $("status").textContent="Falha de rede. Verifique a conexão e tente de novo."; $("status").className="status err"; $("btn").disabled=false; }
+  });
+
+  /* ---------- resultado / Pareto ---------- */
+  var ITENS=[], autoIv=null;
+  function base(){ var local=(["localhost","127.0.0.1",""].indexOf(location.hostname)>=0||location.protocol==="file:"); return local?PUB:(location.origin+location.pathname.replace(/[^/]*$/,"")); }
+  function roundRect(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  function draw(){
+    var c=$("chart"), ctx=c.getContext("2d");
+    var cssW=c.clientWidth||760, W=760, H=430, dpr=window.devicePixelRatio||1;
+    c.width=W*dpr; c.height=H*dpr; c.style.height=(H*(cssW/W))+"px"; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var st=getComputedStyle(document.body);
+    var col={ink:st.getPropertyValue('--ink'),muted:st.getPropertyValue('--muted'),line:st.getPropertyValue('--line'),
+             amber:st.getPropertyValue('--amber-deep')||'#C7841F',teal:st.getPropertyValue('--teal')||'#2C8C89',navy:st.getPropertyValue('--navy')||'#132542'};
+    var items=ITENS.map(function(r){return{item:(r.item||'').trim(),freq:parseFloat(r.freq)||0};}).filter(function(r){return r.freq>0;});
+    items.sort(function(a,b){return b.freq-a.freq;});
+    var total=items.reduce(function(s,r){return s+r.freq;},0);
+    var padL=46,padR=46,padT=22,padB=70,plotW=W-padL-padR,plotH=H-padT-padB;
+    ctx.strokeStyle=col.line; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,padT+plotH); ctx.lineTo(padL+plotW,padT+plotH); ctx.stroke();
+    if(!items.length||!total){ ctx.fillStyle=col.muted; ctx.font='14px "IBM Plex Sans"'; ctx.textAlign='center'; ctx.fillText("Sem respostas ainda.",W/2,H/2); return; }
+    var maxFreq=Math.max.apply(null,items.map(function(r){return r.freq;}));
+    ctx.textAlign='right'; ctx.fillStyle=col.muted; ctx.font='11px "IBM Plex Mono"';
+    for(var p=0;p<=100;p+=25){ var y=padT+plotH-(p/100)*plotH; ctx.fillText(p+"%",padL+plotW+40,y+3);
+      ctx.strokeStyle=col.line; ctx.globalAlpha=.5; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+plotW,y); ctx.stroke(); ctx.globalAlpha=1; }
+    for(var k=0;k<=4;k++){ var val=Math.round(maxFreq*k/4); var yy=padT+plotH-(val/maxFreq)*plotH; ctx.fillText(String(val),padL-6,yy+3); }
+    var n=items.length,gap=10,bw=Math.max(8,(plotW-gap*n)/n),cum=0,linePts=[];
+    var y80=padT+plotH-0.8*plotH;
+    ctx.strokeStyle=col.muted; ctx.setLineDash([5,4]); ctx.globalAlpha=.8; ctx.beginPath(); ctx.moveTo(padL,y80); ctx.lineTo(padL+plotW,y80); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+    ctx.fillStyle=col.muted; ctx.textAlign='left'; ctx.font='10px "IBM Plex Mono"'; ctx.fillText("80%",padL+2,y80-4);
+    var vitais=0,passou80=false;
+    items.forEach(function(r,i){
+      var x=padL+gap/2+i*(bw+gap),h=(r.freq/maxFreq)*plotH,y=padT+plotH-h;
+      cum+=r.freq; var pct=cum/total*100;
+      if(!passou80){ vitais++; if(pct>=80) passou80=true; }
+      ctx.fillStyle=(i<vitais)?col.teal:col.amber; roundRect(ctx,x,y,bw,h,4); ctx.fill();
+      ctx.fillStyle=col.ink; ctx.font='11px "IBM Plex Sans"'; ctx.textAlign='center'; ctx.fillText(String(r.freq),x+bw/2,y-5);
+      ctx.save(); ctx.translate(x+bw/2,padT+plotH+8); ctx.rotate(-Math.PI/9); ctx.textAlign='right'; ctx.fillStyle=col.muted; ctx.font='10px "IBM Plex Sans"';
+      ctx.fillText(r.item.length>18?r.item.slice(0,17)+"…":r.item,0,0); ctx.restore();
+      linePts.push({x:x+bw/2,y:padT+plotH-(pct/100)*plotH});
+    });
+    ctx.strokeStyle=col.navy; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(padL,padT+plotH); linePts.forEach(function(pt){ctx.lineTo(pt.x,pt.y);}); ctx.stroke();
+    ctx.fillStyle=col.navy; linePts.forEach(function(pt){ ctx.beginPath(); ctx.arc(pt.x,pt.y,3.2,0,7); ctx.fill(); });
+    var vitalItens=items.slice(0,vitais).map(function(r){return r.item;}).filter(Boolean);
+    var pctVitais=Math.round(items.slice(0,vitais).reduce(function(s,r){return s+r.freq;},0)/total*100);
+    $("insight").innerHTML='<b>Poucos vitais:</b> '+vitais+' de '+n+' itens ('+vitalItens.join(", ")+') respondem por <b>'+pctVitais+'%</b> das queixas. Ataque estes primeiro.';
+  }
+  async function carregar(){
+    try{
+      var r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"tally",tipo:"satisfacao"})});
+      var o=await r.json().catch(function(){return{ok:false};});
+      if(o&&o.ok&&o.counts){
+        ITENS=Object.keys(o.counts).map(function(kk){return{item:kk,freq:o.counts[kk]};}).sort(function(a,b){return b.freq-a.freq;});
+        $("nResp").textContent=o.respondentes||0; $("nMarcas").textContent=o.marcas||0;
+        if(!ITENS.length) $("insight").textContent="Sem respostas ainda. Peça para o grupo escanear o QR e responder.";
+        draw();
+      }
+    }catch(e){}
+  }
+  function baixarPNG(){ var a=document.createElement("a"); a.href=$("chart").toDataURL("image/png"); a.download="pareto_satisfacao.png"; a.click(); }
+  async function limpar(){
+    var tok=ls(TKEY)||prompt("Token do facilitador para apagar TODAS as respostas do questionário:")||"";
+    if(!tok) return;
+    if(!confirm("Apagar TODAS as respostas do questionário de satisfação? Isso não pode ser desfeito.")) return;
+    try{
+      var r=await fetch(API,{method:"POST",headers:{"content-type":"application/json","x-admin-token":tok},body:JSON.stringify({action:"clear",tipo:"satisfacao"})});
+      var o=await r.json().catch(function(){return{ok:false};});
+      if(o&&o.ok){ lss(TKEY,tok); ITENS=[]; $("nResp").textContent="0"; $("nMarcas").textContent="0"; $("insight").textContent="Respostas apagadas. Pronto para começar."; draw(); }
+      else { alert("Não foi possível apagar ("+((o&&o.error)||r.status)+"). Verifique o token."); }
+    }catch(e){ alert("Falha de rede ao apagar."); }
+  }
+  function buildQR(){
+    var url=base()+"questionario-satisfacao.html?qr=1";
+    $("qrurl").textContent=url; $("qrimg").innerHTML="";
+    try{ new QRCode($("qrimg"),{text:url,width:190,height:190,correctLevel:QRCode.CorrectLevel.M}); }catch(e){ $("qrimg").textContent="(QR requer internet na 1ª vez)"; }
+  }
+  $("atualizar").addEventListener("click",carregar);
+  $("png").addEventListener("click",baixarPNG);
+  $("limpar").addEventListener("click",limpar);
+  window.addEventListener("resize",function(){ if($("modoRes").style.display!=="none") draw(); });
+
+  /* ---------- alternância de modo ---------- */
+  function setModo(m){
+    var res=(m==="resultado");
+    $("modoResp").style.display=res?"none":"block";
+    $("modoRes").style.display=res?"block":"none";
+    $("tabResp").classList.toggle("on",!res); $("tabRes").classList.toggle("on",res);
+    if(res){ buildQR(); carregar(); if(!autoIv) autoIv=setInterval(carregar,15000); }
+    else { if(autoIv){ clearInterval(autoIv); autoIv=null; } }
+  }
+  $("tabResp").addEventListener("click",function(){ setModo("responder"); });
+  $("tabRes").addEventListener("click",function(){ setModo("resultado"); });
+  if(!isQR) $("seg").hidden=false;           // só o facilitador vê as abas
+  setModo((!isQR && qp("modo")==="resultado") ? "resultado" : "responder");
+})();</script>
+</body>
+</html>
