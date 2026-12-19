@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Condução · Workshop Verisure</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#132542">
+<link rel="apple-touch-icon" href="icon.svg">
+<script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#0E1729; --ink-2:#33415A; --muted:#647089; --paper:#F4F6FA; --card:#FFFFFF; --line:#E4E9F1;
+    --navy:#132542; --navy-2:#0B1526; --amber:#E8A33D; --amber-deep:#C7841F; --teal:#2C8C89; --red:#C0392B; --green:#4E9A51; --blue:#3B6FB0; --violet:#8E5AA8;
+    --shadow:0 16px 40px -22px rgba(15,23,41,.35); }
+  @media (prefers-color-scheme: dark){ :root{ --ink:#E9EEF6; --ink-2:#B9C5D8; --muted:#8598B2; --paper:#0A111E; --card:#131E33; --line:#233248; --navy:#0E1B30; } }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  a{color:var(--amber-deep)}
+  .hero{background:radial-gradient(700px 300px at 85% -20%,rgba(142,90,168,.22),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy-2));color:#EAF0F8}
+  .wrap{max-width:1000px;margin:0 auto;padding:22px 20px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+  h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(22px,4vw,30px);margin:0}
+  .hero p{color:#C5D2E4;margin:10px 0 0;font-size:14px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tbtn{cursor:pointer;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#EAF0F8;border-radius:9px;padding:8px 12px;font:700 13px system-ui,sans-serif;text-decoration:none}
+  .tbtn.amber{background:var(--amber);color:#20160A;border-color:transparent}
+
+  h2.sec{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;margin:30px 0 12px}
+  .lead{color:var(--ink-2);font-size:14px;margin:-4px 0 14px}
+
+  /* princípios */
+  .princ{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+  .pc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:12px;box-shadow:var(--shadow);padding:13px 15px}
+  .pc .nb{font:800 12px "IBM Plex Mono",monospace;color:var(--violet)}
+  .pc h3{font-family:"Bricolage Grotesque",sans-serif;font-size:15.5px;margin:3px 0 5px}
+  .pc p{margin:0;font-size:13px;color:var(--ink-2)}
+
+  /* kit cards */
+  .kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .rolecard{border:2px dashed var(--line);border-radius:14px;padding:14px;background:var(--card)}
+  .rolecard .ic{font-size:26px} .rolecard b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:16px;margin:4px 0 4px}
+  .rolecard p{margin:0;font-size:12.5px;color:var(--ink-2)}
+  .sheet,.debrief{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px}
+  .sheet h3,.debrief h3{font-family:"Bricolage Grotesque",sans-serif;margin:0 0 8px;font-size:16px}
+  .sheet ol{margin:0;padding-left:20px} .sheet li{margin:7px 0;font-size:13.5px}
+  .sheet .lineblank{display:block;border-bottom:1px solid var(--line);height:20px;margin-top:4px}
+  .debrief .q{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;margin:9px 0}
+  .debrief .q .e{font-size:20px}
+
+  /* blocos */
+  details.blk{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--bc,var(--teal));border-radius:12px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+  details.blk>summary{cursor:pointer;list-style:none;padding:13px 16px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px}
+  details.blk>summary::-webkit-details-marker{display:none}
+  details.blk>summary::before{content:"▸";color:var(--bc,var(--teal));font-size:14px}
+  details.blk[open]>summary::before{content:"▾"}
+  .blk .bd{padding:0 16px 16px}
+  .ponte{background:rgba(232,163,61,.1);border:1px solid rgba(232,163,61,.3);border-radius:10px;padding:10px 13px;font-size:13.5px;color:var(--ink-2);margin:4px 0 14px}
+  .ponte b{color:var(--amber-deep)}
+  .ativ{border-top:1px dashed var(--line);padding:12px 0}
+  .ativ .ah{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .ativ .ah b{font-size:14.5px} .ativ .ah .tm{font:700 11.5px "IBM Plex Mono",monospace;color:var(--teal);background:rgba(44,140,137,.12);border-radius:20px;padding:2px 9px}
+  .ativ .ah .flag{font:700 10.5px "IBM Plex Mono",monospace;color:var(--violet);background:rgba(142,90,168,.12);border-radius:20px;padding:2px 9px}
+  .larg{list-style:none;margin:9px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 16px}
+  .larg li{font-size:12.8px;color:var(--ink-2);display:flex;gap:7px;align-items:flex-start;padding:2px 0}
+  .larg li .k{font:700 10px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);min-width:66px;flex:none;margin-top:2px}
+  .chkline{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12.5px;color:var(--muted)}
+  .chkline label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+
+  /* energizador */
+  .ener{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px}
+  #enOut{margin-top:10px;font-size:14px;min-height:40px}
+  #enOut b{font-family:"Bricolage Grotesque",sans-serif}
+  .btn{appearance:none;border:none;cursor:pointer;font:inherit;font-weight:800;font-size:14px;border-radius:10px;padding:10px 16px;background:linear-gradient(180deg,var(--amber),var(--amber-deep));color:#20160A}
+
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin:26px 0 10px}
+
+  @media print{
+    .hero{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .toolbar,.noprint{display:none!important}
+    details.blk{box-shadow:none} details.blk[open] .bd{display:block}
+    .pc,.sheet,.debrief,.ener,.rolecard{box-shadow:none;break-inside:avoid}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <p class="eyebrow">Workshop Verisure · Facilitação</p>
+  <h1>Guia de Condução</h1>
+  <p>Como conduzir o roteiro no dia — largada, debrief, pontes e o kit do facilitador. 9 princípios prontos para usar e imprimir.</p>
+  <div class="toolbar">
+    <a class="tbtn" href="roteiro.html">↩ Roteiro</a>
+    <button class="tbtn amber" id="prtBtn" type="button">🖨 Imprimir o kit</button>
+    <button class="tbtn" id="openAll" type="button">▾ Abrir todos os blocos</button>
+    <button class="tbtn" id="clrBtn" type="button">↺ Limpar marcações</button>
+  </div>
+</div></div>
+
+<div class="wrap">
+
+  <h2 class="sec">Os 9 princípios de condução</h2>
+  <p class="lead">Referência rápida para ter ao lado durante o dia.</p>
+  <div class="princ">
+    <div class="pc"><div class="nb">01</div><h3>🚦 Largada em 60 s</h3><p>Antes de soltar os grupos, diga sempre os 5 avisos: <b>o quê · para quê · passos · papéis · tempo</b> (e o material na mesa). Grupo que começa confuso perde 10 min.</p></div>
+    <div class="pc"><div class="nb">02</div><h3>🧺 Debrief ao fechar</h3><p>Toda atividade termina com 3 perguntas (3–5 min): <b>O que descobrimos? Como nos sentimos? O que levo para segunda?</b> É aqui que a vivência vira aprendizado.</p></div>
+    <div class="pc"><div class="nb">03</div><h3>🔁 Fazer → feedback → refazer</h3><p>Nas simulações (pitch, role-play, história), dê uma <b>2ª tentativa curta</b> após o feedback: "de novo, mudando só 1 coisa". A competência se forma na repetição.</p></div>
+    <div class="pc"><div class="nb">04</div><h3>🎭 Papéis rotativos</h3><p>Em cada bloco, 4 papéis no grupo — <b>facilitador, relator, cronometrista, advogado do diabo</b> — e <b>rode</b> a cada bloco. Todos participam.</p></div>
+    <div class="pc"><div class="nb">05</div><h3>👀 Plateia com tarefa</h3><p>Quem assiste não fica passivo: entregue a <b>ficha de observação</b> (ou "cada mesa traz 1 pergunta"). Melhora o feedback e prende a atenção.</p></div>
+    <div class="pc"><div class="nb">06</div><h3>🌉 Ponte entre blocos</h3><p>No início de cada bloco, 30 s amarrando ao resultado anterior — faz a <b>regra do "um caso só"</b> virar concreta. Scripts prontos em cada bloco abaixo.</p></div>
+    <div class="pc"><div class="nb">07</div><h3>⏱ Proteja o tempo</h3><p>Cronômetro no telão, aviso <b>"faltam 2 min"</b> e sino sempre igual. Melhor cortar uma rodada do que estourar e empurrar o atraso para o pós-almoço.</p></div>
+    <div class="pc"><div class="nb">08</div><h3>🤝 Contrato ativo</h3><p>Combinaram as regras na Abertura — <b>referencie-as</b> quando precisar (celular, volta do intervalo): "lembram do nosso combinado?". Autoridade sem confronto.</p></div>
+    <div class="pc"><div class="nb">09</div><h3>⚡ Energia da turma</h3><p>Leia a sala. No vale pós-almoço, engate um <b>energizador curto</b> (sorteador no fim da página). 3 min de pé reacendem melhor que insistir no conteúdo.</p></div>
+  </div>
+
+  <h2 class="sec">Condução por bloco</h2>
+  <p class="lead">Para cada bloco: a <b>ponte</b> de entrada e, por atividade, a <b>largada</b> (os 5 avisos) e o <b>debrief</b>. Marque conforme avança — fica salvo neste navegador.</p>
+  <div id="blocos"></div>
+
+  <h2 class="sec">🧺 Debrief padrão <span class="noprint" style="font:500 12px system-ui;color:var(--muted)">(vale para toda atividade)</span></h2>
+  <div class="debrief">
+    <h3>Pergunte sempre, ao fechar (3–5 min)</h3>
+    <div class="q"><span class="e">🔎</span><span>O que <b>descobrimos</b>? (fato / ideia principal)</span></div>
+    <div class="q"><span class="e">💬</span><span>Como <b>nos sentimos</b> fazendo isso?</span></div>
+    <div class="q"><span class="e">🎯</span><span>O que eu <b>levo para segunda-feira</b>?</span></div>
+  </div>
+
+  <h2 class="sec">🎭 Kit para imprimir — Cartões de papéis</h2>
+  <p class="lead">Imprima e distribua um por pessoa no grupo. Rode os papéis a cada bloco.</p>
+  <div class="kit">
+    <div class="rolecard" style="border-color:rgba(44,140,137,.5)"><div class="ic">🧭</div><b>Facilitador</b><p>Conduz a tarefa, garante que <b>todos falem</b> e que o grupo não saia do tema.</p></div>
+    <div class="rolecard" style="border-color:rgba(59,111,176,.5)"><div class="ic">✍️</div><b>Relator</b><p>Registra as decisões e <b>apresenta</b> o resultado para a turma.</p></div>
+    <div class="rolecard" style="border-color:rgba(232,163,61,.5)"><div class="ic">⏱️</div><b>Cronometrista</b><p>Controla o tempo e avisa <b>"faltam 2 min"</b>. Mantém o ritmo.</p></div>
+    <div class="rolecard" style="border-color:rgba(192,57,43,.5)"><div class="ic">😈</div><b>Advogado do diabo</b><p>Questiona, acha os furos: <b>"e se…?", "por que isso?"</b>. Deixa a ideia mais forte.</p></div>
+  </div>
+
+  <h2 class="sec">👀 Kit para imprimir — Ficha de observação da plateia</h2>
+  <p class="lead">Entregue a quem assiste às apresentações (pitch, role-play, história). Uma por pessoa ou por mesa.</p>
+  <div class="sheet">
+    <h3>Observando: ____________________ (grupo/pessoa)</h3>
+    <ol>
+      <li>O que ficou <b>mais claro</b>?<span class="lineblank"></span></li>
+      <li>O que <b>faltou</b> ou daria para melhorar?<span class="lineblank"></span></li>
+      <li>Uma <b>pergunta</b> que eu faria ao grupo:<span class="lineblank"></span></li>
+      <li>Nota de clareza (1 a 5): &nbsp; 1 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5</li>
+    </ol>
+  </div>
+
+  <h2 class="sec">⚡ Energizador de reserva</h2>
+  <div class="ener">
+    <p class="lead" style="margin:0 0 6px">Para o vale pós-almoço ou quando a turma dispersar. Todos de pé, 2–4 min.</p>
+    <button class="btn noprint" id="enBtn" type="button">🎲 Sortear energizador</button>
+    <div id="enOut"></div>
+    <div class="noprint" style="font-size:12px;color:var(--muted);margin-top:8px">Fonte: Dinâmicas de Grupo (acervo do projeto).</div>
+  </div>
+
+  <p class="foot">Guia de Condução · Workshop Verisure — baseado em Técnicas de Ensino e Dinâmicas de Grupo do projeto.</p>
+</div>
+
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+
+  var BLOCOS=[
+   {id:"b1",cor:"var(--teal)",titulo:"Bloco 1 · Gestão da Qualidade Total",
+    ponte:"<b>Abertura do dia:</b> \u201cHoje a gente faz junto. Escolham AGORA, no grupo, <b>um problema real</b> do dia a dia de vocês — ele vai nos acompanhar o dia inteiro: vira causa aqui, vira projeto, vira venda e vira história.\u201d",
+    ativs:[
+     {n:"Fundamentação",tm:"20 min",oque:"Base de GQT (use a apresentação no datashow).",paraque:"Nivelar a linguagem: fatos, PDCA, 7 ferramentas, 5S.",passos:"Exponha enxuto; pergunte exemplos da turma.",papeis:"Plenário.",material:"🎞️ Apresentação (datashow)."},
+     {n:"Atividade — Ishikawa + Pareto",tm:"25 min",oque:"Analisar o problema escolhido: causas (Ishikawa) e priorizar as vitais (Pareto).",paraque:"Decidir por fatos, não por achismo.",passos:"1) Efeito no espinha; 2) causas por 6M; 3) priorizar no Pareto.",papeis:"Facilitador · Relator · Cronometrista · Advogado do diabo.",material:"Cartaz, post-it, canetões · ferramentas no app."},
+     {n:"Simulação — PDCA ao Comitê",tm:"25 min",oque:"Planejar uma contramedida e apresentar ao \u2018Comitê da Qualidade\u2019.",paraque:"Treinar decisão e defesa com dados.",passos:"Planejam → apresentam → comitê questiona → <b>refazem 1 ajuste</b>.",papeis:"Grupo + 2\u20133 no comitê (rodízio).",material:"5W1H no app.",refazer:true},
+     {n:"Storytelling do bloco",tm:"20 min",oque:"Cada pessoa conta um caso real de problema de qualidade.",paraque:"Conectar teoria à vivência.",passos:"Rodízio rápido; 🎬 gravar é opcional.",papeis:"Rodízio.",material:"—",debrief:true},
+     {n:"Dinâmica — Máquina Registradora",tm:"15 min",oque:"Exercício de consenso que expõe suposições.",paraque:"Mostrar como achismo contamina a decisão.",passos:"Individual → consenso do grupo → gabarito → debate.",papeis:"Subgrupos.",material:"Acervo (ou jogos digitais no app).",debrief:true}
+    ]},
+   {id:"b2",cor:"var(--navy)",titulo:"Bloco 2 · Project Model Canvas",
+    ponte:"<b>Ponte:</b> \u201cNo Bloco 1 vocês acharam a <b>causa vital</b> do problema. Agora ela vira <b>projeto</b>: vamos estruturar a solução numa página \u2014 o MESMO caso, do porquê ao quanto.\u201d",
+    ativs:[
+     {n:"Fundamentação",tm:"20 min",oque:"O Canvas e seus 13 componentes (datashow).",paraque:"Entender a lógica pensar\u2013integrar\u2013comunicar.",passos:"Exponha enxuto; mostre o canvas vazio.",papeis:"Plenário.",material:"🎞️ Apresentação (datashow)."},
+     {n:"Atividade — Canvas A0",tm:"25 min",oque:"Preencher o Canvas gigante com post-it \u2014 o MESMO problema do Bloco 1.",paraque:"Transformar o problema em projeto estruturado.",passos:"Preencham do \u2018porquê\u2019 ao \u2018quanto\u2019; bloco vazio = pergunta.",papeis:"Facilitador · Relator · Cronometrista · Advogado do diabo.",material:"Cartaz A0, post-it · ferramenta no app."},
+     {n:"Simulação — Pitch à banca",tm:"25 min",oque:"3 min para apresentar o canvas à \u2018banca de patrocinadores\u2019.",paraque:"Treinar comunicação e defesa do projeto.",passos:"Pitch → banca decide e dá feedback → <b>refazem o gancho</b>.",papeis:"Grupo + banca (rodízio).",material:"Cronômetro no telão.",refazer:true},
+     {n:"Storytelling do bloco",tm:"20 min",oque:"Contar um projeto que deu certo (ou errado) e qual bloco faltou.",paraque:"Fixar a importância de cada componente.",passos:"Rodízio; 🎬 opcional.",papeis:"Rodízio.",material:"—",debrief:true},
+     {n:"Dinâmica — Mesmo saco",tm:"15 min",oque:"Vivência de interdependência e ritmo de equipe.",paraque:"Sentir que o projeto é de todos.",passos:"Conduzir a dinâmica; fechar com debrief.",papeis:"Grupo todo.",material:"Acervo (ou jogos no app).",debrief:true}
+    ]},
+   {id:"b3",cor:"var(--blue)",titulo:"Bloco 3 · Buyer Focusing Selling",
+    ponte:"<b>Ponte:</b> \u201cVocês têm um projeto. Para ele acontecer, alguém precisa <b>comprar a ideia</b> \u2014 um gestor, um cliente, um colega. Vamos olhar o MESMO caso pelos olhos de quem decide.\u201d",
+    ativs:[
+     {n:"Fundamentação",tm:"20 min",oque:"Vender \u00d7 ajudar a comprar; jornada; SPIN (datashow).",paraque:"Deslocar o foco do produto para o comprador.",passos:"Exponha enxuto; exemplo de pergunta boa \u00d7 ruim.",papeis:"Plenário.",material:"🎞️ Apresentação (datashow)."},
+     {n:"Atividade — Persona + Jornada + SPIN",tm:"25 min",oque:"Construir a persona e a jornada do cliente do MESMO caso; formular perguntas SPIN.",paraque:"Diagnosticar antes de oferecer.",passos:"Persona → dores → jornada → roteiro de perguntas.",papeis:"Facilitador · Relator · Cronometrista · Advogado do diabo.",material:"Ferramentas Persona/SPIN no app."},
+     {n:"Simulação — Role-play",tm:"25 min",oque:"Vendedor \u00d7 comprador em rodízio; observadores anotam.",paraque:"Treinar escuta ativa antes de oferecer.",passos:"Rodada → observador dá feedback → <b>refazem ouvindo mais</b>.",papeis:"Vendedor · Comprador · Observador (rodízio).",material:"Ficha de observação (kit).",refazer:true},
+     {n:"Storytelling do bloco",tm:"20 min",oque:"Contar uma compra memorável como cliente.",paraque:"Perceber o que faz diferença no atendimento.",passos:"Rodízio; 🎬 opcional.",papeis:"Rodízio.",material:"—",debrief:true},
+     {n:"Dinâmica — Rótulos",tm:"15 min",oque:"Como estereótipos atrapalham a comunicação.",paraque:"Escutar o cliente sem pré-julgar.",passos:"Dinâmica dos rótulos → debate.",papeis:"Grupo todo.",material:"Etiquetas (acervo).",debrief:true}
+    ]},
+   {id:"b4",cor:"var(--amber-deep)",titulo:"Bloco 4 · Storytelling",
+    ponte:"<b>Ponte:</b> \u201cVocês diagnosticaram, planejaram e sabem vender. Falta <b>emocionar</b>: a mesma ideia, agora como <b>história</b>. Peguem o canvas do Bloco 2 e transformem em 1 minuto.\u201d",
+    ativs:[
+     {n:"Fundamentação",tm:"20 min",oque:"Por que histórias funcionam; estrutura e jornada do herói (datashow).",paraque:"Dar a estrutura para montar a narrativa.",passos:"Exponha enxuto; mostre o arco.",papeis:"Plenário.",material:"🎞️ Apresentação (datashow)."},
+     {n:"Atividade — História de 1 min",tm:"25 min",oque:"Transformar o MESMO caso (o canvas) numa história de 1 minuto.",paraque:"Comunicar a ideia com emoção.",passos:"Monte os 6 momentos; ensaie com o cronômetro.",papeis:"Facilitador · Relator · Cronometrista · Advogado do diabo.",material:"Ferramenta Storytelling no app."},
+     {n:"Simulação — Palco",tm:"25 min",oque:"Cada grupo conta ao microfone; plateia dá feedback.",paraque:"Treinar presença e narrativa.",passos:"Conta → plateia dá feedback (ficha) → <b>refaz a abertura</b>.",papeis:"Narrador · Plateia observadora.",material:"Microfone · ficha de observação.",refazer:true},
+     {n:"Storytelling — A minha virada",tm:"20 min",oque:"História pessoal de superação (60\u201390 s) \u2014 fechamento emocional.",paraque:"Encerrar com conexão humana.",passos:"Rodízio; participação e 🎬 100% opcionais.",papeis:"Rodízio.",material:"Microfone.",debrief:true},
+     {n:"Dinâmica — Sociodrama",tm:"15 min",oque:"Dramatização coletiva + encerramento reflexivo.",paraque:"Consolidar a linguagem narrativa.",passos:"Dramatização → plano de ação.",papeis:"Grupo todo.",material:"Acervo.",debrief:true}
+    ]}
+  ];
+
+  function load(){ try{ return JSON.parse(localStorage.getItem("verisure_conducao")||"{}"); }catch(e){ return {}; } }
+  function save(st){ try{ localStorage.setItem("verisure_conducao",JSON.stringify(st)); }catch(e){} }
+  var ST=load();
+
+  $("blocos").innerHTML=BLOCOS.map(function(b){
+    var ativs=b.ativs.map(function(a,ai){
+      var key=b.id+"-"+ai;
+      var larg='<ul class="larg">'+
+        '<li><span class="k">O quê</span><span>'+a.oque+'</span></li>'+
+        '<li><span class="k">Para quê</span><span>'+a.paraque+'</span></li>'+
+        '<li><span class="k">Passos</span><span>'+a.passos+'</span></li>'+
+        '<li><span class="k">Papéis</span><span>'+a.papeis+'</span></li>'+
+        '<li><span class="k">Material</span><span>'+a.material+'</span></li>'+
+      '</ul>';
+      var flags=(a.refazer?'<span class="flag">🔁 refazer após feedback</span>':'')+(a.debrief?'<span class="flag">🧺 debrief no fim</span>':'');
+      return '<div class="ativ"><div class="ah"><b>'+esc(a.n)+'</b><span class="tm">'+a.tm+'</span>'+flags+'</div>'+larg+
+        '<div class="chkline"><label><input type="checkbox" data-k="'+key+'"'+(ST[key]?' checked':'')+'> feito</label></div></div>';
+    }).join("");
+    return '<details class="blk" style="--bc:'+b.cor+'"><summary>'+esc(b.titulo)+'</summary><div class="bd">'+
+      '<div class="ponte">'+b.ponte+'</div>'+ativs+'</div></details>';
+  }).join("");
+
+  document.addEventListener("change",function(e){ var c=e.target; if(c&&c.matches&&c.matches('input[type=checkbox][data-k]')){ ST[c.getAttribute("data-k")]=c.checked; save(ST); } });
+
+  $("openAll").addEventListener("click",function(){
+    var dets=document.querySelectorAll("details.blk"); var anyClosed=Array.prototype.some.call(dets,function(d){return !d.open;});
+    dets.forEach(function(d){ d.open=anyClosed; }); this.textContent=anyClosed?"▴ Fechar todos os blocos":"▾ Abrir todos os blocos";
+  });
+  $("clrBtn").addEventListener("click",function(){ if(!confirm("Limpar todas as marcações \u2018feito\u2019?"))return; ST={}; save(ST); document.querySelectorAll('input[type=checkbox][data-k]').forEach(function(c){c.checked=false;}); });
+  $("prtBtn").addEventListener("click",function(){ document.querySelectorAll("details.blk").forEach(function(d){d.open=true;}); window.print(); });
+
+  /* energizadores (acervo Dinâmicas de Grupo) */
+  var ENER=[
+    {t:"Pegadinha do animal",d:"Cada um recebe o nome de um animal (repetidos). Ao chamar o animal, quem é dele se agacha e os vizinhos tentam impedir. Todos caem \u2014 risada geral."},
+    {t:"Dança da cadeira cooperativa",d:"Dança da cadeira normal, mas quem fica sem lugar senta no colo de alguém. No fim, todos se equilibram \u2014 cooperação em vez de eliminação."},
+    {t:"João Bobo",d:"Círculos de 8\u201310 pessoas. Uma ao centro, corpo rígido, se deixa levar; os demais devolvem com as mãos. Trabalha confiança."},
+    {t:"Nó humano",d:"Em círculo, cada um dá as mãos a duas pessoas diferentes do outro lado. O grupo tem que desembaraçar o nó sem soltar as mãos."},
+    {t:"Mímica do substantivo",d:"Cada um escreve uma palavra e passa para a direita, que representa por mímica (sem som). O grupo adivinha. Rápido e descontrai."},
+    {t:"Uma coisa boa",d:"Em roda, cada um diz rapidamente uma coisa boa que aconteceu na semana. Reacende o astral sem material nenhum."}
+  ];
+  $("enBtn").addEventListener("click",function(){ var e=ENER[Math.floor(Math.random()*ENER.length)]; $("enOut").innerHTML="<b>"+esc(e.t)+"</b> \u2014 "+esc(e.d); });
+})();
+</script>
+</body>
+</html>
