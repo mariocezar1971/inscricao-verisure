@@ -300,9 +300,12 @@ var local=(["localhost","127.0.0.1",""].indexOf(location.hostname)>=0 || locatio
     const mus=s.mus?`<button type="button" class="musbtn" data-mus="${s.mus}" style="margin-left:8px;border:none;cursor:pointer;font:700 12px system-ui,sans-serif;border-radius:8px;padding:5px 11px;background:var(--amber);color:#20160A;white-space:nowrap">🎵 Música</button>`:"";
     const qr=(s.qr||[]).map(x=>`<button type="button" class="vztool" data-file="${x[0]}" data-label="${x[1]}" data-min="30" style="margin-left:6px;border:none;cursor:pointer;font:700 12px system-ui,sans-serif;border-radius:8px;padding:5px 11px;background:var(--teal);color:#fff;white-space:nowrap">📱 ${x[1]}</button>`).join("");
     const lnk=s.link?`<a href="${s.link[0]}" target="_blank" rel="noopener" style="margin-left:6px;cursor:pointer;font:700 12px system-ui,sans-serif;border-radius:8px;padding:5px 11px;background:var(--blue);color:#fff;text-decoration:none;white-space:nowrap">${s.link[1]}</a>`:"";
-    const inner=`<span class="time">${s.t0} – ${s.t1}</span><span class="nm">${s.nm}</span><span class="dur">${dur} min</span><span class="tag">${s.tag}</span>${mus}${qr}${lnk}<span class="live" id="live-${i}" hidden>AGORA</span>`;
-    return s.go ? `<a class="row ${tagcls}" data-i="${i}" href="#${s.go}">${inner}</a>` : `<div class="row ${tagcls}" data-i="${i}">${inner}</div>`;
+    const cond=s.go?`<a href="conduzir.html?bloco=${s.go}" target="_blank" rel="noopener" class="rowcond" title="Modo de condução em tela cheia" style="margin-left:6px;cursor:pointer;font:800 12px system-ui,sans-serif;border-radius:8px;padding:5px 11px;background:var(--teal);color:#fff;text-decoration:none;white-space:nowrap">▶ Conduzir</a>`:"";
+    const inner=`<span class="time">${s.t0} – ${s.t1}</span><span class="nm">${s.nm}</span><span class="dur">${dur} min</span><span class="tag">${s.tag}</span>${mus}${qr}${lnk}${cond}<span class="live" id="live-${i}" hidden>AGORA</span>`;
+    return s.go ? `<div class="row ${tagcls}" data-i="${i}" data-go="${s.go}" style="cursor:pointer">${inner}</div>` : `<div class="row ${tagcls}" data-i="${i}">${inner}</div>`;
   }).join("");
+  // linhas de bloco: clicar salta para o detalhe (exceto no botão "▶ Conduzir")
+  document.querySelectorAll('.row[data-go]').forEach(function(r){ r.addEventListener('click',function(e){ if(e.target.closest('.rowcond')||e.target.closest('.vztool')||e.target.closest('.musbtn'))return; location.hash=this.getAttribute('data-go'); }); });
   // ---- música ambiente do cronograma (recepção, coffee, almoço, encerramento) ----
   (function(){
     var sa=new Audio(); sa.loop=true; var curBtn=null;
