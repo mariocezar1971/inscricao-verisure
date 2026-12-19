@@ -1,12 +1,12 @@
 /* Service Worker do Workshop Verisure — funcionamento offline (PWA).
    Faz cache das páginas e abre tudo sem internet. Só o "salvar na nuvem"
    (POST para o Supabase) continua precisando de rede. */
-var CACHE = "verisure-v1";
+var CACHE = "verisure-v2";
 
 /* Páginas públicas do app (as locais — central/admin/painel — ficam de fora de propósito).
    O cache é resiliente: se algum arquivo faltar, o resto é guardado mesmo assim. */
 var CORE = [
-  "./", "index.html", "ferramentas.html", "roteiro.html", "fundamentacao.html", "recepcao.html", "conducao.html", "inscricao.html",
+  "./", "index.html", "ferramentas.html", "roteiro.html", "fundamentacao.html", "recepcao.html", "conducao.html", "conduzir.html", "inscricao.html",
   "ferramenta-pareto.html", "ferramenta-ishikawa.html", "ferramenta-5w1h.html", "ferramenta-folha.html",
   "ferramenta-controle.html", "ferramenta-brainstorming.html", "ferramenta-5s.html", "ferramenta-pmcanvas.html",
   "ferramenta-persona.html", "ferramenta-spin.html", "ferramenta-persuasao.html", "ferramenta-storytelling.html",

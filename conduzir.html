@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conduzir · Workshop Verisure</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B1526">
+<link rel="apple-touch-icon" href="icon.svg">
+<script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#0B1526; --bg2:#132542; --ink:#EAF0F8; --ink-2:#AFC0DA; --muted:#7E90AE; --line:rgba(255,255,255,.14);
+    --ac:#2C8C89; --amber:#E8A33D; --red:#C0392B; --green:#4E9A51; --violet:#8E5AA8; }
+  *{box-sizing:border-box} html,body{margin:0;height:100%}
+  body{background:radial-gradient(900px 500px at 82% -12%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 60%),linear-gradient(165deg,var(--bg2),var(--bg));
+    color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;line-height:1.4}
+  h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.05}
+  b,strong{color:#fff}
+
+  /* top bar */
+  .bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(180deg,rgba(11,21,38,.9),transparent)}
+  .bar .kick{font:700 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}
+  .bar .ct{font-weight:700;font-size:14px;color:var(--ink-2)}
+  .bar .sp{flex:1}
+  .bar a,.bar button{appearance:none;cursor:pointer;font:700 13px system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:9px;padding:7px 11px;text-decoration:none;white-space:nowrap}
+  .bar button:hover,.bar a:hover{background:rgba(255,255,255,.16)}
+
+  /* stage */
+  .stage{position:fixed;left:0;right:0;top:52px;bottom:118px;overflow:auto}
+  .card{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:min(4vh,28px) clamp(20px,6vw,90px)}
+  .card.on{display:flex}
+  .kick{font:700 clamp(12px,1.4vw,15px) "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:10px}
+
+  /* ponte */
+  .card.ponte .big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,56px);max-width:22ch}
+  .card.ponte .big b{color:var(--amber)}
+  .card.ponte .hintp{margin-top:16px;color:var(--muted);font:600 clamp(13px,1.5vw,17px) "IBM Plex Mono",monospace}
+
+  /* atividade */
+  .ahd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .ahd h2{font-size:clamp(24px,3.4vw,40px);font-weight:800}
+  .ahd .flag{font:700 11px "IBM Plex Mono",monospace;border-radius:20px;padding:3px 10px}
+  .flag.re{color:#F0C274;background:rgba(232,163,61,.16);border:1px solid rgba(232,163,61,.4)}
+  .flag.pl{color:var(--violet);background:rgba(142,90,168,.16);border:1px solid rgba(142,90,168,.4)}
+  .cols{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(16px,3vw,40px);align-items:start;margin-top:10px}
+  @media (max-width:820px){ .cols{grid-template-columns:1fr} }
+  .larg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .larg li{display:flex;gap:11px;align-items:flex-start}
+  .larg li .k{font:700 10.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--ac);min-width:74px;flex:none;margin-top:4px}
+  .larg li .v{font-size:clamp(15px,1.9vw,21px);font-weight:500}
+  .papeis{margin-top:14px;font-size:clamp(13px,1.5vw,16px);color:var(--ink-2)}
+  .papeis b{color:#fff}
+  .debrief{margin-top:14px;background:rgba(44,140,137,.1);border:1px solid rgba(44,140,137,.3);border-radius:12px;padding:12px 14px}
+  .debrief .dt{font:700 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);margin-bottom:6px}
+  .debrief p{margin:5px 0;font-size:clamp(14px,1.7vw,19px);font-weight:600}
+
+  /* coluna direita: avisos check + refazer */
+  .side{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .side h3{font-size:16px;margin:0 0 10px}
+  .side label{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;padding:6px 0;cursor:pointer}
+  .side input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ac)}
+  .refazer{margin-top:12px;background:rgba(232,163,61,.12);border:1px solid rgba(232,163,61,.4);border-radius:12px;padding:11px 13px;font-size:14px;color:#F0C274;font-weight:600}
+
+  /* timer / transporte */
+  .foot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(0deg,rgba(11,21,38,.96),transparent);padding:10px 16px 14px}
+  .tr{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto}
+  .nav{appearance:none;cursor:pointer;width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:22px;flex:none}
+  .nav:hover{background:rgba(255,255,255,.18)}
+  .timer{flex:1;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:8px 14px}
+  .timer .tval{font:800 clamp(28px,4vw,44px)/1 "IBM Plex Mono",monospace;color:var(--ac);min-width:118px;text-align:center}
+  .timer .mid{flex:1;min-width:80px}
+  .timer .barwrap{height:9px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+  .timer .pfill{display:block;height:100%;width:100%;background:var(--green);transition:width .3s,background .3s}
+  .timer .lab{font:700 10.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px}
+  .timer .btns{display:flex;gap:7px;align-items:center}
+  .timer .tb{appearance:none;cursor:pointer;border:none;border-radius:10px;font:800 14px system-ui;padding:11px 14px}
+  .tb.go{background:var(--amber);color:#20160A} .tb.rs{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
+  .timer .noclock{color:var(--muted);font-weight:600;font-size:14px;flex:1;text-align:center}
+  .count{font:700 13px "IBM Plex Mono",monospace;color:var(--ink-2);min-width:52px;text-align:center}
+
+  /* overlay (contrato / energizador) */
+  .ov{position:fixed;inset:0;z-index:60;background:rgba(7,14,27,.86);display:none;place-items:center;padding:20px}
+  .ov.on{display:grid}
+  .ovc{background:var(--bg2);border:1px solid var(--line);border-radius:18px;max-width:560px;width:100%;padding:22px}
+  .ovc h3{font-size:20px;margin:0 0 10px}
+  .ovc p{font-size:16px;color:var(--ink-2);line-height:1.5}
+  .ovc .x{float:right;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:6px 10px;font:700 13px system-ui}
+  .ovc .big2{font-size:22px;font-weight:700;color:#fff;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+  <span class="kick" id="kick">Conduzir</span>
+  <span class="ct" id="ct">—</span>
+  <span class="sp"></span>
+  <button id="contratoBtn" title="Lembrar o contrato">🤝 Contrato</button>
+  <button id="enerBtn" title="Sortear energizador">⚡ Energizador</button>
+  <a href="roteiro.html" id="sairBtn">✕ Sair</a>
+</div>
+
+<div class="stage" id="stage"></div>
+
+<div class="foot">
+  <div class="tr">
+    <button class="nav" id="prev" title="Anterior (←)">‹</button>
+    <div class="timer" id="timerBox"></div>
+    <span class="count" id="count">1/1</span>
+    <button class="nav" id="next" title="Próximo (→)">›</button>
+  </div>
+</div>
+
+<div class="ov" id="ov"><div class="ovc"><button class="x" id="ovx">✕</button><div id="ovbody"></div></div></div>
+
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+  function qp(k,d){ try{ var v=new URLSearchParams(location.search).get(k); return (v===null||v==="")?d:v; }catch(e){ return d; } }
+
+  var BLOCOS={
+   b1:{titulo:"Bloco 1 · Gestão da Qualidade Total",cor:"#2C8C89",
+    ponte:"Escolham AGORA, no grupo, <b>um problema real</b> do dia a dia \u2014 ele vai nos acompanhar o dia inteiro: vira causa aqui, vira projeto, vira venda e vira história.",
+    ativs:[
+     {n:"Fundamentação",m:20,oque:"Base de GQT (use a apresentação no datashow).",paraque:"Nivelar: fatos, PDCA, 7 ferramentas, 5S.",passos:"Exponha enxuto; peça exemplos da turma.",papeis:"Plenário.",material:"🎞️ Apresentação (datashow)."},
+     {n:"Atividade — Ishikawa + Pareto",m:25,oque:"Analisar o problema: causas (Ishikawa) + priorizar as vitais (Pareto).",paraque:"Decidir por fatos, não por achismo.",passos:"1) Efeito; 2) causas 6M; 3) priorizar no Pareto.",papeis:"Facilitador · Relator · Cronometrista · Advogado do diabo.",material:"Cartaz, post-it · ferramentas no app.",debrief:true},
+     {n:"Simulação — PDCA ao Comitê",m:25,oque:"Planejar contramedida e apresentar ao \u2018Comitê da Qualidade\u2019.",paraque:"Treinar decisão e defesa com dados.",passos:"Planejam → apresentam → comitê questiona.",papeis:"Grupo + comitê (rodízio).",material:"5W1H no app · ficha de observação.",refazer:true,plateia:true,debrief:true},
+     {n:"Storytelling do bloco",m:20,oque:"Cada um conta um caso real de problema de qualidade.",paraque:"Conectar teoria à vivência.",passos:"Rodízio rápido; 🎬 opcional.",papeis:"Rodízio.",material:"—",debrief:true},
+     {n:"Dinâmica — Máquina Registradora",m:15,oque:"Exercício de consenso que expõe suposições.",paraque:"Mostrar como achismo contamina a decisão.",passos:"Individual → consenso → gabarito → debate.",papeis:"Subgrupos.",material:"Acervo (ou jogos no app).",debrief:true}
+    ]},
+   b2:{titulo:"Bloco 2 · Project Model Canvas",cor:"#3B6FB0",
+    ponte:"No Bloco 1 vocês acharam a <b>causa vital</b>. Agora ela vira <b>projeto</b>: vamos estruturar a solução numa página \u2014 o MESMO caso, do porquê ao quanto.",
+    ativs:[
+     {n:"Fundamentação",m:20,oque:"O Canvas e seus 13 componentes (datashow).",paraque:"Entender pensar\u2013integrar\u2013comunicar.",passos:"Exponha enxuto; mostre o canvas vazio.",papeis:"Plenário.",material:"🎞️ Apresentação (datashow)."},
+     {n:"Atividade — Canvas A0",m:25,oque:"Preencher o Canvas A0 com post-it \u2014 o MESMO problema do Bloco 1.",paraque:"Transformar o problema em projeto.",passos:"Do \u2018porquê\u2019 ao \u2018quanto\u2019; bloco vazio = pergunta.",papeis:"Facilitador · Relator · Cronometrista · Advogado do diabo.",material:"Cartaz A0, post-it · ferramenta no app.",debrief:true},
+     {n:"Simulação — Pitch à banca",m:25,oque:"3 min para apresentar o canvas à \u2018banca de patrocinadores\u2019.",paraque:"Treinar comunicação e defesa.",passos:"Pitch → banca decide e dá feedback.",papeis:"Grupo + banca (rodízio).",material:"Ficha de observação.",refazer:true,plateia:true,debrief:true},
+     {n:"Storytelling do bloco",m:20,oque:"Contar um projeto que deu certo (ou errado) e qual bloco faltou.",paraque:"Fixar a importância de cada componente.",passos:"Rodízio; 🎬 opcional.",papeis:"Rodízio.",material:"—",debrief:true},
+     {n:"Dinâmica — Mesmo saco",m:15,oque:"Vivência de interdependência e ritmo de equipe.",paraque:"Sentir que o projeto é de todos.",passos:"Conduzir → fechar com debrief.",papeis:"Grupo todo.",material:"Acervo (ou jogos no app).",debrief:true}
+    ]},
+   b3:{titulo:"Bloco 3 · Buyer Focusing Selling",cor:"#3B6FB0",
+    ponte:"Vocês têm um projeto. Para ele acontecer, alguém precisa <b>comprar a ideia</b>. Vamos olhar o MESMO caso pelos olhos de quem decide.",
+    ativs:[
+     {n:"Fundamentação",m:20,oque:"Vender \u00d7 ajudar a comprar; jornada; SPIN (datashow).",paraque:"Focar no comprador, não no produto.",passos:"Exponha enxuto; pergunta boa \u00d7 ruim.",papeis:"Plenário.",material:"🎞️ Apresentação (datashow)."},
+     {n:"Atividade — Persona + Jornada + SPIN",m:25,oque:"Persona e jornada do cliente do MESMO caso; perguntas SPIN.",paraque:"Diagnosticar antes de oferecer.",passos:"Persona → dores → jornada → perguntas.",papeis:"Facilitador · Relator · Cronometrista · Advogado do diabo.",material:"Persona/SPIN no app.",debrief:true},
+     {n:"Simulação — Role-play",m:25,oque:"Vendedor \u00d7 comprador em rodízio; observadores anotam.",paraque:"Treinar escuta ativa antes de oferecer.",passos:"Rodada → observador dá feedback.",papeis:"Vendedor · Comprador · Observador (rodízio).",material:"Ficha de observação.",refazer:true,plateia:true,debrief:true},
+     {n:"Storytelling do bloco",m:20,oque:"Contar uma compra memorável como cliente.",paraque:"Ver o que faz diferença no atendimento.",passos:"Rodízio; 🎬 opcional.",papeis:"Rodízio.",material:"—",debrief:true},
+     {n:"Dinâmica — Rótulos",m:15,oque:"Como estereótipos atrapalham a comunicação.",paraque:"Escutar o cliente sem pré-julgar.",passos:"Dinâmica → debate.",papeis:"Grupo todo.",material:"Etiquetas (acervo).",debrief:true}
+    ]},
+   b4:{titulo:"Bloco 4 · Storytelling",cor:"#E8A33D",
+    ponte:"Vocês diagnosticaram, planejaram e sabem vender. Falta <b>emocionar</b>: a mesma ideia agora como <b>história</b>. Peguem o canvas do Bloco 2 e transformem em 1 minuto.",
+    ativs:[
+     {n:"Fundamentação",m:20,oque:"Por que histórias funcionam; estrutura e jornada do herói (datashow).",paraque:"Dar a estrutura da narrativa.",passos:"Exponha enxuto; mostre o arco.",papeis:"Plenário.",material:"🎞️ Apresentação (datashow)."},
+     {n:"Atividade — História de 1 min",m:25,oque:"Transformar o MESMO caso (o canvas) numa história de 1 minuto.",paraque:"Comunicar a ideia com emoção.",passos:"Monte os 6 momentos; ensaie com o cronômetro.",papeis:"Facilitador · Relator · Cronometrista · Advogado do diabo.",material:"Storytelling no app.",debrief:true},
+     {n:"Simulação — Palco",m:25,oque:"Cada grupo conta ao microfone; plateia dá feedback.",paraque:"Treinar presença e narrativa.",passos:"Conta → plateia dá feedback (ficha).",papeis:"Narrador · Plateia observadora.",material:"Microfone · ficha de observação.",refazer:true,plateia:true,debrief:true},
+     {n:"Storytelling — A minha virada",m:20,oque:"História pessoal de superação (60\u201390 s) \u2014 fechamento emocional.",paraque:"Encerrar com conexão humana.",passos:"Rodízio; participação e 🎬 100% opcionais.",papeis:"Rodízio.",material:"Microfone.",debrief:true},
+     {n:"Dinâmica — Sociodrama",m:15,oque:"Dramatização coletiva + encerramento reflexivo.",paraque:"Consolidar a linguagem narrativa.",passos:"Dramatização → plano de ação.",papeis:"Grupo todo.",material:"Acervo.",debrief:true}
+    ]}
+  };
+
+  var BID=(qp("bloco","b1")).toLowerCase(); if(!BLOCOS[BID]) BID="b1";
+  var B=BLOCOS[BID];
+  document.documentElement.style.setProperty("--ac",B.cor);
+  document.title="Conduzir — "+B.titulo;
+  $("kick").textContent="Conduzindo"; $("ct").textContent=B.titulo;
+
+  /* monta os cards: ponte + atividades */
+  var CARDS=[{tipo:"ponte"}].concat(B.ativs.map(function(a){return {tipo:"ativ",a:a};}));
+
+  function largaHTML(a){
+    return '<ul class="larg">'+
+      '<li><span class="k">O quê</span><span class="v">'+a.oque+'</span></li>'+
+      '<li><span class="k">Para quê</span><span class="v">'+a.paraque+'</span></li>'+
+      '<li><span class="k">Passos</span><span class="v">'+a.passos+'</span></li>'+
+      '<li><span class="k">Material</span><span class="v">'+a.material+'</span></li>'+
+    '</ul>';
+  }
+  function cardHTML(c,i){
+    if(c.tipo==="ponte"){
+      return '<section class="card ponte" data-i="'+i+'"><div class="kick">🌉 Ponte · '+esc(B.titulo)+'</div>'+
+        '<div class="big">'+B.ponte+'</div><div class="hintp">Leia em voz alta (30 s) e siga para a 1ª atividade →</div></section>';
+    }
+    var a=c.a;
+    var flags=(a.refazer?'<span class="flag re">🔁 refazer após feedback</span>':'')+(a.plateia?'<span class="flag pl">👀 ficha de observação</span>':'');
+    var avisos='<div class="side"><h3>🚦 Largada (anuncie e marque)</h3>'+
+      '<label><input type="checkbox"> Disse <b>o quê</b> e <b>para quê</b></label>'+
+      '<label><input type="checkbox"> Disse os <b>passos</b></label>'+
+      '<label><input type="checkbox"> Defini os <b>papéis</b> (e rodei)</label>'+
+      '<label><input type="checkbox"> <b>Material</b> na mesa</label>'+
+      '<label><input type="checkbox"> Dei o <b>tempo</b> ('+a.m+' min)</label>'+
+      (a.refazer?'<div class="refazer">🔁 Após o 1º feedback: <b>2ª tentativa curta</b> \u2014 "de novo, mudando só 1 coisa".</div>':'')+
+      '</div>';
+    var debrief=a.debrief?'<div class="debrief"><div class="dt">🧺 Debrief ao fechar (3\u20135 min)</div>'+
+      '<p>🔎 O que <b>descobrimos</b>?</p><p>💬 Como <b>nos sentimos</b>?</p><p>🎯 O que <b>levo para segunda</b>?</p></div>':'';
+    return '<section class="card ativ" data-i="'+i+'" data-min="'+a.m+'">'+
+      '<div class="kick">'+esc(B.titulo)+'</div>'+
+      '<div class="ahd"><h2>'+esc(a.n)+'</h2>'+flags+'</div>'+
+      '<div class="cols"><div>'+largaHTML(a)+
+        '<div class="papeis">🎭 <b>Papéis:</b> '+a.papeis+'</div>'+debrief+
+      '</div>'+avisos+'</div></section>';
+  }
+
+  var stage=$("stage");
+  stage.innerHTML=CARDS.map(cardHTML).join("");
+  var cards=stage.querySelectorAll(".card"), N=cards.length, cur=0;
+
+  /* ---------- cronômetro ---------- */
+  var dur=0,left=0,running=false,iv=null,beep2=false,beep0=false;
+  function fmt(s){ s=Math.max(0,Math.round(s)); var m=Math.floor(s/60); return (m<10?"0":"")+m+":"+((s%60)<10?"0":"")+(s%60); }
+  function tone(f){ try{var a=new (window.AudioContext||window.webkitAudioContext)();var o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.001,a.currentTime);g.gain.exponentialRampToValueAtTime(.4,a.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.7);o.start();o.stop(a.currentTime+.7);}catch(e){} if(navigator.vibrate)navigator.vibrate(200); }
+  function paintT(){ var T=$("tVal"),Bb=$("tFill"); if(!T)return; T.textContent=fmt(left); var f=dur>0?left/dur:0; Bb.style.width=Math.max(0,f*100)+"%";
+    var col=left<=0?"var(--red)":(left<=120?"var(--amber)":"var(--green)"); Bb.style.background=col; T.style.color=col; }
+  function stopIv(){ if(iv){clearInterval(iv);iv=null;} }
+  function tickStart(){ var t0=Date.now()-((dur-left)*1000);
+    iv=setInterval(function(){ left=dur-(Date.now()-t0)/1000;
+      if(left<=120 && !beep2 && dur>120){ beep2=true; tone(880); }
+      if(left<=0){ left=0; if(!beep0){beep0=true; tone(520); setTimeout(function(){tone(520);},300);} stopIv(); running=false; var g=$("tGo"); if(g)g.textContent="▶ Iniciar"; }
+      paintT(); },200); }
+  function tStart(){ var g=$("tGo"); if(running){ running=false; stopIv(); if(g)g.textContent="▶ Continuar"; return; }
+    if(left<=0){ left=dur; beep2=false; beep0=false; } running=true; if(g)g.textContent="⏸ Pausar"; tickStart(); }
+  function tReset(){ running=false; stopIv(); left=dur; beep2=false; beep0=false; var g=$("tGo"); if(g)g.textContent="▶ Iniciar"; paintT(); }
+  function loadTimer(min){ running=false; stopIv(); dur=min*60; left=dur; beep2=false; beep0=false; }
+
+  function renderTimerBox(c){
+    var box=$("timerBox");
+    if(c.tipo!=="ativ"){ box.innerHTML='<div class="noclock">— ponte: leia e siga —</div>'; return; }
+    box.innerHTML='<div class="tval" id="tVal">00:00</div>'+
+      '<div class="mid"><div class="lab">Tempo da atividade</div><div class="barwrap"><i class="pfill" id="tFill"></i></div></div>'+
+      '<div class="btns"><button class="tb go" id="tGo">▶ Iniciar</button><button class="tb rs" id="tReset">↺</button></div>';
+    loadTimer(c.a.m); paintT();
+    $("tGo").addEventListener("click",tStart);
+    $("tReset").addEventListener("click",tReset);
+  }
+
+  function show(i){
+    i=Math.max(0,Math.min(N-1,i));
+    running=false; stopIv();
+    cards[cur].classList.remove("on"); cards[i].classList.add("on"); cur=i;
+    $("count").textContent=(i+1)+"/"+N;
+    renderTimerBox(CARDS[i]);
+    location.hash="c"+(i+1);
+  }
+  $("next").addEventListener("click",function(){ if(cur<N-1) show(cur+1); });
+  $("prev").addEventListener("click",function(){ if(cur>0) show(cur-1); });
+  document.addEventListener("keydown",function(e){
+    if($("ov").classList.contains("on")){ if(e.key==="Escape") closeOv(); return; }
+    if(e.key==="ArrowRight"||e.key==="PageDown"){ e.preventDefault(); if(cur<N-1) show(cur+1); }
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); if(cur>0) show(cur-1); }
+    else if(e.key===" "){ e.preventDefault(); if(CARDS[cur].tipo==="ativ") tStart(); }
+  });
+
+  /* ---------- overlays: contrato + energizador ---------- */
+  function openOv(html){ $("ovbody").innerHTML=html; $("ov").classList.add("on"); }
+  function closeOv(){ $("ov").classList.remove("on"); }
+  $("ovx").addEventListener("click",closeOv);
+  $("ov").addEventListener("click",function(e){ if(e.target===$("ov")) closeOv(); });
+  $("contratoBtn").addEventListener("click",function(){ openOv('<h3>🤝 Contrato de convivência</h3>'+
+    '<p>Relembre o que o grupo combinou na Abertura, sem confronto:</p>'+
+    '<div class="big2">"Lembram do nosso combinado?"</div>'+
+    '<p>Celular no silencioso · pontualidade na volta do intervalo · um fala, os outros escutam · participação de todos.</p>'); });
+  var ENER=[
+    ["Pegadinha do animal","Cada um recebe o nome de um animal (repetidos). Ao chamar o animal, quem é dele se agacha e os vizinhos tentam impedir. Todos caem — risada geral."],
+    ["Dança da cadeira cooperativa","Dança da cadeira, mas quem fica sem lugar senta no colo de alguém. No fim, todos se equilibram — cooperação em vez de eliminação."],
+    ["João Bobo","Círculos de 8–10. Uma pessoa ao centro, corpo rígido, se deixa levar; os demais devolvem com as mãos. Trabalha confiança."],
+    ["Nó humano","Em círculo, cada um dá as mãos a duas pessoas do outro lado. O grupo desembaraça o nó sem soltar as mãos."],
+    ["Mímica do substantivo","Cada um escreve uma palavra e passa à direita, que faz mímica (sem som). O grupo adivinha."],
+    ["Uma coisa boa","Em roda, cada um diz rápido uma coisa boa da semana. Reacende o astral, sem material."]
+  ];
+  $("enerBtn").addEventListener("click",function(){ var e=ENER[Math.floor(Math.random()*ENER.length)];
+    openOv('<h3>⚡ Energizador (2\u20134 min, de pé)</h3><div class="big2">'+esc(e[0])+'</div><p>'+esc(e[1])+'</p>'); });
+
+  /* início */
+  (function(){ var m=(location.hash||"").match(/c(\d+)/); var i=m?parseInt(m[1],10)-1:0; show(i>0&&i<N?i:0); })();
+})();
+</script>
+</body>
+</html>
