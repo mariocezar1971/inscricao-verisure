@@ -64,6 +64,7 @@
   .links a:hover{background:rgba(255,255,255,.18)}
   .links a.fund{background:rgba(142,90,168,.2);border-color:rgba(142,90,168,.5);color:#DCBDEB}
   .links a.din{background:rgba(44,140,137,.18);border-color:rgba(44,140,137,.45);color:#8FD3D0}
+  .links a.qr{background:var(--ac);border-color:transparent;color:#07201f;font-weight:800}
 
   /* coluna direita: avisos check + refazer */
   .side{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:16px}
@@ -122,6 +123,7 @@
 
 <div class="ov" id="ov"><div class="ovc"><button class="x" id="ovx">✕</button><div id="ovbody"></div></div></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
   function $(id){return document.getElementById(id);}
@@ -205,10 +207,14 @@
       '<li><span class="k">Material</span><span class="v">'+a.material+'</span></li>'+
     '</ul>';
   }
+  var QRTOOLS={satisfacao:1,pareto:1};   /* estes mostram o QR do questionário em tela, para os participantes */
   function linksHTML(lk){
     var items=[];
     if(lk.fund) items.push('<a class="fund" href="fundamentacao.html?bloco='+BID+'" target="_blank" rel="noopener">🎞️ Abrir apresentação (datashow)</a>');
-    (lk.tools||[]).forEach(function(k){ var t=TOOLS[k]; if(t) items.push('<a class="'+(lk.din?"din":"")+'" href="'+t[1]+'" target="_blank" rel="noopener">'+(lk.din?"▶ ":"🔧 ")+t[0]+'</a>'); });
+    (lk.tools||[]).forEach(function(k){ var t=TOOLS[k]; if(!t) return;
+      if(QRTOOLS[k]) items.push('<a class="qr" href="#" data-qr="1">📱 '+t[0]+'</a>');
+      else items.push('<a class="'+(lk.din?"din":"")+'" href="'+t[1]+'" target="_blank" rel="noopener">'+(lk.din?"▶ ":"🔧 ")+t[0]+'</a>');
+    });
     return items.length ? '<div class="links">'+items.join("")+'</div>' : '';
   }
   function cardHTML(c,i){
@@ -241,6 +247,7 @@
   var stage=$("stage");
   stage.innerHTML=CARDS.map(cardHTML).join("");
   var cards=stage.querySelectorAll(".card"), N=cards.length, cur=0;
+  stage.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[data-qr]'); if(a){ e.preventDefault(); showQuestionarioQR(); } });
 
   /* ---------- cronômetro ---------- */
   var dur=0,left=0,running=false,iv=null,beep2=false,beep0=false;
@@ -290,6 +297,16 @@
   /* ---------- overlays: contrato + energizador ---------- */
   function openOv(html){ $("ovbody").innerHTML=html; $("ov").classList.add("on"); }
   function closeOv(){ $("ov").classList.remove("on"); }
+  function base(){ var local=(["localhost","127.0.0.1",""].indexOf(location.hostname)>=0||location.protocol==="file:"); return local?"https://mariocezar1971.github.io/inscricao-verisure/":(location.origin+location.pathname.replace(/[^/]*$/,"")); }
+  function showQuestionarioQR(){
+    var url=base()+"questionario-satisfacao.html?qr=1";
+    openOv('<h3>📋 Questionário de Satisfação</h3>'+
+      '<p>Os participantes escaneiam e respondem no celular — as respostas montam o Pareto.</p>'+
+      '<div style="display:flex;justify-content:center;margin:14px 0"><div id="cQR" style="background:#fff;padding:12px;border-radius:12px;line-height:0"></div></div>'+
+      '<div style="font:10px ui-monospace,monospace;color:var(--muted);word-break:break-all;text-align:center">'+url+'</div>'+
+      '<p style="text-align:center;margin:12px 0 0"><a href="questionario-satisfacao.html?modo=resultado" target="_blank" rel="noopener" style="color:var(--ac);font-weight:700">Ver o Pareto ao vivo →</a></p>');
+    var h=$("cQR"); if(h){ try{ new QRCode(h,{text:url,width:220,height:220,correctLevel:QRCode.CorrectLevel.M}); }catch(e){ h.style.padding="16px"; h.style.color="#333"; h.textContent="(o QR aparece com internet na 1ª vez)"; } }
+  }
   $("ovx").addEventListener("click",closeOv);
   $("ov").addEventListener("click",function(e){ if(e.target===$("ov")) closeOv(); });
   $("contratoBtn").addEventListener("click",function(){ openOv('<h3>🤝 Contrato de convivência</h3>'+
