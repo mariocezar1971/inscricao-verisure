@@ -60,6 +60,29 @@
   .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
   .actions .sp{flex:1}
   .foot{margin-top:14px;color:var(--muted);font-size:12px;text-align:center}
+  /* ---- treino em duplas ---- */
+  .ptsec{max-width:1160px;margin:12px auto 0;padding:0 20px}
+  .ptcard{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px}
+  .pthd h2{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;margin:0}
+  .ptsub{color:var(--muted);font-size:13px;margin:6px 0 0;line-height:1.4}
+  .pttimer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  .ptdisp{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:30px;min-width:92px;text-align:center}
+  .ptdisp.warn{color:var(--red)}
+  .pttimer select{font:inherit;font-size:13px;border:1.5px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--card);color:var(--ink)}
+  .pttimer .lbl{font-size:12px;color:var(--muted);font-weight:600}
+  .ptrows{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:4px}
+  @media(max-width:760px){.ptrows{grid-template-columns:1fr}}
+  .pti{border:1px solid var(--line);border-left:5px solid var(--wc);border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+  .pti .ph{display:flex;align-items:center;gap:8px}
+  .pti .pic{width:28px;height:28px;border-radius:8px;background:var(--wc);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+  .pti .pn{font-weight:700;font-size:13.5px}
+  .pti .pd{font-size:11.5px;color:var(--muted);line-height:1.35}
+  .ptrate{display:flex;gap:5px}
+  .ptrate button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;padding:6px 4px;cursor:pointer;font:inherit;font-size:11px;font-weight:700}
+  .ptrate button.on{color:#fff;border-color:transparent}
+  .pti input.fb{font:inherit;font-size:12px;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--ink)}
+  .pti input.fb:focus{outline:none;border-color:var(--amber)}
+  .ptfoot{margin-top:12px;font-size:13px;font-weight:600}
   @media print{ .noprint{display:none!important} body{background:#fff} .wrap{max-width:100%;padding:0}
     .cards{grid-template-columns:1fr 1fr} .w textarea{min-height:0} @page{size:A4;margin:10mm} }
 </style>
@@ -130,6 +153,30 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
     <button class="btn ghost sm" id="limpar">Limpar</button>
   </div>
   <p class="foot noprint">Ferramentas do Workshop · Verisure — persuasão ética: use as armas para revelar valor real, nunca para enganar. (Cialdini descreveu depois uma 7ª: a Unidade.)</p>
+</div>
+
+<div class="ptsec noprint" id="treinoSec">
+  <div class="ptcard">
+    <div class="pthd">
+      <h2>🎭 Treino em duplas: aplique cada arma no colega</h2>
+      <p class="ptsub">Formem <b>duplas (A e B)</b>. Um por vez, tente "vender" algo <b>à sua escolha</b> (um produto, uma ideia, um plano) ao colega usando <b>só a arma da rodada</b>, dentro do tempo. O colega — o <b>alvo</b> — avalia e deixa uma dica. Depois troquem os papéis. Façam as 6 armas.</p>
+    </div>
+    <div class="pttimer">
+      <span class="ptdisp" id="ptDisp">1:00</span>
+      <button class="btn primary sm" id="ptStart">Iniciar</button>
+      <button class="btn ghost sm" id="ptReset">Zerar</button>
+      <span class="lbl">Tempo por rodada</span>
+      <select id="ptDur">
+        <option value="45">45s</option>
+        <option value="60" selected>60s</option>
+        <option value="90">90s</option>
+        <option value="120">120s</option>
+      </select>
+      <span class="ptsub" style="margin:0">Dica: 1 arma por rodada, A aplica e B avalia — depois invertam.</span>
+    </div>
+    <div class="ptrows" id="ptRows"></div>
+    <p class="ptfoot" id="ptFoot"></p>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -213,6 +260,70 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
     escassez:{app:"Condição de instalação sem custo válida só neste mês.",forca:1}
   }};
   $("contexto").value=D.contexto; render();
+</script>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  if(!$("ptRows")) return;
+  var A=[
+    {k:"reciprocidade",n:"Reciprocidade",ic:"🎁",c:"#2C8C89",d:"Dê algo de valor primeiro (uma ajuda, uma dica, um agrado)."},
+    {k:"coerencia",n:"Compromisso & Coerência",ic:"🤝",c:"#3B6FB0",d:"Consiga pequenos \"sins\" antes do pedido maior."},
+    {k:"prova",n:"Prova Social",ic:"👥",c:"#4E9A51",d:"Mostre que outros parecidos já escolheram."},
+    {k:"autoridade",n:"Autoridade",ic:"🎓",c:"#132542",d:"Prove domínio: dados, experiência, credenciais."},
+    {k:"afinidade",n:"Afinidade (Simpatia)",ic:"💬",c:"#C7841F",d:"Crie rapport: escute, ache algo em comum, elogie com sinceridade."},
+    {k:"escassez",n:"Escassez",ic:"⏳",c:"#C0392B",d:"Deixe clara a perda de não agir agora (tempo/vagas limitados)."}
+  ];
+  var RLAB=[[1,"Não colou","#C0392B"],[2,"Convincente","#C7841F"],[3,"Mandou bem","#4E9A51"]];
+  var st={}; A.forEach(function(a){ st[a.k]={r:0,fb:""}; });
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];}); }
+
+  function renderRows(){
+    $("ptRows").innerHTML=A.map(function(a){
+      var s=st[a.k];
+      var rate=RLAB.map(function(r){
+        var on=s.r===r[0];
+        var stt=on?(' style="background:'+r[2]+';color:#fff;border-color:transparent"'):'';
+        return '<button data-k="'+a.k+'" data-r="'+r[0]+'" class="'+(on?'on':'')+'"'+stt+'>'+r[1]+'</button>';
+      }).join("");
+      return '<div class="pti" style="--wc:'+a.c+'">'+
+        '<div class="ph"><span class="pic">'+a.ic+'</span><span class="pn">'+esc(a.n)+'</span></div>'+
+        '<div class="pd">'+esc(a.d)+'</div>'+
+        '<div class="ptrate">'+rate+'</div>'+
+        '<input class="fb" data-k="'+a.k+'" placeholder="O que funcionou / dica para o colega" value="'+esc(s.fb)+'">'+
+      '</div>';
+    }).join("");
+    Array.prototype.forEach.call($("ptRows").querySelectorAll(".ptrate button"),function(b){
+      b.addEventListener("click",function(){ var k=b.dataset.k; st[k].r=(st[k].r===+b.dataset.r)?0:+b.dataset.r; renderRows(); });
+    });
+    Array.prototype.forEach.call($("ptRows").querySelectorAll("input.fb"),function(inp){
+      inp.addEventListener("input",function(){ st[inp.dataset.k].fb=inp.value; });
+    });
+    foot();
+  }
+  function foot(){
+    var feitas=A.filter(function(a){return st[a.k].r>0;}).length;
+    var top=A.filter(function(a){return st[a.k].r===3;}).map(function(a){return a.n;});
+    var h='<span style="color:var(--muted)">'+feitas+'/'+A.length+' armas praticadas.</span>';
+    if(top.length) h+=' <span style="color:var(--green)">Mandaram bem: '+esc(top.join(", "))+'.</span>';
+    $("ptFoot").innerHTML=h;
+  }
+
+  // ---- cronômetro com bip ----
+  var actx;
+  function beep(){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); var o=actx.createOscillator(),g=actx.createGain(); o.connect(g); g.connect(actx.destination); o.type="sine"; o.frequency.value=880; g.gain.setValueAtTime(.0001,actx.currentTime); g.gain.exponentialRampToValueAtTime(.2,actx.currentTime+.02); o.start(); g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.5); o.stop(actx.currentTime+.5);}catch(e){} try{ if(navigator.vibrate)navigator.vibrate([200,80,200]); }catch(e){} }
+  var dur=60,left=60,tid=null,running=false;
+  function fmt(s){ var m=Math.floor(s/60),ss=s%60; return m+":"+(ss<10?"0":"")+ss; }
+  function draw(){ $("ptDisp").textContent=fmt(left); $("ptDisp").classList.toggle("warn",left<=10); }
+  function pause(){ running=false; $("ptStart").textContent="Iniciar"; if(tid){clearInterval(tid);tid=null;} }
+  function start(){ if(running)return; if(left<=0){ left=dur; } running=true; $("ptStart").textContent="Pausar"; tid=setInterval(function(){ left--; if(left<=0){ left=0; draw(); pause(); beep(); return; } draw(); },1000); }
+  function reset(){ pause(); dur=parseInt($("ptDur").value)||60; left=dur; draw(); }
+  $("ptStart").addEventListener("click",function(){ if(running)pause(); else start(); });
+  $("ptReset").addEventListener("click",reset);
+  $("ptDur").addEventListener("change",reset);
+
+  reset(); renderRows();
+})();
 </script>
 </body>
 </html>
