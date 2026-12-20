@@ -107,6 +107,7 @@
   <span class="sp"></span>
   <button id="contratoBtn" title="Lembrar o contrato">🤝 Contrato</button>
   <button id="enerBtn" title="Sortear energizador">⚡ Energizador</button>
+  <button id="musBtn" title="Fundo musical ao iniciar o cronômetro">🎵 Música</button>
   <a href="roteiro.html" id="sairBtn">✕ Sair</a>
 </div>
 
@@ -248,6 +249,34 @@
   var cards=stage.querySelectorAll(".card"), N=cards.length, cur=0;
   stage.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[data-file]'); if(a){ e.preventDefault(); toolQR(a.getAttribute('data-file'),a.getAttribute('data-label')); } });
 
+  /* ---------- fundo musical (som ambiente gerado no navegador — funciona offline) ---------- */
+  var MUS=(function(){
+    var ctx,master,lp,started=false,on=false,wanted=true;
+    try{ wanted=localStorage.getItem("verisure_mus")!=="0"; }catch(e){}
+    function build(){
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      master=ctx.createGain(); master.gain.value=0.0001; master.connect(ctx.destination);
+      lp=ctx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=950; lp.Q.value=0.3; lp.connect(master);
+      var freqs=[130.81,196.00,261.63,329.63]; // acorde de Dó maior, suave
+      freqs.forEach(function(f,i){
+        var o=ctx.createOscillator(); o.type=(i%2)?"sine":"triangle"; o.frequency.value=f;
+        var g=ctx.createGain(); g.gain.value=(i<2?0.20:0.11);
+        var lfo=ctx.createOscillator(); lfo.frequency.value=0.05+i*0.018; // tremolo lento = movimento
+        var lg=ctx.createGain(); lg.gain.value=0.05; lfo.connect(lg); lg.connect(g.gain); lfo.start();
+        o.connect(g); g.connect(lp); o.start();
+      });
+      // leve movimento no filtro, para a textura evoluir
+      var flfo=ctx.createOscillator(); flfo.frequency.value=0.03; var flg=ctx.createGain(); flg.gain.value=180;
+      flfo.connect(flg); flg.connect(lp.frequency); flfo.start();
+      started=true;
+    }
+    function start(){ if(!wanted) return; try{ if(!started) build(); if(ctx.state==="suspended") ctx.resume(); on=true;
+      var t=ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(Math.max(0.0001,master.gain.value),t); master.gain.linearRampToValueAtTime(0.06,t+1.6); }catch(e){} }
+    function stop(){ try{ if(!started||!on) return; on=false; var t=ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value,t); master.gain.linearRampToValueAtTime(0.0001,t+0.8); }catch(e){} }
+    function setWanted(w){ wanted=w; try{ localStorage.setItem("verisure_mus",w?"1":"0"); }catch(e){} if(!w) stop(); }
+    return { start:start, stop:stop, setWanted:setWanted, isWanted:function(){return wanted;} };
+  })();
+
   /* ---------- cronômetro ---------- */
   var dur=0,left=0,running=false,iv=null,beep2=false,beep0=false;
   function fmt(s){ s=Math.max(0,Math.round(s)); var m=Math.floor(s/60); return (m<10?"0":"")+m+":"+((s%60)<10?"0":"")+(s%60); }
@@ -258,11 +287,11 @@
   function tickStart(){ var t0=Date.now()-((dur-left)*1000);
     iv=setInterval(function(){ left=dur-(Date.now()-t0)/1000;
       if(left<=120 && !beep2 && dur>120){ beep2=true; tone(880); }
-      if(left<=0){ left=0; if(!beep0){beep0=true; tone(520); setTimeout(function(){tone(520);},300);} stopIv(); running=false; var g=$("tGo"); if(g)g.textContent="▶ Iniciar"; }
+      if(left<=0){ left=0; if(!beep0){beep0=true; tone(520); setTimeout(function(){tone(520);},300);} stopIv(); running=false; MUS.stop(); var g=$("tGo"); if(g)g.textContent="▶ Iniciar"; }
       paintT(); },200); }
-  function tStart(){ var g=$("tGo"); if(running){ running=false; stopIv(); if(g)g.textContent="▶ Continuar"; return; }
-    if(left<=0){ left=dur; beep2=false; beep0=false; } running=true; if(g)g.textContent="⏸ Pausar"; tickStart(); }
-  function tReset(){ running=false; stopIv(); left=dur; beep2=false; beep0=false; var g=$("tGo"); if(g)g.textContent="▶ Iniciar"; paintT(); }
+  function tStart(){ var g=$("tGo"); if(running){ running=false; stopIv(); MUS.stop(); if(g)g.textContent="▶ Continuar"; return; }
+    if(left<=0){ left=dur; beep2=false; beep0=false; } running=true; if(g)g.textContent="⏸ Pausar"; MUS.start(); tickStart(); }
+  function tReset(){ running=false; stopIv(); MUS.stop(); left=dur; beep2=false; beep0=false; var g=$("tGo"); if(g)g.textContent="▶ Iniciar"; paintT(); }
   function loadTimer(min){ running=false; stopIv(); dur=min*60; left=dur; beep2=false; beep0=false; }
 
   function renderTimerBox(c){
@@ -278,7 +307,7 @@
 
   function show(i){
     i=Math.max(0,Math.min(N-1,i));
-    running=false; stopIv();
+    running=false; stopIv(); MUS.stop();
     cards[cur].classList.remove("on"); cards[i].classList.add("on"); cur=i;
     $("count").textContent=(i+1)+"/"+N;
     renderTimerBox(CARDS[i]);
@@ -325,6 +354,11 @@
   ];
   $("enerBtn").addEventListener("click",function(){ var e=ENER[Math.floor(Math.random()*ENER.length)];
     openOv('<h3>⚡ Energizador (2\u20134 min, de pé)</h3><div class="big2">'+esc(e[0])+'</div><p>'+esc(e[1])+'</p>'); });
+
+  /* botão de música */
+  function updMusBtn(){ var b=$("musBtn"); if(!b)return; b.textContent=MUS.isWanted()?"🎵 Música":"🔇 Música"; b.style.opacity=MUS.isWanted()?"1":".55"; }
+  $("musBtn").addEventListener("click",function(){ MUS.setWanted(!MUS.isWanted()); if(MUS.isWanted() && running) MUS.start(); updMusBtn(); });
+  updMusBtn();
 
   /* início */
   (function(){ var m=(location.hash||"").match(/c(\d+)/); var i=m?parseInt(m[1],10)-1:0; show(i>0&&i<N?i:0); })();
