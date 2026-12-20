@@ -61,6 +61,30 @@
   .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
   .actions .sp{flex:1}
   .foot{margin-top:14px;color:var(--muted);font-size:12px;text-align:center}
+  /* ---- jogo de triagem 5S Digital ---- */
+  .gsec{max-width:1200px;margin:10px auto 0;padding:0 20px}
+  .gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px}
+  .ghd{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+  .ghd h2{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;margin:0}
+  .gsub{color:var(--muted);font-size:13px;margin:6px 0 0;line-height:1.4}
+  .gcount{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+  .glegend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .gleg{font-size:11px;font-weight:700;color:#fff;border-radius:20px;padding:3px 10px}
+  .gitems{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+  @media(max-width:760px){.gitems{grid-template-columns:1fr}}
+  .gi{border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:8px}
+  .gi.ok{border-color:var(--green);box-shadow:0 0 0 2px rgba(78,154,81,.2)}
+  .gi.bad{border-color:var(--red);box-shadow:0 0 0 2px rgba(192,57,43,.18)}
+  .gi .qt{font-size:13.5px;font-weight:500}
+  .gi .num{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:11px;font-weight:700;margin-right:6px}
+  .gchips{display:flex;flex-wrap:wrap;gap:5px}
+  .gchip{border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:8px;padding:5px 9px;cursor:pointer;font:inherit;font-size:11.5px;font-weight:700}
+  .gchip.sel{color:#fff;border-color:transparent}
+  .gchip.correct{outline:2px solid var(--green);outline-offset:1px}
+  .gi .why{font-size:12px;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 10px;display:none}
+  .gi.revealed .why{display:block}
+  .gactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+  .gscore{font-weight:700;font-size:14px}
   @media print{ .noprint{display:none!important} body{background:#fff} .wrap{max-width:100%;padding:0}
     .cols{grid-template-columns:repeat(5,1fr)} .s{box-shadow:none} .s textarea{min-height:0} @page{size:A4 landscape;margin:9mm} }
 </style>
@@ -125,6 +149,26 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
     <button class="btn ghost sm" id="limpar">Limpar</button>
   </div>
   <p class="foot noprint">Ferramentas do Workshop · Verisure — 5S é hábito: o senso mais difícil (e mais importante) é o 5º, a disciplina de manter.</p>
+</div>
+
+<div class="gsec noprint" id="gameSec">
+  <div class="gcard">
+    <div class="ghd">
+      <div>
+        <h2>🎮 Simulação: 5S aplicado a dados, informações e pagamentos</h2>
+        <p class="gsub">A pasta compartilhada do setor virou uma bagunça digital. Classifiquem cada item no senso 5S que resolve o problema — depois cliquem em <b>Conferir</b> para ver o gabarito e a pontuação.</p>
+      </div>
+      <span class="gcount" id="gCount">0/12 classificados</span>
+    </div>
+    <div class="glegend" id="gLegend"></div>
+    <div class="gitems" id="gItems"></div>
+    <div class="gactions">
+      <button class="btn primary" id="gCheck">Conferir / revelar gabarito</button>
+      <button class="btn ghost sm" id="gReset">Refazer</button>
+      <span class="gscore" id="gScore"></span>
+    </div>
+    <p class="gsub" style="margin-top:12px">Para discutir em grupo: <b>Seisō</b> (limpeza) aqui é corrigir/conciliar dados errados; criar a regra para manter a ordem é <b>Seiketsu</b>; cumprir sempre, auditar e dar o exemplo é <b>Shitsuke</b>. Vários itens admitem boa discussão — o importante é o raciocínio.</p>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -198,6 +242,72 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
     shitsuke:{obs:"Sem acompanhamento após arrumar.",acoes:[{txt:"Auditoria 5S semanal com nota",ok:false},{txt:"Líder dá o exemplo",ok:false}]}
   }};
   $("area").value=D.area; render();
+</script>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  if(!$("gItems")) return;
+  var SS=[["seiri","Seiri · Utilização","#C7841F"],["seiton","Seiton · Organização","#2C8C89"],["seiso","Seisō · Limpeza","#3B6FB0"],["seiketsu","Seiketsu · Padronização","#4E9A51"],["shitsuke","Shitsuke · Disciplina","#8E5AA8"]];
+  var CH=[["seiri","Seiri","#C7841F"],["seiton","Seiton","#2C8C89"],["seiso","Seisō","#3B6FB0"],["seiketsu","Seiketsu","#4E9A51"],["shitsuke","Shitsuke","#8E5AA8"]];
+  var ITENS=[
+    {t:"Três cópias quase iguais do mesmo contrato: _v1, _v2 e _final_ok", s:"seiri", y:"Guarde uma versão oficial e descarte as duplicatas — eliminar o desnecessário é o 1º senso."},
+    {t:"Boletos e planilhas de anos anteriores misturados com os do mês atual", s:"seiri", y:"Arquive ou descarte o que não se usa mais; só o necessário fica à mão (Seiri)."},
+    {t:"Caixa de e-mail com 400 mensagens, a maioria newsletter e spam", s:"seiri", y:"Descartar/arquivar o que não serve é Utilização (Seiri)."},
+    {t:"Comprovantes de pagamento espalhados no desktop, no e-mail e no WhatsApp", s:"seiton", y:"Defina um único lugar para guardar — 'um lugar para cada coisa' (Seiton)."},
+    {t:"Pasta 'Diversos' com 300 arquivos soltos; ninguém acha o que precisa", s:"seiton", y:"Organizar e identificar para achar rápido é Seiton (Organização)."},
+    {t:"O mesmo pagamento foi lançado em duas planilhas, com valores diferentes", s:"seiso", y:"Concilie e corrija o dado errado — 'limpeza' de dados é Seisō."},
+    {t:"Muitos cadastros com CPF, telefone ou e-mail em branco ou errados", s:"seiso", y:"Limpeza de dados: corrigir e completar os registros (Seisō)."},
+    {t:"Relatório com fórmulas quebradas e células mostrando #ERRO", s:"seiso", y:"Inspecionar e corrigir a fonte do erro é Seisō (Limpeza)."},
+    {t:"Criar um modelo único de nome de arquivo para todos seguirem", s:"seiketsu", y:"Criar o padrão/regra para manter a ordem é Seiketsu (Padronização)."},
+    {t:"Definir uma rotina de backup e quem pode acessar cada pasta", s:"seiketsu", y:"Padronizar rotinas e acessos sustenta os 3 primeiros sensos (Seiketsu)."},
+    {t:"Combinar uma auditoria mensal para conferir se o padrão é seguido", s:"shitsuke", y:"Manter o hábito e auditar é Shitsuke (Disciplina)."},
+    {t:"O líder dá o exemplo e corrige no dia a dia para virar cultura", s:"shitsuke", y:"Liderar pelo exemplo e sustentar o hábito é Shitsuke (Disciplina)."}
+  ];
+  var ORD=ITENS.map(function(_,i){return i;});
+  for(var a=ORD.length-1;a>0;a--){ var b=Math.floor(Math.random()*(a+1)); var tmp=ORD[a];ORD[a]=ORD[b];ORD[b]=tmp; }
+  var sel={}, revealed=false;
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];}); }
+  function sName(k){ for(var i=0;i<CH.length;i++) if(CH[i][0]===k) return CH[i][1]; return k; }
+  function count(){ var n=0; for(var k in sel) if(sel[k]) n++; return n; }
+
+  $("gLegend").innerHTML=SS.map(function(x){ return '<span class="gleg" style="background:'+x[2]+'">'+x[1]+'</span>'; }).join("");
+
+  function render(){
+    $("gItems").innerHTML=ORD.map(function(idx,pos){
+      var it=ITENS[idx]; var chosen=sel[idx]||"";
+      var ok=revealed&&chosen===it.s; var bad=revealed&&chosen&&chosen!==it.s;
+      var chips=CH.map(function(c){
+        var isSel=chosen===c[0]; var isCorrect=revealed&&c[0]===it.s;
+        var stt=isSel?(' style="background:'+c[2]+';color:#fff;border-color:transparent"'):'';
+        return '<button class="gchip'+(isSel?' sel':'')+(isCorrect?' correct':'')+'" data-i="'+idx+'" data-s="'+c[0]+'"'+stt+'>'+c[1]+'</button>';
+      }).join("");
+      return '<div class="gi'+(ok?' ok':'')+(bad?' bad':'')+(revealed?' revealed':'')+'">'+
+        '<div class="qt"><span class="num">'+(pos+1)+'.</span>'+esc(it.t)+'</div>'+
+        '<div class="gchips">'+chips+'</div>'+
+        '<div class="why"><b>Resposta: '+sName(it.s)+'.</b> '+esc(it.y)+'</div>'+
+      '</div>';
+    }).join("");
+    if(!revealed){
+      Array.prototype.forEach.call($("gItems").querySelectorAll(".gchip"),function(b){
+        b.addEventListener("click",function(){ sel[+b.dataset.i]=b.dataset.s; render(); });
+      });
+    }
+    $("gCount").textContent=count()+"/"+ITENS.length+" classificados";
+  }
+
+  $("gCheck").addEventListener("click",function(){
+    revealed=true;
+    var acertos=0; ORD.forEach(function(idx){ if(sel[idx]===ITENS[idx].s) acertos++; });
+    var pct=Math.round(acertos/ITENS.length*100);
+    var band = pct>=80?["#4E9A51","mandaram bem!"] : pct>=50?["#C7841F","no caminho — revejam os erros."] : ["#C0392B","vale discutir em grupo."];
+    $("gScore").innerHTML='<span style="color:'+band[0]+'">Acertos: '+acertos+' de '+ITENS.length+' ('+pct+'%) — '+band[1]+'</span>';
+    render();
+  });
+  $("gReset").addEventListener("click",function(){ sel={}; revealed=false; $("gScore").textContent=""; render(); });
+
+  render();
+})();
 </script>
 </body>
 </html>
