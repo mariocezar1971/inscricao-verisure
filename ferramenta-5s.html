@@ -163,7 +163,7 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
     <div class="glegend" id="gLegend"></div>
     <div class="gitems" id="gItems"></div>
     <div class="gactions">
-      <button class="btn primary" id="gCheck">Conferir / revelar gabarito</button>
+      <button class="btn primary" id="gCheck" title="Só o facilitador (com senha) revela o gabarito">🔒 Conferir / revelar gabarito</button>
       <button class="btn ghost sm" id="gReset">Refazer</button>
       <span class="gscore" id="gScore"></span>
     </div>
@@ -267,6 +267,9 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
   var ORD=ITENS.map(function(_,i){return i;});
   for(var a=ORD.length-1;a>0;a--){ var b=Math.floor(Math.random()*(a+1)); var tmp=ORD[a];ORD[a]=ORD[b];ORD[b]=tmp; }
   var sel={}, revealed=false;
+  var SENHA_FAC="verisure2025";   // senha do facilitador para revelar o gabarito — troque aqui se quiser
+  var OKKEY="verisure_gab_ok";    // lembra, neste aparelho, que o facilitador já destravou
+  function facLiberado(){ try{ return localStorage.getItem(OKKEY)==="1"; }catch(e){ return false; } }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];}); }
   function sName(k){ for(var i=0;i<CH.length;i++) if(CH[i][0]===k) return CH[i][1]; return k; }
   function count(){ var n=0; for(var k in sel) if(sel[k]) n++; return n; }
@@ -297,6 +300,12 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
   }
 
   $("gCheck").addEventListener("click",function(){
+    if(!revealed && !facLiberado()){           // só pede senha para REVELAR o gabarito
+      var sfac=prompt("🔒 Senha do facilitador para revelar o gabarito:");
+      if(sfac===null) return;                  // cancelou
+      if(sfac.trim()!==SENHA_FAC){ alert("Senha incorreta — só o facilitador revela o gabarito."); return; }
+      try{ localStorage.setItem(OKKEY,"1"); }catch(e){}
+    }
     revealed=true;
     var acertos=0; ORD.forEach(function(idx){ if(sel[idx]===ITENS[idx].s) acertos++; });
     var pct=Math.round(acertos/ITENS.length*100);
