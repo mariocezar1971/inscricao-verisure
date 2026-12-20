@@ -83,6 +83,11 @@
   .pti input.fb{font:inherit;font-size:12px;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--ink)}
   .pti input.fb:focus{outline:none;border-color:var(--amber)}
   .ptfoot{margin-top:12px;font-size:13px;font-weight:600}
+  .ptsave{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  .ptsave label{font-size:12px;color:var(--muted);font-weight:700}
+  .ptsave input{font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--card);color:var(--ink);min-width:180px}
+  .ptsave input:focus{outline:none;border-color:var(--amber)}
+  .ptsave #ptStatus{font-size:12px;color:var(--muted);font-weight:600}
   @media print{ .noprint{display:none!important} body{background:#fff} .wrap{max-width:100%;padding:0}
     .cards{grid-template-columns:1fr 1fr} .w textarea{min-height:0} @page{size:A4;margin:10mm} }
 </style>
@@ -173,6 +178,14 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
         <option value="120">120s</option>
       </select>
       <span class="ptsub" style="margin:0">Dica: 1 arma por rodada, A aplica e B avalia — depois invertam.</span>
+    </div>
+    <div class="ptsave">
+      <label for="ptDupla">Dupla</label>
+      <input id="ptDupla" placeholder="nomes dos dois (ex.: Ana & Bruno)" autocomplete="off">
+      <button class="btn primary sm" id="ptSalvar">Salvar feedbacks</button>
+      <button class="btn ghost sm" id="ptCarregar">Carregar</button>
+      <span id="ptStatus"></span>
+      <span class="ptsub" style="margin:0;flex-basis:100%">Preencha o nome do grupo lá em cima e os nomes da dupla aqui — assim o facilitador vê cada dupla no Painel.</span>
     </div>
     <div class="ptrows" id="ptRows"></div>
     <p class="ptfoot" id="ptFoot"></p>
@@ -321,6 +334,21 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
   $("ptStart").addEventListener("click",function(){ if(running)pause(); else start(); });
   $("ptReset").addEventListener("click",reset);
   $("ptDur").addEventListener("change",reset);
+
+  // ---- salvar os feedbacks da dupla (aparece no Painel do Facilitador) ----
+  var API2="https://ssolrvckfnchrwpnvegb.supabase.co/functions/v1/trabalhos-verisure";
+  function baseGrupo(){ try{ var g=document.getElementById("grupo"); return g&&g.value?g.value.trim():(localStorage.getItem("verisure_grupo")||""); }catch(e){ return ""; } }
+  function saveGrupo(){ var dp=$("ptDupla").value.trim(); if(!dp) return ""; var bg=baseGrupo(); return bg?(bg+" · "+dp):dp; }
+  function ptStatus(m,ok){ var s=$("ptStatus"); if(s){ s.textContent=m; s.style.color=(ok===false)?"var(--red)":"var(--muted)"; } }
+  function ptApi(p){ return fetch(API2,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(p)}).then(function(r){return r.json();}).catch(function(){return{ok:false};}); }
+  function ptSalvar(){ var dp=$("ptDupla").value.trim(); if(!dp){ ptStatus("informe os nomes da dupla",false); return; } var g=saveGrupo(); $("ptSalvar").disabled=true; ptStatus("salvando…");
+    ptApi({action:"save",grupo:g,ferramenta:"persuasao_treino",dados:{dupla:dp,base:baseGrupo(),itens:st}}).then(function(o){ ptStatus(o&&o.ok?"salvo ✓":"erro ao salvar",o&&o.ok); $("ptSalvar").disabled=false; }); }
+  function ptCarregar(){ var dp=$("ptDupla").value.trim(); if(!dp){ ptStatus("informe os nomes da dupla",false); return; } var g=saveGrupo(); ptStatus("carregando…");
+    ptApi({action:"get",grupo:g,ferramenta:"persuasao_treino"}).then(function(o){ var d=o&&o.dados; if(o&&o.ok&&d&&d.itens){ A.forEach(function(a){ var x=(d.itens||{})[a.k]||{}; st[a.k]={r:+x.r||0,fb:x.fb||""}; }); renderRows(); ptStatus("carregado ✓"); } else ptStatus("nada salvo p/ esta dupla"); }); }
+  try{ $("ptDupla").value=localStorage.getItem("verisure_dupla")||""; }catch(e){}
+  $("ptDupla").addEventListener("input",function(){ try{ localStorage.setItem("verisure_dupla",$("ptDupla").value.trim()); }catch(e){} });
+  $("ptSalvar").addEventListener("click",ptSalvar);
+  $("ptCarregar").addEventListener("click",ptCarregar);
 
   reset(); renderRows();
 })();
