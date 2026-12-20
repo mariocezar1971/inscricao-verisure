@@ -139,7 +139,7 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
   </div>
 
   <div class="actions noprint">
-    <button class="btn rev" id="revelar">Revelar gabarito da NASA</button>
+    <button class="btn rev" id="revelar" title="Só o facilitador (com senha) revela">🔒 Revelar gabarito da NASA</button>
     <span class="sp"></span>
     <button class="btn primary" id="salvar">Salvar</button>
     <button class="btn ghost sm" id="carregar">Carregar</button>
@@ -156,6 +156,8 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
   const FERRAMENTA="lua";
   const $=(id)=>document.getElementById(id);
   const GKEY="verisure_grupo";
+  const SENHA_FAC="verisure2025";   /* senha do facilitador para revelar o gabarito — troque aqui se quiser */
+  const OKKEY="verisure_lua_ok";    /* lembra, neste aparelho, que o facilitador já destravou */
   const ITENS=[
     {k:"oxigenio", n:"Dois tanques de oxigênio (100 lb cada)", nasa:1,  why:"Necessidade de sobrevivência mais urgente — não há ar na Lua."},
     {k:"agua",     n:"20 litros de água",                     nasa:2,  why:"Repõe a enorme perda de líquido no lado iluminado."},
@@ -246,12 +248,20 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
   async function png(){ status("gerando imagem…"); const bg=getComputedStyle(document.body).getPropertyValue('--paper')||'#fff';
     try{ const cv=await html2canvas($("board"),{scale:2,backgroundColor:bg.trim()||"#fff"}); const a=document.createElement("a"); a.href=cv.toDataURL("image/png"); a.download=("lua_"+($("grupo").value.trim()||"grupo")+".png").replace(/\s+/g,"_"); a.click(); status(""); }catch(e){ status("use Imprimir/PDF",false); } }
 
-  $("revelar").addEventListener("click",()=>{ D.revelado=!D.revelado; $("revelar").textContent=D.revelado?"Voltar a editar o ranking":"Revelar gabarito da NASA"; render(); if(D.revelado)$("score").scrollIntoView({behavior:"smooth",block:"center"}); });
+  function facLiberado(){ try{ return localStorage.getItem(OKKEY)==="1"; }catch(e){ return false; } }
+  $("revelar").addEventListener("click",()=>{
+    if(!D.revelado && !facLiberado()){           // só pede senha para REVELAR (não para voltar a editar)
+      const s=prompt("🔒 Senha do facilitador para revelar o gabarito da NASA:");
+      if(s===null) return;                        // cancelou
+      if(s.trim()!==SENHA_FAC){ alert("Senha incorreta — só o facilitador revela o gabarito."); return; }
+      try{ localStorage.setItem(OKKEY,"1"); }catch(e){}
+    }
+    D.revelado=!D.revelado; $("revelar").textContent=D.revelado?"Voltar a editar o ranking":"🔒 Revelar gabarito da NASA"; render(); if(D.revelado)$("score").scrollIntoView({behavior:"smooth",block:"center"}); });
   $("salvar").addEventListener("click",salvar);
   $("carregar").addEventListener("click",carregar);
   $("png").addEventListener("click",png);
   $("imprimir").addEventListener("click",()=>window.print());
-  $("limpar").addEventListener("click",()=>{ if(confirm("Reiniciar a dinâmica?")){ D={ordem:START.slice(),revelado:false,individual:""}; $("ind").value=""; $("revelar").textContent="Revelar gabarito da NASA"; render(); } });
+  $("limpar").addEventListener("click",()=>{ if(confirm("Reiniciar a dinâmica?")){ D={ordem:START.slice(),revelado:false,individual:""}; $("ind").value=""; $("revelar").textContent="🔒 Revelar gabarito da NASA"; render(); } });
 
   render();
 </script>
