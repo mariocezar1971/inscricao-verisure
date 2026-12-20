@@ -57,6 +57,11 @@
   .actions .sp{flex:1}
   .hinttip{font-size:12px;color:var(--muted);margin-top:8px}
   .foot{margin-top:14px;color:var(--muted);font-size:12px;text-align:center}
+  .phd{font-weight:700;font-size:14px;margin-bottom:4px}
+  .phd span{color:var(--muted);font-weight:500;font-size:12px}
+  #pchart{width:100%;height:auto;display:block;margin-top:4px}
+  .pinsight{margin-top:8px;font-size:13px;color:var(--ink-2);background:rgba(44,140,137,.08);border:1px solid rgba(44,140,137,.25);border-radius:10px;padding:10px 12px}
+  .pinsight b{color:var(--teal)}
   @media print{ .noprint{display:none!important} body{background:#fff} .wrap{max-width:100%;padding:0}
     .board{box-shadow:none;border:none} thead th,tfoot td,td.tot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     @page{size:A4 landscape;margin:12mm} }
@@ -119,6 +124,12 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
     <p class="hinttip noprint">Dica: clique numa célula para somar <b>+1</b> (contagem rápida) ou digite o número direto.</p>
   </div>
 
+  <div class="board" id="paretoBox" style="margin-top:14px">
+    <div class="phd">📊 Pareto dos itens <span>— por total de ocorrências (atualiza com a folha)</span></div>
+    <canvas id="pchart" width="760" height="380"></canvas>
+    <div class="pinsight" id="pinsight"></div>
+  </div>
+
   <div class="actions noprint">
     <span class="sp"></span>
     <button class="btn primary" id="salvar">Salvar</button>
@@ -167,7 +178,53 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
     $("tbl").querySelectorAll('input[data-vr]').forEach(i=>i.addEventListener("input",()=>{ D.itens[+i.dataset.vr].c[+i.dataset.vc]=Math.max(0,parseInt(i.value)||0); render(); i.blur(); }));
     $("tbl").querySelectorAll('td.cell').forEach(td=>td.addEventListener("click",e=>{ if(e.target.tagName==="INPUT")return; const r=+td.dataset.cellr,c=+td.dataset.cellc; D.itens[r].c[c]=(+D.itens[r].c[c]||0)+1; render(); }));
     $("tbl").querySelectorAll('button[data-delrow]').forEach(b=>b.addEventListener("click",()=>{ D.itens.splice(+b.dataset.delrow,1); if(!D.itens.length)D.itens.push(newItem()); render(); }));
+    drawPareto();
   }
+
+  // ---------- Pareto ao vivo (total por item) ----------
+  function roundRect(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  function drawPareto(){
+    var cv=$("pchart"); if(!cv) return; var ctx=cv.getContext("2d");
+    var cssW=cv.clientWidth||760, W=760, H=380, dpr=window.devicePixelRatio||1;
+    cv.width=W*dpr; cv.height=H*dpr; cv.style.height=(H*(cssW/W))+"px"; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var st=getComputedStyle(document.body);
+    var col={ink:st.getPropertyValue('--ink'),muted:st.getPropertyValue('--muted'),line:st.getPropertyValue('--line'),
+             amber:st.getPropertyValue('--amber-deep')||'#C7841F',teal:st.getPropertyValue('--teal')||'#2C8C89',navy:st.getPropertyValue('--navy')||'#132542'};
+    var items=D.itens.map(function(it){ return {item:(it.nome||'').trim()||'(sem nome)',freq:it.c.reduce(function(s,v){return s+(+v||0);},0)}; }).filter(function(r){return r.freq>0;});
+    items.sort(function(a,b){return b.freq-a.freq;});
+    var total=items.reduce(function(s,r){return s+r.freq;},0);
+    var padL=40,padR=46,padT=20,padB=74,plotW=W-padL-padR,plotH=H-padT-padB;
+    ctx.strokeStyle=col.line; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,padT+plotH); ctx.lineTo(padL+plotW,padT+plotH); ctx.stroke();
+    if(!items.length||!total){ ctx.fillStyle=col.muted; ctx.font='14px "IBM Plex Sans"'; ctx.textAlign='center'; ctx.fillText("Preencha a folha para ver o Pareto.",W/2,H/2);
+      $("pinsight").innerHTML="Conforme você conta as ocorrências, o gráfico mostra os <b>poucos vitais</b> — os itens que concentram a maioria dos casos."; return; }
+    var maxFreq=Math.max.apply(null,items.map(function(r){return r.freq;}));
+    ctx.textAlign='right'; ctx.fillStyle=col.muted; ctx.font='11px "IBM Plex Mono"';
+    for(var p=0;p<=100;p+=25){ var y=padT+plotH-(p/100)*plotH; ctx.fillText(p+"%",padL+plotW+40,y+3);
+      ctx.strokeStyle=col.line; ctx.globalAlpha=.5; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+plotW,y); ctx.stroke(); ctx.globalAlpha=1; }
+    var ticks=Math.min(4,maxFreq);
+    for(var k=0;k<=ticks;k++){ var val=Math.round(maxFreq*k/(ticks||1)); var yy=padT+plotH-(val/maxFreq)*plotH; ctx.fillText(String(val),padL-6,yy+3); }
+    var n=items.length,gap=10,bw=Math.max(8,(plotW-gap*n)/n),cum=0,linePts=[];
+    var y80=padT+plotH-0.8*plotH;
+    ctx.strokeStyle=col.muted; ctx.setLineDash([5,4]); ctx.globalAlpha=.8; ctx.beginPath(); ctx.moveTo(padL,y80); ctx.lineTo(padL+plotW,y80); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+    ctx.fillStyle=col.muted; ctx.textAlign='left'; ctx.font='10px "IBM Plex Mono"'; ctx.fillText("80%",padL+2,y80-4);
+    var vitais=0,passou80=false;
+    items.forEach(function(r,i){
+      var x=padL+gap/2+i*(bw+gap),h=(r.freq/maxFreq)*plotH,y=padT+plotH-h;
+      cum+=r.freq; var pct=cum/total*100;
+      if(!passou80){ vitais++; if(pct>=80) passou80=true; }
+      ctx.fillStyle=(i<vitais)?col.teal:col.amber; roundRect(ctx,x,y,bw,h,4); ctx.fill();
+      ctx.fillStyle=col.ink; ctx.font='11px "IBM Plex Sans"'; ctx.textAlign='center'; ctx.fillText(String(r.freq),x+bw/2,y-5);
+      ctx.save(); ctx.translate(x+bw/2,padT+plotH+8); ctx.rotate(-Math.PI/9); ctx.textAlign='right'; ctx.fillStyle=col.muted; ctx.font='10px "IBM Plex Sans"';
+      ctx.fillText(r.item.length>20?r.item.slice(0,19)+"…":r.item,0,0); ctx.restore();
+      linePts.push({x:x+bw/2,y:padT+plotH-(pct/100)*plotH});
+    });
+    ctx.strokeStyle=col.navy; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(padL,padT+plotH); linePts.forEach(function(pt){ctx.lineTo(pt.x,pt.y);}); ctx.stroke();
+    ctx.fillStyle=col.navy; linePts.forEach(function(pt){ ctx.beginPath(); ctx.arc(pt.x,pt.y,3.2,0,7); ctx.fill(); });
+    var vitalItens=items.slice(0,vitais).map(function(r){return r.item;}).filter(Boolean);
+    var pctVitais=Math.round(items.slice(0,vitais).reduce(function(s,r){return s+r.freq;},0)/total*100);
+    $("pinsight").innerHTML='<b>Poucos vitais:</b> '+vitais+' de '+n+' itens ('+esc(vitalItens.join(", "))+') concentram <b>'+pctVitais+'%</b> das ocorrências. Ataque estes primeiro.';
+  }
+  window.addEventListener("resize",drawPareto);
 
   $("addItem").addEventListener("click",()=>{ D.itens.push(newItem()); render(); });
   $("addCol").addEventListener("click",()=>{ D.colunas.push("Nov"); D.itens.forEach(it=>it.c.push(0)); render(); });
