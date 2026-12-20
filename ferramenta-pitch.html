@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch à banca · Ferramentas Verisure</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#132542">
+<link rel="apple-touch-icon" href="icon.svg">
+<script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#0E1729; --ink-2:#33415A; --muted:#647089; --paper:#F4F6FA; --card:#FFFFFF; --line:#E4E9F1;
+    --navy:#132542; --amber:#E8A33D; --amber-deep:#C7841F; --teal:#2C8C89; --red:#C0392B; --green:#4E9A51; --blue:#3B6FB0;
+    --shadow:0 16px 40px -22px rgba(15,23,41,.35); }
+  @media (prefers-color-scheme: dark){ :root{ --ink:#E9EEF6; --ink-2:#B9C5D8; --muted:#8598B2; --paper:#0A111E; --card:#131E33; --line:#233248; --navy:#0E1B30; } }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px}
+  h1,h2{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;margin:0}
+  a{color:var(--amber-deep)}
+  header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;background:linear-gradient(160deg,var(--blue),var(--navy))}
+  .brand h1{font-size:20px}
+  .brand p{margin:0;color:var(--muted);font-size:12.5px}
+  .grpbar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  .grpbar label{font-size:12px;color:var(--muted);font-weight:600}
+  .grpbar input{font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--card);color:var(--ink);width:150px}
+  .grpbar input:focus{outline:none;border-color:var(--amber)}
+  #status{font-size:12px;color:var(--muted);min-width:80px}
+
+  .grid{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  .card .hd{padding:13px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+  .card .bd{padding:14px 16px}
+
+  .sec{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:11px}
+  .sec .st{display:flex;align-items:baseline;gap:8px;justify-content:space-between;margin-bottom:7px}
+  .sec .st b{font-size:14.5px}
+  .sec .st .t{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--blue);font-weight:600;white-space:nowrap}
+  .sec .hint{font-size:12px;color:var(--muted);margin:0 0 7px}
+  .sec textarea{width:100%;font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:9px 10px;min-height:52px;resize:vertical}
+  .sec textarea:focus{outline:none;border-color:var(--amber)}
+
+  .btn{appearance:none;border:none;cursor:pointer;font:inherit;font-weight:700;font-size:14px;border-radius:10px;padding:10px 14px}
+  .btn.primary{background:linear-gradient(180deg,var(--amber),var(--amber-deep));color:#20160A}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink-2)}
+  .btn.sm{font-size:13px;padding:8px 11px}
+  .btn:disabled{opacity:.6;cursor:progress}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+
+  /* cronômetro */
+  .timer{text-align:center}
+  .timer .tval{font:800 52px/1.05 "IBM Plex Mono",ui-monospace,monospace;color:var(--teal);margin:4px 0}
+  .timer .barwrap{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 12px}
+  .timer .pfill{display:block;height:100%;width:100%;background:var(--green);transition:width .3s,background .3s}
+  .timer .btns{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+  .crit{font-size:12.5px;color:var(--ink-2)}
+  .crit li{margin:3px 0}
+  .foot{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
+  @media print{ .noprint{display:none!important} body{background:#fff} .card{box-shadow:none} .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="vz-nav noprint" style="position:sticky;top:0;z-index:55;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:9px 12px;background:#0B1526;box-shadow:0 2px 10px rgba(0,0,0,.25)"><a href="ferramentas.html" style="color:#EAF0F8;text-decoration:none;font:700 13.5px system-ui,sans-serif;border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:9px 13px;white-space:nowrap">🏠 Hub</a><a href="roteiro.html" style="color:#EAF0F8;text-decoration:none;font:700 13.5px system-ui,sans-serif;border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:9px 13px;white-space:nowrap">📋 Roteiro</a><a href="ferramenta-pmcanvas.html" style="color:#EAF0F8;text-decoration:none;font:700 13.5px system-ui,sans-serif;border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:9px 13px;white-space:nowrap">▧ PM Canvas</a><span style="flex:1"></span></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="mk">🎤</span>
+      <div><h1>Pitch à banca</h1><p>Monte o pitch de 3 minutos do projeto · Bloco 2 (PM Canvas)</p></div>
+    </div>
+    <div class="grpbar noprint">
+      <label for="grupo">Grupo</label>
+      <input id="grupo" placeholder="Ex.: Grupo Azul" autocomplete="off">
+      <span id="status"></span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- Roteiro do pitch -->
+    <section class="card">
+      <div class="hd">Roteiro do pitch — do canvas para a banca <span style="color:var(--muted);font-weight:500;font-size:12px" id="tituloGrupo"></span></div>
+      <div class="bd" id="secoes"></div>
+    </section>
+
+    <!-- Lateral: cronômetro + critérios -->
+    <section class="card noprint">
+      <div class="hd">Ensaio · 3 minutos</div>
+      <div class="bd">
+        <div class="timer">
+          <div class="tval" id="tval">03:00</div>
+          <div class="barwrap"><i class="pfill" id="tfill"></i></div>
+          <div class="btns">
+            <button class="btn primary" id="go">▶ Iniciar</button>
+            <button class="btn ghost sm" id="reset">↺ Reiniciar</button>
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);margin:10px 0 0">Sino aos 30 s e no fim. A banca corta no tempo!</p>
+        </div>
+        <div style="border-top:1px dashed var(--line);margin:14px 0 10px"></div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:6px">⚖️ A banca avalia</div>
+        <ul class="crit" style="margin:0;padding-left:18px">
+          <li>Clareza do problema e da solução</li>
+          <li>Retorno/benefício convincente</li>
+          <li>Investimento e prazo realistas</li>
+          <li>Riscos reconhecidos</li>
+          <li>Pedido claro + tempo respeitado</li>
+        </ul>
+        <div class="actions" style="margin-top:14px">
+          <button class="btn primary" id="salvar">Salvar</button>
+          <button class="btn ghost sm" id="carregar">Carregar</button>
+          <button class="btn ghost sm" id="imprimir">Imprimir / PDF</button>
+          <button class="btn ghost sm" id="limpar">Limpar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <p class="foot">Ferramentas do Workshop · Verisure — o trabalho é salvo pelo nome do grupo. Use o MESMO caso do Bloco 1.</p>
+</div>
+
+<script>
+  var API="https://ssolrvckfnchrwpnvegb.supabase.co/functions/v1/trabalhos-verisure";
+  var FERRAMENTA="pitch";
+  var GKEY="verisure_grupo";
+  function $(id){return document.getElementById(id);}
+  function qp(k){ try{return new URLSearchParams(location.search).get(k)||"";}catch(e){return"";} }
+  if(qp("qr")==="1"){ document.querySelectorAll(".vz-nav").forEach(function(n){n.style.display="none"}); }
+
+  var SECOES=[
+    {k:"gancho",t:"~15 s",b:"🎣 Gancho (abertura)",h:"Uma frase forte que prende a banca: um dado, uma pergunta ou a dor em número.",ph:"Ex.: “A cada 10 chamados, 4 voltam por falta de peça — e isso custa R$ X por mês.”"},
+    {k:"problema",t:"~25 s",b:"❗ Problema / dor",h:"Qual dor do cliente/negócio o projeto resolve (o MESMO caso do Bloco 1).",ph:"Qual é o problema e quem sente?"},
+    {k:"solucao",t:"~40 s",b:"💡 Solução (o projeto)",h:"O que é o projeto, em 1–2 frases — direto ao ponto.",ph:"O que vamos fazer?"},
+    {k:"beneficios",t:"~40 s",b:"📈 Benefícios / retorno",h:"O que a banca ganha: impacto, economia, qualidade, prazo. Use números quando der.",ph:"Qual o retorno? Quanto melhora?"},
+    {k:"investimento",t:"~25 s",b:"💰 Investimento e prazo",h:"Quanto custa e quando entrega (recursos, pessoas, tempo).",ph:"Quanto e quando?"},
+    {k:"riscos",t:"~15 s",b:"⚠️ Riscos e mitigação",h:"Os 1–2 principais riscos e como vocês os controlam.",ph:"O que pode dar errado e o plano B."},
+    {k:"pedido",t:"~20 s",b:"🙌 O pedido (CTA)",h:"O que vocês pedem à banca ao final: aprovação, verba, apoio, decisão.",ph:"Ex.: “Pedimos a aprovação do piloto com R$ X por 60 dias.”"}
+  ];
+  var DADOS={};
+
+  // grupo
+  try{ $("grupo").value=localStorage.getItem(GKEY)||""; }catch(e){}
+  function setTitulo(){ var g=$("grupo").value.trim(); $("tituloGrupo").textContent=g?("— "+g):""; }
+  $("grupo").addEventListener("input",function(){ try{localStorage.setItem(GKEY,$("grupo").value.trim());}catch(e){}; setTitulo(); });
+  setTitulo();
+  function status(msg,ok){ $("status").textContent=msg; $("status").style.color=(ok===false)?"var(--red)":"var(--muted)"; }
+
+  // render seções
+  function render(){
+    $("secoes").innerHTML=SECOES.map(function(s){
+      var v=(DADOS[s.k]||"").replace(/</g,"&lt;");
+      return '<div class="sec"><div class="st"><b>'+s.b+'</b><span class="t">'+s.t+'</span></div>'+
+        '<p class="hint">'+s.h+'</p>'+
+        '<textarea data-k="'+s.k+'" placeholder="'+s.ph.replace(/"/g,"&quot;")+'">'+v+'</textarea></div>';
+    }).join("");
+    $("secoes").querySelectorAll("textarea").forEach(function(ta){
+      ta.addEventListener("input",function(){ DADOS[ta.getAttribute("data-k")]=ta.value; });
+    });
+  }
+  render();
+
+  // ---------- backend ----------
+  async function api(payload){
+    var r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+    return r.json().catch(function(){return{ok:false};});
+  }
+  async function salvar(){
+    var grupo=$("grupo").value.trim();
+    if(!grupo){ status("informe o grupo",false); $("grupo").focus(); return; }
+    $("salvar").disabled=true; status("salvando…");
+    var out=await api({action:"save",grupo:grupo,ferramenta:FERRAMENTA,dados:{secoes:DADOS}});
+    status(out.ok?"salvo ✓":"erro ao salvar",out.ok); $("salvar").disabled=false;
+  }
+  async function carregar(){
+    var grupo=$("grupo").value.trim();
+    if(!grupo){ status("informe o grupo",false); return; }
+    status("carregando…");
+    var out=await api({action:"get",grupo:grupo,ferramenta:FERRAMENTA});
+    if(out.ok && out.dados && out.dados.secoes){ DADOS=out.dados.secoes||{}; render(); status("carregado ✓"); }
+    else status("nada salvo p/ este grupo");
+  }
+
+  // ---------- cronômetro 3 min ----------
+  var DUR=3*60, left=DUR, running=false, iv=null, b30=false, b0=false;
+  function fmt(s){ s=Math.max(0,Math.round(s)); var m=Math.floor(s/60); return (m<10?"0":"")+m+":"+((s%60)<10?"0":"")+(s%60); }
+  function tone(f){ try{var a=new (window.AudioContext||window.webkitAudioContext)();var o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.001,a.currentTime);g.gain.exponentialRampToValueAtTime(.4,a.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6);}catch(e){} if(navigator.vibrate)navigator.vibrate(250); }
+  function paint(){ $("tval").textContent=fmt(left); var f=DUR>0?left/DUR:0; $("tfill").style.width=Math.max(0,f*100)+"%";
+    var col=left<=0?"var(--red)":(left<=30?"var(--amber)":"var(--green)"); $("tfill").style.background=col; $("tval").style.color=col; }
+  function tick(){ var t0=Date.now()-((DUR-left)*1000);
+    iv=setInterval(function(){ left=DUR-(Date.now()-t0)/1000;
+      if(left<=30 && !b30){ b30=true; tone(880); }
+      if(left<=0){ left=0; if(!b0){ b0=true; tone(520); setTimeout(function(){tone(520);},300); } clearInterval(iv); iv=null; running=false; $("go").textContent="▶ Iniciar"; }
+      paint(); },200); }
+  function go(){ if(running){ running=false; clearInterval(iv); iv=null; $("go").textContent="▶ Continuar"; return; }
+    if(left<=0){ left=DUR; b30=false; b0=false; } running=true; $("go").textContent="⏸ Pausar"; tick(); }
+  function reset(){ running=false; if(iv)clearInterval(iv); iv=null; left=DUR; b30=false; b0=false; $("go").textContent="▶ Iniciar"; paint(); }
+
+  $("go").addEventListener("click",go);
+  $("reset").addEventListener("click",reset);
+  $("salvar").addEventListener("click",salvar);
+  $("carregar").addEventListener("click",carregar);
+  $("imprimir").addEventListener("click",function(){ window.print(); });
+  $("limpar").addEventListener("click",function(){ if(confirm("Limpar todo o pitch?")){ DADOS={}; render(); } });
+  paint();
+</script>
+</body>
+</html>
