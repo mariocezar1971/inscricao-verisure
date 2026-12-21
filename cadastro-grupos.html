@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro de Grupos · Workshop Verisure</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B1526">
+<link rel="apple-touch-icon" href="icon.svg">
+<script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#0E1729; --ink-2:#33415A; --muted:#647089; --paper:#F4F6FA; --card:#FFFFFF; --line:#E4E9F1;
+    --navy:#132542; --navy-2:#0B1526; --amber:#E8A33D; --amber-deep:#C7841F; --teal:#2C8C89; --red:#C0392B; --green:#4E9A51; --blue:#3B6FB0;
+    --shadow:0 16px 40px -22px rgba(15,23,41,.35); }
+  @media (prefers-color-scheme: dark){ :root{ --ink:#E9EEF6; --ink-2:#B9C5D8; --muted:#8598B2; --paper:#0A111E; --card:#131E33; --line:#233248; --navy:#0E1B30; --navy-2:#070E1B; } }
+  *{box-sizing:border-box} html,body{margin:0} [hidden]{display:none!important}
+  body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px}
+  h1{font-family:"Bricolage Grotesque",sans-serif;margin:0;font-size:20px}
+  header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:rgba(44,140,137,.15);color:var(--teal)}
+  .brand p{margin:0;color:var(--muted);font-size:12.5px}
+  .btn{appearance:none;border:none;cursor:pointer;font:inherit;font-weight:700;font-size:14px;border-radius:10px;padding:10px 14px}
+  .btn.primary{background:linear-gradient(180deg,var(--amber),var(--amber-deep));color:#20160A}
+  .btn.ghost{background:var(--card);border:1.5px solid var(--line);color:var(--ink-2)}
+  .btn.sm{font-size:13px;padding:8px 11px}
+  .btn.danger{background:transparent;border:1.5px solid rgba(192,57,43,.4);color:var(--red)}
+  #status{font-size:13px;color:var(--muted);font-weight:600}
+  .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .topbar .fld{display:flex;flex-direction:column;gap:4px}
+  .topbar label{font-size:11px;font-weight:700;color:var(--muted)}
+  .topbar input{font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--card);color:var(--ink)}
+  .topbar input:focus{outline:none;border-color:var(--amber)}
+  .topbar input.n{width:80px;text-align:center}
+  .sp{flex:1}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .gcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;box-shadow:var(--shadow);padding:13px 14px;display:flex;flex-direction:column;gap:8px}
+  .gcard .gh{display:flex;gap:8px;align-items:center}
+  .gcard .gh input{flex:1;font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--card);color:var(--ink)}
+  .gcard .gh input:focus{outline:none;border-color:var(--amber)}
+  .gcard .gh .del{border:none;background:transparent;color:var(--red);cursor:pointer;font-size:18px;opacity:.6}
+  .gcard .gh .del:hover{opacity:1}
+  .mlbl{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .mem{display:flex;flex-wrap:wrap;gap:6px}
+  .mem .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(44,140,137,.1);border:1px solid rgba(44,140,137,.28);color:var(--teal);border-radius:16px;padding:3px 6px 3px 10px;font-size:12.5px;font-weight:600}
+  .mem .chip button{border:none;background:transparent;color:var(--red);cursor:pointer;font-size:14px;line-height:1;opacity:.6}
+  .mem .chip button:hover{opacity:1}
+  .addm{display:flex;gap:6px}
+  .addm input{flex:1;font:inherit;font-size:13px;border:1.5px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--card);color:var(--ink)}
+  .addm input:focus{outline:none;border-color:var(--amber)}
+  .addm button{border:none;background:var(--teal);color:#fff;border-radius:8px;padding:0 11px;cursor:pointer;font-weight:700}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+  .foot{color:var(--muted);font-size:12.5px;margin-top:8px}
+  .empty{color:var(--muted);text-align:center;padding:30px 10px;font-size:14px;border:1px dashed var(--line);border-radius:14px}
+</style>
+</head>
+<body>
+<div class="vz-nav noprint" style="position:sticky;top:0;z-index:55;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:9px 12px;background:#0B1526;box-shadow:0 2px 10px rgba(0,0,0,.25)">
+  <a href="ferramentas.html" style="color:#EAF0F8;text-decoration:none;font:700 13.5px system-ui,sans-serif;border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:9px 13px">🏠 Hub</a>
+  <a href="roteiro.html" style="color:#EAF0F8;text-decoration:none;font:700 13.5px system-ui,sans-serif;border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:9px 13px">📋 Roteiro</a>
+  <a href="painel-facilitador.html" style="color:#EAF0F8;text-decoration:none;font:700 13.5px system-ui,sans-serif;border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:9px 13px">📊 Painel</a>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="mk">👥</span><div><h1>Cadastro de Grupos</h1><p>Defina os grupos e os membros · aparecem na lista suspensa das ferramentas</p></div></div>
+    <span id="status"></span>
+  </header>
+
+  <div class="topbar">
+    <div class="fld"><label for="sala">Sala / turma</label><input id="sala" placeholder="ex.: VERISURE" autocomplete="off"></div>
+    <div class="fld"><label for="nger">Gerar grupos</label><input id="nger" class="n" type="number" min="1" max="30" value="6"></div>
+    <button class="btn ghost sm" id="gerar">Gerar "Grupo 1…N"</button>
+    <button class="btn ghost sm" id="addGrupo">+ Adicionar grupo</button>
+    <span class="sp"></span>
+    <button class="btn primary" id="salvar">Salvar na nuvem</button>
+    <button class="btn ghost sm" id="carregar">Recarregar</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>Nenhum grupo ainda. Clique em <b>Gerar</b> ou <b>+ Adicionar grupo</b>.</div>
+
+  <p class="foot">Dica: o nome que você colocar aqui é exatamente o que aparecerá na <b>lista suspensa "Grupo"</b> das ferramentas e no Painel do Facilitador. Clique em <b>Salvar na nuvem</b> para publicar a lista para todos os aparelhos.</p>
+</div>
+
+<script>
+  var API="https://ssolrvckfnchrwpnvegb.supabase.co/functions/v1/trabalhos-verisure";
+  var CFG_GRUPO="__verisure__", CFG_FERR="grupos", CACHE="verisure_grupos_cache";
+  var $=function(id){return document.getElementById(id);};
+  var D={ sala:"VERISURE", grupos:[] };
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];}); }
+  function status(m,ok){ $("status").textContent=m||""; $("status").style.color=(ok===false)?"var(--red)":(ok===true?"var(--green)":"var(--muted)"); }
+
+  function render(){
+    $("sala").value=D.sala||"";
+    $("empty").hidden = D.grupos.length>0;
+    $("grid").innerHTML=D.grupos.map(function(g,gi){
+      var chips=(g.membros||[]).map(function(m,mi){ return '<span class="chip">'+esc(m)+'<button data-delm="'+gi+'" data-mi="'+mi+'" title="remover">×</button></span>'; }).join("");
+      return '<div class="gcard">'+
+        '<div class="gh"><input data-nome="'+gi+'" value="'+esc(g.nome)+'" placeholder="Nome do grupo (ex.: Grupo 1)"><button class="del" data-delg="'+gi+'" title="remover grupo">🗑</button></div>'+
+        '<div class="mlbl">Membros ('+(g.membros||[]).length+')</div>'+
+        '<div class="mem">'+(chips||'<span style="color:var(--muted);font-size:12.5px">sem membros ainda</span>')+'</div>'+
+        '<div class="addm"><input data-addm="'+gi+'" placeholder="nome do membro e Enter"><button data-addbtn="'+gi+'">+</button></div>'+
+      '</div>';
+    }).join("");
+    // wire
+    Array.prototype.forEach.call($("grid").querySelectorAll("input[data-nome]"),function(inp){ inp.addEventListener("input",function(){ D.grupos[+inp.dataset.nome].nome=inp.value; }); });
+    Array.prototype.forEach.call($("grid").querySelectorAll("button[data-delg]"),function(b){ b.addEventListener("click",function(){ D.grupos.splice(+b.dataset.delg,1); render(); }); });
+    Array.prototype.forEach.call($("grid").querySelectorAll("button[data-delm]"),function(b){ b.addEventListener("click",function(){ D.grupos[+b.dataset.delm].membros.splice(+b.dataset.mi,1); render(); }); });
+    Array.prototype.forEach.call($("grid").querySelectorAll("button[data-addbtn]"),function(b){ b.addEventListener("click",function(){ addMembro(+b.dataset.addbtn); }); });
+    Array.prototype.forEach.call($("grid").querySelectorAll("input[data-addm]"),function(inp){ inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); addMembro(+inp.dataset.addm); } }); });
+  }
+  function addMembro(gi){ var inp=$("grid").querySelector('input[data-addm="'+gi+'"]'); if(!inp)return; var v=inp.value.trim(); if(!v)return; if(!D.grupos[gi].membros)D.grupos[gi].membros=[]; D.grupos[gi].membros.push(v); inp.value=""; render(); var again=$("grid").querySelector('input[data-addm="'+gi+'"]'); if(again)again.focus(); }
+
+  $("sala").addEventListener("input",function(){ D.sala=$("sala").value; });
+  $("addGrupo").addEventListener("click",function(){ D.grupos.push({nome:"Grupo "+(D.grupos.length+1),membros:[]}); render(); });
+  $("gerar").addEventListener("click",function(){ var n=Math.max(1,Math.min(30,parseInt($("nger").value)||6));
+    if(D.grupos.length && !confirm("Isso substitui a lista atual por Grupo 1…"+n+". Continuar?")) return;
+    D.grupos=[]; for(var i=1;i<=n;i++) D.grupos.push({nome:"Grupo "+i,membros:[]}); render(); });
+
+  function api(p){ return fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(p)}).then(function(r){return r.json();}).catch(function(){return{ok:false};}); }
+  $("salvar").addEventListener("click",function(){
+    D.grupos=D.grupos.filter(function(g){ return String(g.nome||"").trim(); });
+    D.grupos.forEach(function(g){ g.nome=String(g.nome||"").trim(); g.membros=(g.membros||[]).map(function(m){return String(m||"").trim();}).filter(Boolean); });
+    $("salvar").disabled=true; status("salvando…");
+    api({action:"save",grupo:CFG_GRUPO,ferramenta:CFG_FERR,dados:D}).then(function(o){
+      status(o&&o.ok?"salvo na nuvem ✓":"erro ao salvar",o&&o.ok);
+      try{ localStorage.setItem(CACHE,JSON.stringify(D.grupos.map(function(g){return g.nome;}))); }catch(e){}
+      $("salvar").disabled=false; render(); });
+  });
+  function carregar(){ status("carregando…");
+    api({action:"get",grupo:CFG_GRUPO,ferramenta:CFG_FERR}).then(function(o){ var d=o&&o.dados;
+      if(o&&o.ok&&d&&Array.isArray(d.grupos)){ D={ sala:d.sala||"VERISURE", grupos:d.grupos.map(function(g){ return {nome:String(g.nome||""),membros:Array.isArray(g.membros)?g.membros.map(String):[]}; }) }; render(); status(D.grupos.length+" grupo(s) carregado(s)",true); }
+      else { status("nenhum cadastro ainda — crie e salve"); render(); } });
+  }
+  $("carregar").addEventListener("click",carregar);
+
+  carregar();
+</script>
+</body>
+</html>
