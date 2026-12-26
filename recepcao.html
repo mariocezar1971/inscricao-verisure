@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Recepção · Workshop Verisure</title>
+<title>Recepção · Workshop Imersão</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0B1526">
@@ -90,7 +90,7 @@
   <div class="top">
     <div class="brand">
       <div class="mk">👋</div>
-      <div><div class="kick">Workshop Verisure · Credenciamento</div><div class="ev" id="ev">Seja bem-vindo(a)!</div></div>
+      <div><div class="kick">Workshop Imersão · Credenciamento</div><div class="ev" id="ev">Seja bem-vindo(a)!</div></div>
     </div>
     <span class="sp"></span>
     <div><div class="clock" id="clock">--:--</div><div class="date" id="date">—</div></div>
@@ -127,10 +127,9 @@
 (function(){
   function $(id){return document.getElementById(id);}
   function qp(k,d){ try{ var v=new URLSearchParams(location.search).get(k); return (v===null||v==="")?d:v; }catch(e){ return d; } }
-  function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
 
   /* ---- config via URL ---- */
-  var TITULO = qp("titulo","Workshop Verisure");
+  var TITULO = qp("titulo","Workshop Imersão");
   var INICIO = qp("inicio","08:00");                 // horário da abertura (HH:MM)
   var WIFI   = qp("wifi","");                         // nome da rede
   var SENHA  = qp("senha","");                        // senha do wi-fi
@@ -152,10 +151,11 @@
   } else {
     $("wifiBody").innerHTML = '<div style="color:var(--ink-2);font-size:clamp(14px,1.6vw,20px);font-weight:600;padding:6px 0">Peça a senha na recepção 🙂</div>';
   }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
 
   /* ---- painéis que giram ---- */
   var PANELS = [
-    '<div class="big">Bem-vindo(a) ao <span class="hl">Workshop Verisure</span></div><div class="lead">Quatro competências, uma jornada: Qualidade · Projetos · Vendas · Storytelling.</div>',
+    '<div class="big">Bem-vindo(a) ao <span class="hl">Workshop Imersão</span></div><div class="lead">Quatro competências, uma jornada: Qualidade · Projetos · Vendas · Storytelling.</div>',
     '<div class="big">Vamos <span class="hl">começar bem</span></div><ol>'+
       '<li><span class="n">1</span><span>Pegue seu <b>crachá colorido</b> — a cor é o seu grupo</span></li>'+
       '<li><span class="n">2</span><span>Sente na <b>ilha da sua cor</b></span></li>'+
@@ -201,12 +201,18 @@
     if(!document.fullscreenElement){ (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el); }
     else{ (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document); } });
 
-  /* ---- música de fundo opcional (audio/recepcao.mp3) ---- */
+  /* ---- música de fundo (audio/recepcao.mp3) — ligada por padrão ---- */
   var amb=new Audio("audio/recepcao.mp3"); amb.loop=true; amb.volume=0.2;
-  var want=false;
+  var want=true;                                   // começa ligada
   function setBtn(){ $("muteBtn").textContent = want ? "🔊" : "🔈"; }
+  function tryPlay(){ if(want){ amb.play().catch(function(){}); } }   // pode exigir 1º gesto do navegador
   $("muteBtn").addEventListener("click",function(e){ e.stopPropagation(); want=!want; if(want){ amb.play().catch(function(){ want=false; setBtn(); }); } else { try{amb.pause();}catch(_){} } setBtn(); });
   setBtn();
+  // tenta tocar assim que a tela abre; se o navegador bloquear, começa no 1º gesto
+  tryPlay();
+  var primed=false;
+  function primeAudio(){ if(primed) return; primed=true; tryPlay(); }
+  ["pointerdown","keydown","touchstart","click"].forEach(function(ev){ document.addEventListener(ev,primeAudio,{passive:true}); });
 
   /* ---- auto-ocultar os botões ---- */
   var idle=null;

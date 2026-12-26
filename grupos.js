@@ -1,4 +1,4 @@
-/* Verisure — lista suspensa de grupos no campo #grupo.
+/* Imersão — lista suspensa de grupos no campo #grupo.
    Transforma o campo "Grupo" das ferramentas em uma lista suspensa com os
    grupos cadastrados em cadastro-grupos.html. Não é destrutivo: o campo
    continua aceitando texto livre, e funciona offline (guarda um cache local). */

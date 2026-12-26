@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Conduzir · Workshop Verisure</title>
+<title>Conduzir · Workshop Imersão</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0B1526">
@@ -46,6 +46,7 @@
   .ahd .flag{font:700 11px "IBM Plex Mono",monospace;border-radius:20px;padding:3px 10px}
   .flag.re{color:#F0C274;background:rgba(232,163,61,.16);border:1px solid rgba(232,163,61,.4)}
   .flag.pl{color:var(--violet);background:rgba(142,90,168,.16);border:1px solid rgba(142,90,168,.4)}
+  .flag.ab{color:#8FD3D0;background:rgba(44,140,137,.16);border:1px solid rgba(44,140,137,.4)}
   .cols{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(16px,3vw,40px);align-items:start;margin-top:10px}
   @media (max-width:820px){ .cols{grid-template-columns:1fr} }
   .larg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
@@ -133,6 +134,28 @@
 
   var BLOCOS={
    b1:{titulo:"Bloco 1 · Gestão da Qualidade Total",cor:"#2C8C89",
+    abertura:[
+     {fase:"recepcao", kick:"Pré-evento · 07:15–08:00", flagText:"PRÉ-EVENTO", flagCls:"re", nomus:true,
+      n:"Recepção e credenciamento", m:45,
+      oque:"Receber os participantes, entregar crachá, conferir a presença e já formar os grupos na entrada.",
+      paraque:"Começar no clima certo, sem fila, com cada um na sua mesa/grupo.",
+      passos:"1) Abra a Tela de recepção no telão (música tocando); 2) crachá + lista de presença; 3) direcione cada pessoa ao seu grupo.",
+      papeis:"Facilitador + apoio na mesa de credenciamento.",
+      material:"Crachás, lista de presença e a Tela de recepção no telão.",
+      links2:[{label:"📋 Abrir Tela de recepção",file:"recepcao.html",cls:"qrbig"},{label:"👥 Cadastrar grupos",file:"cadastro-grupos.html",cls:""}],
+      checklistTitle:"✅ Setup da recepção",
+      checklist:["Tela de recepção no telão","Música ambiente tocando","Crachás e lista de presença","Grupos definidos nas mesas"]},
+     {fase:"abertura", kick:"Abertura · 08:00–08:30", flagText:"ABERTURA", flagCls:"ab",
+      n:"Abertura, aquecimento e contrato de convivência", m:30,
+      oque:"Boas-vindas, um aquecimento rápido, construir o contrato de convivência com a turma e coletar as expectativas.",
+      paraque:"Criar segurança e energia e combinar as regras do dia antes do conteúdo.",
+      passos:"1) Boas-vindas + fio condutor do dia; 2) energizador curto; 3) construam o contrato juntos; 4) registrem as expectativas.",
+      papeis:"Facilitador conduz; turma participa.",
+      material:"Contrato e Expectativas no app · ⚡ Energizador na barra.",
+      links2:[{label:"🤝 Contrato de convivência",file:"ferramenta-contrato.html",cls:""},{label:"🎯 Expectativas",file:"ferramenta-expectativas.html",cls:""}],
+      checklistTitle:"✅ Abertura",
+      checklist:["Boas-vindas e fio condutor do dia","Energizador feito","Contrato combinado com a turma","Expectativas registradas"]}
+    ],
     ponte:"Escolham AGORA, no grupo, <b>um problema real</b> do dia a dia \u2014 ele vai nos acompanhar o dia inteiro: vira causa aqui, vira projeto, vira venda e vira história.",
     ativs:[
      {n:"Fundamentação",m:20,oque:"Base de GQT (use a apresentação no datashow).",paraque:"Nivelar: fatos, PDCA, 7 ferramentas, 5S.",passos:"Exponha enxuto; peça exemplos da turma.",papeis:"Plenário.",material:"🎞️ Apresentação (datashow)."},
@@ -198,7 +221,11 @@
   $("kick").textContent="Conduzindo"; $("ct").textContent=B.titulo;
 
   /* monta os cards: ponte + atividades */
-  var CARDS=[{tipo:"ponte"}].concat(B.ativs.map(function(a){return {tipo:"ativ",a:a};}));
+  var LK=LINKS[BID]||[];
+  var CARDS=[];
+  (B.abertura||[]).forEach(function(a){ CARDS.push({tipo:"ativ",a:a,lk:{custom:a.links2||[]}}); });
+  CARDS.push({tipo:"ponte"});
+  B.ativs.forEach(function(a,k){ CARDS.push({tipo:"ativ",a:a,lk:LK[k]||{}}); });
 
   function largaHTML(a){
     return '<ul class="larg">'+
@@ -210,6 +237,11 @@
   }
   function linksHTML(lk){
     var items=[];
+    /* links diretos (abrem a página no telão), usados nas fases de recepção/abertura */
+    (lk.custom||[]).forEach(function(t){
+      var cls=(t.cls==="qrbig")?"qr":"";
+      items.push('<a class="'+cls+'" href="'+t.file+'" target="_blank" rel="noopener">'+esc(t.label)+'</a>');
+    });
     if(lk.fund) items.push('<a class="fund" href="fundamentacao.html?bloco='+BID+'" target="_blank" rel="noopener">🎞️ Abrir apresentação (datashow)</a>');
     (lk.tools||[]).forEach(function(k){ var t=TOOLS[k]; if(!t) return;
       /* toda ferramenta vira um QR em tela, para os participantes abrirem no celular */
@@ -223,20 +255,28 @@
         '<div class="big">'+B.ponte+'</div><div class="hintp">Leia em voz alta (30 s) e siga para a 1ª atividade →</div></section>';
     }
     var a=c.a;
-    var links=linksHTML((LINKS[BID]||[])[i-1]||{});
-    var flags=(a.refazer?'<span class="flag re">🔁 refazer após feedback</span>':'')+(a.plateia?'<span class="flag pl">👀 ficha de observação</span>':'');
-    var avisos='<div class="side"><h3>🚦 Largada (anuncie e marque)</h3>'+
-      '<label><input type="checkbox"> Disse <b>o quê</b> e <b>para quê</b></label>'+
-      '<label><input type="checkbox"> Disse os <b>passos</b></label>'+
-      '<label><input type="checkbox"> Defini os <b>papéis</b> (e rodei)</label>'+
-      '<label><input type="checkbox"> <b>Material</b> na mesa</label>'+
-      '<label><input type="checkbox"> Dei o <b>tempo</b> ('+a.m+' min)</label>'+
-      (a.refazer?'<div class="refazer">🔁 Após o 1º feedback: <b>2ª tentativa curta</b> \u2014 "de novo, mudando só 1 coisa".</div>':'')+
-      '</div>';
+    var links=linksHTML(c.lk||{});
+    var flags=(a.flagText?'<span class="flag '+(a.flagCls||'re')+'">'+esc(a.flagText)+'</span>':'')+(a.refazer?'<span class="flag re">🔁 refazer após feedback</span>':'')+(a.plateia?'<span class="flag pl">👀 ficha de observação</span>':'');
+    var avisos;
+    if(a.checklist){
+      avisos='<div class="side"><h3>'+esc(a.checklistTitle||"✅ Checklist")+'</h3>'+
+        a.checklist.map(function(it){ return '<label><input type="checkbox"> '+esc(it)+'</label>'; }).join("")+
+        '<label><input type="checkbox"> Dei o <b>tempo</b> ('+a.m+' min)</label>'+
+        '</div>';
+    } else {
+      avisos='<div class="side"><h3>🚦 Largada (anuncie e marque)</h3>'+
+        '<label><input type="checkbox"> Disse <b>o quê</b> e <b>para quê</b></label>'+
+        '<label><input type="checkbox"> Disse os <b>passos</b></label>'+
+        '<label><input type="checkbox"> Defini os <b>papéis</b> (e rodei)</label>'+
+        '<label><input type="checkbox"> <b>Material</b> na mesa</label>'+
+        '<label><input type="checkbox"> Dei o <b>tempo</b> ('+a.m+' min)</label>'+
+        (a.refazer?'<div class="refazer">🔁 Após o 1º feedback: <b>2ª tentativa curta</b> \u2014 "de novo, mudando só 1 coisa".</div>':'')+
+        '</div>';
+    }
     var debrief=a.debrief?'<div class="debrief"><div class="dt">🧺 Debrief ao fechar (3\u20135 min)</div>'+
       '<p>🔎 O que <b>descobrimos</b>?</p><p>💬 Como <b>nos sentimos</b>?</p><p>🎯 O que <b>levo para segunda</b>?</p></div>':'';
     return '<section class="card ativ" data-i="'+i+'" data-min="'+a.m+'">'+
-      '<div class="kick">'+esc(B.titulo)+'</div>'+
+      '<div class="kick">'+esc(a.kick||B.titulo)+'</div>'+
       '<div class="ahd"><h2>'+esc(a.n)+'</h2>'+flags+'</div>'+
       links+
       '<div class="cols"><div>'+largaHTML(a)+
@@ -290,7 +330,7 @@
       if(left<=0){ left=0; if(!beep0){beep0=true; tone(520); setTimeout(function(){tone(520);},300);} stopIv(); running=false; MUS.stop(); var g=$("tGo"); if(g)g.textContent="▶ Iniciar"; }
       paintT(); },200); }
   function tStart(){ var g=$("tGo"); if(running){ running=false; stopIv(); MUS.stop(); if(g)g.textContent="▶ Continuar"; return; }
-    if(left<=0){ left=dur; beep2=false; beep0=false; } running=true; if(g)g.textContent="⏸ Pausar"; MUS.start(); tickStart(); }
+    if(left<=0){ left=dur; beep2=false; beep0=false; } running=true; if(g)g.textContent="⏸ Pausar"; if(!(CARDS[cur]&&CARDS[cur].a&&CARDS[cur].a.nomus)) MUS.start(); tickStart(); }
   function tReset(){ running=false; stopIv(); MUS.stop(); left=dur; beep2=false; beep0=false; var g=$("tGo"); if(g)g.textContent="▶ Iniciar"; paintT(); }
   function loadTimer(min){ running=false; stopIv(); dur=min*60; left=dur; beep2=false; beep0=false; }
 

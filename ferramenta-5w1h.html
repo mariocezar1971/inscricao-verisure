@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>5W1H · Ferramentas Verisure</title>
+<title>5W1H · Ferramentas Imersão</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,7 +118,7 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
     <div class="bd">
       <div class="printhead">
         <h2 id="pTitulo">Plano de Ação 5W1H</h2>
-        <p id="pSub">Workshop Verisure</p>
+        <p id="pSub">Workshop Imersão</p>
       </div>
       <div class="objbar noprint">
         <div class="fld"><label for="objetivo">Objetivo / Meta do plano</label>
@@ -149,7 +149,7 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
       </div>
     </div>
   </section>
-  <p class="foot noprint">Ferramentas do Workshop · Verisure — cada linha é uma ação; preencha as 6 perguntas para transformar ideia em execução.</p>
+  <p class="foot noprint">Ferramentas do Workshop · Imersão — cada linha é uma ação; preencha as 6 perguntas para transformar ideia em execução.</p>
 </div>
 
 <script>
@@ -192,7 +192,7 @@ document.getElementById("vzPrev").href=prev; document.getElementById("vzNext").h
   $("add").addEventListener("click",()=>{ D.linhas.push(novaLinha()); render(); });
   $("salvar").addEventListener("click",salvar);
   $("carregar").addEventListener("click",carregar);
-  $("imprimir").addEventListener("click",()=>{ $("pSub").textContent = "Grupo: "+($("grupo").value.trim()||"—")+"  ·  Workshop Verisure"; window.print(); });
+  $("imprimir").addEventListener("click",()=>{ $("pSub").textContent = "Grupo: "+($("grupo").value.trim()||"—")+"  ·  Workshop Imersão"; window.print(); });
   $("limpar").addEventListener("click",()=>{ if(confirm("Limpar tudo?")){ D={objetivo:"",linhas:[novaLinha()]}; $("objetivo").value=""; $("objetivo").dispatchEvent(new Event("input")); render(); } });
 
   // exemplo inicial

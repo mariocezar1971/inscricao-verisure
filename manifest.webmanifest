@@ -1,7 +1,7 @@
 {
-  "name": "Workshop Verisure",
-  "short_name": "Verisure",
-  "description": "Ferramentas e roteiro do Workshop Verisure (GQT · Canvas · Vendas · Storytelling).",
+  "name": "Workshop Imersão",
+  "short_name": "Imersão",
+  "description": "Ferramentas e roteiro do Workshop Imersão (GQT · Canvas · Vendas · Storytelling).",
   "lang": "pt-BR",
   "start_url": "ferramentas.html",
   "scope": "./",
