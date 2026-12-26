@@ -129,18 +129,25 @@
   $("ev").textContent = "Bem-vindo(a) ao " + TITULO + "!";
   $("inicio").textContent = INICIO;
 
-  /* ---- Wi-Fi ---- */
-  if(WIFI){
-    $("wifiBody").innerHTML =
-      '<div class="row"><span class="k">Rede</span><span class="v">'+esc(WIFI)+'</span></div>' +
-      (SENHA ? '<div class="row"><span class="k">Senha</span><span class="v">'+esc(SENHA)+'</span></div>' : '');
-  } else {
-    $("wifiBody").innerHTML = '<div style="color:var(--ink-2);font-size:clamp(14px,1.6vw,20px);font-weight:600;padding:6px 0">Peça a senha na recepção 🙂</div>';
-  }
   function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
 
+  /* ---- Wi-Fi (atualizado pela config do Painel do Facilitador) ---- */
+  function renderWifi(){
+    if(WIFI){
+      $("wifiBody").innerHTML =
+        '<div class="row"><span class="k">Rede</span><span class="v">'+esc(WIFI)+'</span></div>' +
+        (SENHA ? '<div class="row"><span class="k">Senha</span><span class="v">'+esc(SENHA)+'</span></div>' : '');
+    } else {
+      $("wifiBody").innerHTML = '<div style="color:var(--ink-2);font-size:clamp(14px,1.6vw,20px);font-weight:600;padding:6px 0">Peça a senha na recepção 🙂</div>';
+    }
+  }
+  renderWifi();
+
+  /* ---- orientações de convivência (padrão; o Painel pode trocar ao vivo) ---- */
+  var ORIENT = ["Celular no silencioso","Pontualidade na volta dos intervalos","Um fala, os outros escutam","Participe — o dia é prático","Respeito e sigilo sobre o que for compartilhado"];
+
   /* ---- painéis que giram ---- */
-  var PANELS = [
+  function basePanels(){ return [
     '<div class="big">Bem-vindo(a) ao <span class="hl">Workshop Imersão</span></div><div class="lead">Quatro competências, uma jornada: Qualidade · Projetos · Vendas · Storytelling.</div>',
     '<div class="big">Vamos <span class="hl">começar bem</span></div><ol>'+
       '<li><span class="n">1</span><span>Pegue seu <b>crachá colorido</b> — a cor é o seu grupo</span></li>'+
@@ -155,16 +162,45 @@
       '<div class="r"><span class="t">15:20</span><span class="n2">Storytelling</span></div>'+
       '<div class="r"><span class="t">17:05</span><span class="n2">Encerramento e plano de ação</span></div></div>',
     '<div class="big">Hoje a gente <span class="hl">faz junto</span></div><div class="lead">Traga um <b>problema real</b> do seu dia a dia — ele vai virar projeto, virar venda e virar história ao longo do dia.</div>'
-  ];
+  ]; }
+  function panelOrient(){
+    if(!ORIENT.length) return null;
+    return '<div class="big">Combinados de <span class="hl">convivência</span></div><ol>'+
+      ORIENT.map(function(o){ return '<li><span class="n">✓</span><span>'+esc(o)+'</span></li>'; }).join("")+'</ol>';
+  }
+  function buildPanels(){ var P=basePanels(); var po=panelOrient(); if(po) P.splice(2,0,po); return P; }
+
   var stage=$("stage");
-  stage.innerHTML = PANELS.map(function(h,i){ return '<div class="panel'+(i===0?' on':'')+'">'+h+'</div>'; }).join("") +
-    '<div class="dots" style="position:absolute;left:0;bottom:0">'+PANELS.map(function(_,i){return '<i'+(i===0?' class="on"':'')+'></i>';}).join("")+'</div>';
-  var panels=stage.querySelectorAll(".panel"), dots=stage.querySelectorAll(".dots i"), pi=0, swapping=false;
+  var panels=[], dots=[], pi=0, swapping=false, rot=null;
+  function mountStage(){
+    var P=buildPanels();
+    stage.innerHTML = P.map(function(h,i){ return '<div class="panel'+(i===0?' on':'')+'">'+h+'</div>'; }).join("") +
+      '<div class="dots" style="position:absolute;left:0;bottom:0">'+P.map(function(_,i){return '<i'+(i===0?' class="on"':'')+'></i>';}).join("")+'</div>';
+    panels=stage.querySelectorAll(".panel"); dots=stage.querySelectorAll(".dots i"); pi=0; swapping=false;
+    if(rot) clearInterval(rot); rot=setInterval(function(){ go(pi+1); }, 9000);
+  }
   function go(n){ if(swapping)return; var old=pi; pi=(n+panels.length)%panels.length; if(pi===old)return;
     swapping=true;
     panels[old].classList.remove("on"); dots[old].classList.remove("on"); dots[pi].classList.add("on");
     setTimeout(function(){ panels[pi].classList.add("on"); swapping=false; }, 380); }
-  var rot=setInterval(function(){ go(pi+1); }, 9000);
+  mountStage();
+
+  /* ---- config da nuvem (Wi-Fi + orientações), definida no Painel do Facilitador ---- */
+  var CFGAPI="https://ssolrvckfnchrwpnvegb.supabase.co/functions/v1/trabalhos-verisure";
+  function applyCfg(d){
+    if(!d) return;
+    var w=d.wifi||{};
+    if(typeof w.rede==="string"){ WIFI=w.rede; SENHA=(typeof w.senha==="string"?w.senha:""); renderWifi(); }
+    if(Array.isArray(d.orientacoes)){
+      var novo=d.orientacoes.map(String).map(function(s){return s.trim();}).filter(Boolean);
+      if(novo.join("|")!==ORIENT.join("|")){ ORIENT=novo; mountStage(); }
+    }
+  }
+  function loadCfg(){
+    fetch(CFGAPI,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"get",grupo:"__verisure__",ferramenta:"recepcao"})})
+      .then(function(r){ return r.json(); }).then(function(o){ if(o&&o.dados) applyCfg(o.dados); }).catch(function(){});
+  }
+  loadCfg(); setInterval(loadCfg, 20000);
 
   /* ---- relógio + contagem ---- */
   var DIAS=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
