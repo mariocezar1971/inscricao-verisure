@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Como Fazer Alguém Gostar de Você em 90 Segundos</title>
+<meta name="claude:search" content="Quiz interativo e aprofundado de múltipla escolha sobre o livro Como Fazer Alguém Gostar de Você em 90 Segundos, de Nicholas Boothman, em português. Mistura questões de conceito e de cenário prático: saudação ABORDE, rapport e espelhamento, canais sensoriais, perguntas abertas, escuta 70/30 e o método KFC. Ao responder, mostra a resposta certa com explicação; exibe a pontuação final e permite refazer.">
+<style>
+:root{
+  --bg:#eef2f4; --card:#ffffff; --ink:#1f2a2e; --muted:#5e6b70;
+  --line:#d9e1e4; --brand:#1f7a6d; --brand-dark:#155c52;
+  --ok:#1f7a5a; --ok-bg:#e4f1ec; --err:#b24438; --err-bg:#f8e9e7;
+  --tagc:#8a5a1f; --tagbg:#f6ecdd; --tag2c:#1f5a7a; --tag2bg:#e4eef6;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121a1c; --card:#1c2628; --ink:#e7ecee; --muted:#9aa6aa;
+    --line:#2e3b3e; --brand:#5bc3b1; --brand-dark:#7ad3c3;
+    --ok:#6fcbaa; --ok-bg:#163029; --err:#e39a92; --err-bg:#39201e;
+    --tagc:#e0b878; --tagbg:#2e2616; --tag2c:#8fc0dd; --tag2bg:#15262e;
+  }
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;padding:24px 16px 60px;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto}
+header{text-align:center;margin-bottom:24px}
+h1{font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.sub{color:var(--muted);font-size:15px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.progress{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:20px}
+.bar{height:100%;background:var(--brand);width:0;transition:width .3s ease}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:20px;
+  margin-bottom:12px;letter-spacing:.02em}
+.tag.conceito{color:var(--tag2c);background:var(--tag2bg)}
+.tag.cenario{color:var(--tagc);background:var(--tagbg)}
+.q{font-size:19px;font-weight:600;margin-bottom:18px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);
+  border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;
+  font-size:15.5px;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--err);background:var(--err-bg)}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:10px;font-size:14.5px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-bg);border:1px solid var(--ok)}
+.feedback.bad{background:var(--err-bg);border:1px solid var(--err)}
+.verdict{font-weight:600;margin-bottom:4px}
+.verdict.good{color:var(--ok)}.verdict.bad{color:var(--err)}
+.nav{margin-top:20px;display:flex;justify-content:flex-end}
+.btn{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:12px 24px;
+  font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s}
+.btn:hover{background:var(--brand-dark)}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.result{text-align:center}
+.score{font-size:48px;font-weight:700;color:var(--brand);margin:8px 0}
+.scoremsg{font-size:17px;margin-bottom:8px}
+.scoresub{color:var(--muted);font-size:14px;margin-bottom:24px}
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Como Fazer Alguém Gostar de Você em 90 Segundos</h1>
+  <div class="sub">Nicholas Boothman — quiz de estudo</div>
+</header>
+<div class="card" id="card"></div>
+<div class="foot">Baseado em <em>Como Fazer Alguém Gostar de Você em 90 Segundos</em>, de Nicholas Boothman.</div>
+</div>
+<script>
+const QUESTIONS=[
+{t:"conceito",p:"Antes de se aproximar de alguém, qual o primeiro passo recomendado?",o:["Respirar fundo, relaxar os ombros e decidir em uma frase o que quer daquele contato","Ensaiar mentalmente um discurso completo para impressionar logo de cara","Esperar que a outra pessoa tome a iniciativa e puxe assunto primeiro"],c:0,e:"Boothman recomenda preparar corpo e intenção: respirar, relaxar e definir em uma frase seu objetivo. Clareza e calma aparecem antes da primeira palavra."},
+{t:"cenario",p:"Você chega a um evento de networking tenso, atrasado e com os ombros travados. O que fazer antes de abordar alguém?",o:["Parar, respirar fundo, soltar os ombros e definir em uma frase o que você quer dali","Entrar direto e começar a falar logo, para disfarçar o nervosismo com energia","Ficar num canto até a tensão passar sozinha e só então tentar se aproximar"],c:0,e:"O estado interno vaza pelo corpo. Reequilibrar a respiração e a postura e fixar um objetivo claro é o preparo que o livro põe antes de qualquer contato."},
+{t:"conceito",p:"Que troca de atitude o autor sugere fazer antes de falar?",o:["Trocar 'preciso impressionar' por 'estou curioso sobre essa pessoa'","Trocar a curiosidade por uma postura séria, que transmite mais autoridade","Trocar o interesse pelo outro por foco total naquilo que você quer dizer"],c:0,e:"A curiosidade genuína relaxa você e abre a outra pessoa. Querer impressionar gera tensão; querer conhecer gera conexão."},
+{t:"conceito",p:"Sobre corpo, voz e palavras, o que o livro enfatiza?",o:["Que rosto, voz e palavra devem dizer a mesma coisa, de forma coerente","Que as palavras bem escolhidas bastam, mesmo com tom e postura neutros","Que o tom de voz é o único elemento que realmente importa no contato"],c:0,e:"A mensagem só convence quando é congruente: expressão, voz e conteúdo alinhados. Qualquer descompasso soa falso e quebra a conexão."},
+{t:"cenario",p:"Você diz 'que prazer te conhecer!', mas de braços cruzados e com voz monótona. Qual é o problema?",o:["Falta de congruência: o corpo e a voz contradizem as palavras e soam falsos","Nenhum: as palavras certas já bastam para transmitir uma boa impressão","Excesso de entusiasmo verbal, que acaba soando exagerado para o outro"],c:0,e:"Quando rosto, voz e palavra discordam, as pessoas confiam no corpo. A mensagem calorosa só chega se postura e tom a acompanharem."},
+{t:"conceito",p:"O que significa a letra 'A' na saudação ABORDE?",o:["Abra-se: vire o peito e a atenção para a pessoa","Avalie: julgue rapidamente se a pessoa vale o seu tempo","Afaste-se: mantenha certa distância até ganhar confiança"],c:0,e:"ABORDE começa por Abrir-se: direcionar o corpo e a atenção para o outro é o primeiro sinal de abertura e receptividade."},
+{t:"conceito",p:"Com que gesto a saudação ABORDE se encerra?",o:["Repetindo o nome da pessoa assim que você o ouve","Entregando logo o seu cartão ou contato profissional","Elogiando a aparência da pessoa para quebrar o gelo"],c:0,e:"O 'E' lembra de repetir o nome: dizê-lo de volta fixa o nome na memória e sinaliza atenção genuína à pessoa."},
+{t:"conceito",p:"Ao fazer contato visual na saudação, o que Boothman sugere notar?",o:["A cor dos olhos da pessoa, para fixar e sustentar o olhar certo","Se a pessoa desvia o olhar, para então encerrar logo a conversa","A roupa e os acessórios, deixando o rosto em segundo plano"],c:0,e:"Reparar na cor dos olhos é um truque simples: garante contato visual genuíno pelo tempo certo, sem encarar nem fugir."},
+{t:"conceito",p:"Por quanto tempo, aproximadamente, manter o contato visual durante a conversa?",o:["Cerca de dois terços do tempo, sem transformar em encaramento","O tempo todo, sem desviar, para demonstrar segurança total","O mínimo possível, olhando para a pessoa só em frases importantes"],c:0,e:"Em torno de 2/3 do tempo é o ponto de equilíbrio: transmite interesse e confiança sem intimidar nem parecer evasivo."},
+{t:"conceito",p:"Quem deve sorrir primeiro no encontro?",o:["Você: ser o primeiro a sorrir, de forma genuína, é parte da saudação","A outra pessoa: cabe a ela sinalizar se está aberta ao contato","Ninguém de início: o sorriso só deve vir depois de alguns minutos"],c:0,e:"Na saudação ABORDE, você oferece o primeiro sinal positivo. Sorrir primeiro, com sinceridade, convida o outro a retribuir."},
+{t:"conceito",p:"O que é entrar em 'rapport' (sintonia) com alguém?",o:["Copiar com sutileza a postura e o ritmo da pessoa, criando identificação","Impor seu próprio ritmo e energia, para que ela se adapte a você","Concordar com tudo o que ela diz, para evitar qualquer atrito"],c:0,e:"Rapport é espelhar sutilmente postura, ritmo e energia. Semelhança gera a sensação inconsciente de 'essa pessoa é como eu'."},
+{t:"cenario",p:"A pessoa fala baixo, devagar e com calma. Para criar sintonia, o que você faz?",o:["Acompanha o ritmo dela, baixando o tom e desacelerando a sua fala","Mantém sua energia alta e acelerada, para animar e aquecer a conversa","Fala ainda mais devagar que ela, de forma exagerada, para marcar empatia"],c:0,e:"O espelhamento é ajustar-se ao outro, não impor-se nem caricaturar. Igualar ritmo e volume cria a sensação de estar na mesma 'frequência'."},
+{t:"conceito",p:"Quanto tempo esperar antes de espelhar um gesto da pessoa?",o:["Cerca de 3 a 5 segundos, para o espelhamento ficar natural e imperceptível","Nenhum: copie o gesto na mesma hora, para a sintonia ser imediata","Pelo menos um minuto, só depois de a conversa já estar bem avançada"],c:0,e:"Espelhar na hora exata denuncia a imitação. Um atraso de 3 a 5 segundos torna o gesto natural, como um eco discreto."},
+{t:"cenario",p:"Você muda discretamente de postura e, segundos depois, a pessoa acompanha. O que isso indica?",o:["Que o rapport foi estabelecido: ela está em sintonia e te seguindo","Que ela está entediada e apenas imitando você sem perceber a conversa","Que você deve parar de espelhar, pois a técnica foi descoberta por ela"],c:0,e:"Esse é o teste de rapport: quando você conduz (muda a postura) e o outro segue, a sintonia já está formada — você passou a liderar o ritmo."},
+{t:"conceito",p:"Alguém que diz 'estou vendo', 'ficou claro' provavelmente tem qual canal sensorial dominante?",o:["Visual — pensa por imagens, então vale usar 'olha só', 'ficou claro'","Auditivo — processa por sons, então vale usar 'me conta', 'faz sentido'","Cinestésico — processa por sensações, então vale usar 'pega a ideia', 'firme'"],c:0,e:"Expressões como 'estou vendo' e 'ficou claro' revelam o canal visual. Falar na mesma 'língua' sensorial aumenta a sintonia."},
+{t:"cenario",p:"A pessoa diz 'isso não me soa bem' e 'quero ouvir mais sobre o assunto'. Como responder em sintonia?",o:["Com linguagem auditiva: 'me conta', 'faz sentido', 'isso ressoa com você?'","Com linguagem visual: 'olha só', 'ficou claro', 'dá pra ver o cenário'","Com linguagem cinestésica: 'pega a ideia', 'é firme', 'sente como encaixa'"],c:0,e:"'Soar' e 'ouvir' denunciam o canal auditivo. Responder com verbos do mesmo canal faz a pessoa sentir que você fala a língua dela."},
+{t:"cenario",p:"Com alguém cinestésico (diz 'sinto que...', 'não pega bem'), qual a melhor abordagem?",o:["Usar 'pega a ideia', 'é firme' e dar tempo para a pessoa sentir antes de decidir","Despejar dados e imagens rapidamente, para ela visualizar tudo de uma vez","Falar bem rápido e exigir uma resposta imediata, sem pausas na conversa"],c:0,e:"O cinestésico processa por sensação e precisa de tempo. Verbos de toque e sentimento e um ritmo mais pausado criam conexão com ele."},
+{t:"conceito",p:"Que tipo de pergunta mantém a conversa fluindo?",o:["Perguntas abertas, que começam com 'o que', 'como', 'por que', 'me conta'","Perguntas de sim ou não, que são diretas e poupam o tempo dos dois","Perguntas pessoais e difíceis logo no início, para criar intimidade rápida"],c:0,e:"Perguntas abertas convidam a pessoa a se estender; as de sim/não travam o papo. Depois, aprofunde numa palavra-chave da resposta."},
+{t:"cenario",p:"A conversa está morrendo: suas perguntas só rendem 'sim', 'não', 'mais ou menos'. O que fazer?",o:["Trocar por perguntas abertas e pegar uma palavra-chave da resposta para aprofundar","Falar mais de você mesmo, para preencher os silêncios e aquecer o clima","Encerrar logo a conversa, já que a pessoa claramente não quer conversar"],c:0,e:"Respostas curtas quase sempre vêm de perguntas fechadas. Reformular com 'o que/como/por que' e explorar uma palavra-chave reabre o papo."},
+{t:"conceito",p:"Qual a proporção ideal entre ouvir e falar, segundo o livro?",o:["Ouvir cerca de 70% e falar 30%, usando o nome da pessoa de vez em quando","Falar cerca de 70% e ouvir 30%, para conduzir e manter o controle do papo","Dividir exatamente meio a meio, revezando falas de igual duração"],c:0,e:"Ouvir mais do que falar (cerca de 70/30) faz o outro se sentir interessante e valorizado — o alicerce de gostar de alguém."},
+{t:"conceito",p:"O método KFC (Saber, Descobrir, Mudar) orienta você a quê?",o:["Saber o que quer, observar as reações e mudar a abordagem se não funcionar","Decorar um roteiro fixo e segui-lo sem desvios até o fim da conversa","Insistir na mesma tática até a pessoa finalmente ceder e se abrir"],c:0,e:"KFC é um ciclo flexível: saiba seu objetivo, descubra pelas reações o que está conseguindo e mude tom, ritmo ou assunto quando preciso."},
+{t:"conceito",p:"Dentro da lógica de 'dar antes de receber', o que você oferece primeiro?",o:["Atenção genuína, um elogio sincero ou uma pequena ajuda, sem cobrar retorno","Um favor grande e caro, para deixar a pessoa em dívida desde o começo","Nada até que a pessoa prove que merece o seu tempo e interesse"],c:0,e:"Oferecer primeiro — atenção, reconhecimento, ajuda — aciona a reciprocidade natural. O gesto é sincero, não uma cobrança disfarçada."},
+{t:"conceito",p:"Como Boothman sugere transformar tudo isso em hábito?",o:["Treinando a saudação ABORDE com uma pessoa nova por dia e focando uma técnica por semana","Tentando aplicar todas as técnicas de uma vez, logo no primeiro contato importante","Estudando a teoria a fundo antes de arriscar qualquer conversa na vida real"],c:0,e:"A maestria vem da prática fracionada: uma pessoa nova por dia, uma técnica por semana, e anotar depois o que funcionou."},
+{t:"conceito",p:"Qual a ressalva final do autor sobre todas essas técnicas?",o:["Sem sinceridade, a técnica não cria vínculo: autenticidade vem sempre primeiro","Quanto mais técnicas usar ao mesmo tempo, mais garantido é o resultado","As técnicas substituem o interesse real, que acaba sendo dispensável"],c:0,e:"Boothman insiste: técnica sem sinceridade soa manipuladora e não gera conexão. As ferramentas só funcionam a serviço de um interesse genuíno."}
+];
+
+const TAGLABEL={conceito:"Conceito",cenario:"Cenário"};
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let idx=0, score=0, answered=false;
+
+function startQuiz(){idx=0;score=0;answered=false;render();}
+
+function render(){
+  answered=false;
+  const q=QUESTIONS[idx];
+  const opts=shuffle(q.o.map((t,i)=>({t,correct:i===q.c})));
+  const card=document.getElementById('card');
+  const pct=Math.round((idx)/QUESTIONS.length*100);
+  let html=`<div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+    <div class="meta"><span>Questão ${idx+1} de ${QUESTIONS.length}</span><span>Acertos: ${score}</span></div>
+    <div class="tag ${q.t}">${TAGLABEL[q.t]}</div>
+    <div class="q">${q.p}</div><div id="opts">`;
+  opts.forEach((op)=>{html+=`<button class="opt" data-correct="${op.correct}">${op.t}</button>`;});
+  html+=`</div><div class="feedback" id="fb"></div><div class="nav" id="nav"></div>`;
+  card.innerHTML=html;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b,q));
+}
+
+function choose(btn,q){
+  if(answered)return;answered=true;
+  const correct=btn.dataset.correct==='true';
+  if(correct)score++;
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.correct==='true')b.classList.add('correct');
+    else if(b===btn)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb');
+  fb.className='feedback show '+(correct?'good':'bad');
+  fb.innerHTML=`<div class="verdict ${correct?'good':'bad'}">${correct?'Correto!':'Não foi dessa vez.'}</div>${q.e}`;
+  const nav=document.getElementById('nav');
+  const last=idx===QUESTIONS.length-1;
+  nav.innerHTML=`<button class="btn" id="next">${last?'Ver resultado':'Próxima'}</button>`;
+  document.getElementById('next').onclick=()=>{if(last)finish();else{idx++;render();}};
+}
+
+function finish(){
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let msg;
+  if(pct>=90)msg="Você domina a arte da primeira impressão.";
+  else if(pct>=70)msg="Muito bom — as técnicas já estão claras para você.";
+  else if(pct>=50)msg="Bom começo. Vale revisar os pontos que escaparam.";
+  else msg="Hora de reler o livro e treinar a saudação ABORDE.";
+  document.getElementById('card').innerHTML=`<div class="result">
+    <div class="scoremsg">Você acertou</div>
+    <div class="score">${score}/${QUESTIONS.length}</div>
+    <div class="scoresub">${pct}% — ${msg}</div>
+    <button class="btn ghost" id="again">Refazer o quiz</button>
+  </div>`;
+  document.getElementById('again').onclick=startQuiz;
+}
+
+startQuiz();
+</script>
+</body>
+</html>

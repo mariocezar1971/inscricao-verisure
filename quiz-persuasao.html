@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — As Armas da Persuasão (Cialdini)</title>
+<meta name="claude:search" content="Quiz interativo e aprofundado de múltipla escolha sobre As Armas da Persuasão, de Robert Cialdini, em português. Cobre os princípios de reciprocidade, compromisso e coerência, prova social, afeição, autoridade, escassez e unidade. Mistura questões de conceito e de cenário prático; ao responder, mostra a resposta certa com explicação, exibe a pontuação final e permite refazer.">
+<style>
+:root{
+  --bg:#efecf4; --card:#ffffff; --ink:#241f2e; --muted:#645d70;
+  --line:#ddd7e6; --brand:#5b3d8a; --brand-dark:#452c6b;
+  --ok:#2f6d4f; --ok-bg:#e6f1ea; --err:#a8372f; --err-bg:#f8e8e6;
+  --tagc:#8a5a1f; --tagbg:#f4ecdc; --tag2c:#4b3b8a; --tag2bg:#ece8f6;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16131c; --card:#211d29; --ink:#ebe7f0; --muted:#a39bb0;
+    --line:#352e42; --brand:#b79be0; --brand-dark:#cab4ec;
+    --ok:#7fc3a0; --ok-bg:#1e3329; --err:#e39a92; --err-bg:#3a2320;
+    --tagc:#e0b878; --tagbg:#2c2416; --tag2c:#bba6e6; --tag2bg:#231d30;
+  }
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;padding:24px 16px 60px;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto}
+header{text-align:center;margin-bottom:24px}
+h1{font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.sub{color:var(--muted);font-size:15px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.progress{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:20px}
+.bar{height:100%;background:var(--brand);width:0;transition:width .3s ease}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:20px;
+  margin-bottom:12px;letter-spacing:.02em}
+.tag.conceito{color:var(--tag2c);background:var(--tag2bg)}
+.tag.cenario{color:var(--tagc);background:var(--tagbg)}
+.q{font-size:19px;font-weight:600;margin-bottom:18px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);
+  border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;
+  font-size:15.5px;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--err);background:var(--err-bg)}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:10px;font-size:14.5px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-bg);border:1px solid var(--ok)}
+.feedback.bad{background:var(--err-bg);border:1px solid var(--err)}
+.verdict{font-weight:600;margin-bottom:4px}
+.verdict.good{color:var(--ok)}.verdict.bad{color:var(--err)}
+.nav{margin-top:20px;display:flex;justify-content:flex-end}
+.btn{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:12px 24px;
+  font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s}
+.btn:hover{background:var(--brand-dark)}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.result{text-align:center}
+.score{font-size:48px;font-weight:700;color:var(--brand);margin:8px 0}
+.scoremsg{font-size:17px;margin-bottom:8px}
+.scoresub{color:var(--muted);font-size:14px;margin-bottom:24px}
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>As Armas da Persuasão</h1>
+  <div class="sub">Robert Cialdini — quiz de estudo</div>
+</header>
+<div class="card" id="card"></div>
+<div class="foot">Baseado em <em>As Armas da Persuasão</em>, de Robert Cialdini.</div>
+</div>
+<script>
+const QUESTIONS=[
+{t:"conceito",p:"Qual a ideia central do princípio da reciprocidade?",o:["Sentimo-nos obrigados a retribuir o que recebemos de alguém","Só retribuímos favores quando gostamos da pessoa que os fez","Retribuímos apenas quando há um contrato ou acordo formal"],c:0,e:"A reciprocidade é a regra de retribuir: um favor, presente ou concessão cria uma dívida psicológica que nos pressiona a devolver na mesma moeda."},
+{t:"cenario",p:"No supermercado, você prova uma amostra grátis e logo sente um impulso de comprar o produto. Que arma está em ação?",o:["Reciprocidade — a amostra cria uma dívida que você quer quitar comprando","Escassez — a amostra sugere que o produto pode acabar em breve","Autoridade — quem oferece a amostra parece um especialista no produto"],c:0,e:"A amostra grátis não é só degustação: é um presente que aciona a reciprocidade. Muita gente compra para aliviar o desconforto de 'dever' algo."},
+{t:"conceito",p:"A tática 'rejeição e recuo' (pedir muito, depois pedir pouco) funciona porque:",o:["Sua concessão (abaixar o pedido) dispara a reciprocidade e o outro também cede","O primeiro pedido grande assusta e faz qualquer outro parecer autoritário","O segundo pedido parece escasso por vir logo depois de uma recusa"],c:0,e:"Ao recuar de um pedido grande para um menor, você faz uma 'concessão'. Pela reciprocidade, o outro se sente obrigado a conceder também — e aceita."},
+{t:"conceito",p:"O que diz o princípio do compromisso e da coerência?",o:["Depois de assumir uma posição, tendemos a agir de forma consistente com ela","Mudamos de opinião sempre que surge um argumento um pouco melhor","Só honramos compromissos que foram colocados por escrito e com testemunhas"],c:0,e:"Uma vez que nos comprometemos, sentimos pressão interna e externa para agir de acordo. A coerência com o que já dissemos guia as escolhas seguintes."},
+{t:"cenario",p:"Um vendedor consegue que você aceite um pequeno pedido e, depois, pede algo bem maior — e você cede. Que técnica é essa?",o:["Pé na porta: o pequeno 'sim' inicial abre caminho para o compromisso maior","Prova social: você aceita porque viu outras pessoas aceitarem antes","Afeição: você cede porque simpatizou rapidamente com o vendedor"],c:0,e:"É o 'pé na porta': um compromisso pequeno muda sua autoimagem, e você aceita pedidos maiores para permanecer coerente com o primeiro sim."},
+{t:"conceito",p:"Segundo Cialdini, os compromissos são mais poderosos quando são:",o:["Ativos, públicos, voluntários e com algum esforço ou registro","Rápidos, informais e feitos apenas de pensamento, sem ninguém ver","Impostos por uma recompensa grande ou por forte pressão externa"],c:0,e:"Compromissos ativos, públicos e voluntários — melhor ainda por escrito — mudam a autoimagem e se tornam duradouros. A pressão externa, ao contrário, não cria compromisso interno."},
+{t:"conceito",p:"Em que consiste o princípio da prova social (aprovação social)?",o:["Decidimos o que é correto observando o que os outros estão fazendo","Confiamos apenas em dados e estatísticas oficiais para decidir","Fazemos sempre o oposto da maioria para nos diferenciarmos"],c:0,e:"A prova social é o atalho de 'se muitos fazem, deve estar certo'. Usamos o comportamento alheio como guia, sobretudo quando não sabemos como agir."},
+{t:"cenario",p:"Um cardápio marca um prato como 'o mais pedido da casa' e as vendas dele disparam. Qual princípio explica isso?",o:["Prova social — saber que muitos escolhem aquele prato valida a escolha","Escassez — o rótulo sugere que o prato pode esgotar mais rápido","Reciprocidade — a dica do garçom cria uma dívida a ser retribuída"],c:0,e:"'O mais pedido' é prova social pura: diante da dúvida, seguimos a multidão. O que outros escolhem vira atalho para o que consideramos uma boa decisão."},
+{t:"conceito",p:"A prova social é mais forte, segundo Cialdini, quando:",o:["As pessoas que servem de modelo são semelhantes a nós e há incerteza","O modelo é alguém muito diferente e distante da nossa realidade","Estamos muito seguros e já sabemos exatamente o que queremos fazer"],c:0,e:"Dois amplificadores: incerteza (não sabemos o que fazer) e semelhança (seguimos quem é parecido conosco). Juntos, tornam a prova social quase irresistível."},
+{t:"conceito",p:"O princípio da afeição afirma que dizemos 'sim' com mais facilidade a quem:",o:["Gostamos — por semelhança, elogios, cooperação ou boa aparência","Nos intimida, pois o medo acelera a nossa tomada de decisão","É um completo estranho, já que não temos histórico com a pessoa"],c:0,e:"Preferimos atender quem gostamos. Semelhança, elogios sinceros, familiaridade, cooperação em metas comuns e até a aparência física alimentam essa afeição."},
+{t:"cenario",p:"Um vendedor descobre que torce para o mesmo time que você e comenta isso. Por que a venda fica mais fácil?",o:["Afeição — a semelhança descoberta aumenta a simpatia e a disposição a dizer sim","Autoridade — torcer pelo mesmo time o coloca como especialista no assunto","Compromisso — falar do time faz você se comprometer com a compra"],c:0,e:"Semelhanças (até triviais, como um time) ativam a afeição. Gostamos de quem é parecido conosco e tendemos a retribuir com um 'sim'."},
+{t:"conceito",p:"Por que a 'associação' (ligar-se a coisas boas) reforça a afeição?",o:["Transferimos para a pessoa os sentimentos ligados ao que ela associa a si","Associações não têm efeito: só o mérito real da pessoa influencia a gente","Associar-se a coisas boas desperta desconfiança e reduz a simpatia"],c:0,e:"Tendemos a gostar de quem aparece ligado a coisas agradáveis (boas notícias, celebridades, beleza). O afeto pela associação 'contamina' a percepção da pessoa."},
+{t:"conceito",p:"O que descreve o princípio da autoridade?",o:["Tendemos a obedecer a figuras de autoridade, mesmo por meros símbolos","Só obedecemos a quem comprova tecnicamente cada afirmação que faz","Resistimos naturalmente a qualquer pessoa que ocupe um cargo superior"],c:0,e:"Cedemos à autoridade quase automaticamente — e muitas vezes basta o símbolo (título, jaleco, terno, carro de luxo), não a competência real por trás dele."},
+{t:"cenario",p:"Numa propaganda, um ator de jaleco branco recomenda um remédio e a confiança do público sobe. Que gatilho é esse?",o:["Autoridade — o jaleco é um símbolo que empresta credibilidade à fala","Prova social — o jaleco mostra que muitos médicos usam o produto","Escassez — o jaleco sugere que o remédio é raro e difícil de obter"],c:0,e:"O jaleco é um símbolo de autoridade. Mesmo sendo um ator, o traje aciona a deferência automática que normalmente damos a especialistas de verdade."},
+{t:"conceito",p:"Os experimentos de Milgram, citados por Cialdini, mostraram que:",o:["Pessoas comuns obedecem a ordens de uma autoridade mesmo contra sua consciência","As pessoas quase sempre desobedecem a autoridades quando há risco a terceiros","A autoridade só influencia quem já tem tendência à agressividade"],c:0,e:"Milgram revelou o quanto a deferência à autoridade é profunda: participantes aplicavam 'choques' a mando de um pesquisador, contrariando o próprio senso moral."},
+{t:"conceito",p:"Qual a essência do princípio da escassez?",o:["Valorizamos mais aquilo que é raro ou está prestes a se tornar indisponível","Valorizamos mais o que é abundante, por ser confiável e fácil de obter","A disponibilidade de algo não tem relação com o valor que atribuímos a ele"],c:0,e:"Quanto menos disponível, mais desejável: a escassez sinaliza valor e aciona o medo de perder. Oportunidades parecem mais valiosas justamente quando escasseiam."},
+{t:"cenario",p:"Um site mostra 'Últimas 2 unidades!' e um cronômetro de oferta, e você sente urgência de comprar. Qual arma atua?",o:["Escassez — quantidade limitada e prazo curto disparam o medo de perder","Coerência — o cronômetro faz você manter uma decisão já tomada antes","Afeição — a oferta faz você gostar mais da loja e dos seus produtos"],c:0,e:"Quantidade limitada e prazo são as duas faces da escassez. A sensação de que a chance vai sumir aumenta o valor percebido e apressa a decisão."},
+{t:"conceito",p:"Pela teoria da reatância, o que é mais desejado?",o:["Algo que acabou de se tornar escasso, mais do que algo sempre escasso","Algo que está disponível há muito tempo e todos já conhecem bem","Algo barato e abundante, por não gerar nenhuma frustração de acesso"],c:0,e:"A reatância é a reação a perder uma liberdade: quando algo recém se torna restrito, queremos ainda mais. A perda de acesso pesa mais que a escassez estável."},
+{t:"conceito",p:"O sétimo princípio (edições recentes), a unidade, baseia-se em quê?",o:["Numa identidade compartilhada, o senso de 'nós' (família, lugar, grupo)","Na pura troca de favores entre pessoas que mal se conhecem","Na obediência a quem tem o maior cargo dentro de um grupo"],c:0,e:"A unidade vai além de gostar: é sentir que o outro faz parte do mesmo 'nós' — família, região, time, categoria. Essa identidade partilhada gera forte influência."},
+{t:"cenario",p:"Alguém abre um pedido dizendo 'nós dois somos da mesma cidade, então...'. Que princípio tenta acionar?",o:["Unidade — invocar um 'nós' compartilhado para criar identidade comum","Autoridade — citar a cidade para se apresentar como figura respeitável","Prova social — mostrar que todos da cidade já aceitaram o pedido"],c:0,e:"Apelar a uma origem comum cria a sensação de pertencer ao mesmo grupo. A unidade ('somos dos mesmos') costuma abrir mais portas que um simples favor."},
+{t:"cenario",p:"Você percebe que um vendedor usou um favor 'grátis' só para te deixar em dívida. Como Cialdini sugere se defender?",o:["Redefinir o gesto como tática de venda, não um favor — o que desarma a dívida","Retribuir na hora com um favor maior, para zerar logo a obrigação sentida","Aceitar a compra, já que recusar seria falta de educação com o vendedor"],c:0,e:"A defesa não é recusar favores genuínos, e sim reclassificar o que é truque. Se o 'presente' era isca de venda, ele deixa de ser favor — e a regra da reciprocidade não se aplica."}
+];
+
+const TAGLABEL={conceito:"Conceito",cenario:"Cenário"};
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let idx=0, score=0, answered=false;
+
+function startQuiz(){idx=0;score=0;answered=false;render();}
+
+function render(){
+  answered=false;
+  const q=QUESTIONS[idx];
+  const opts=shuffle(q.o.map((t,i)=>({t,correct:i===q.c})));
+  const card=document.getElementById('card');
+  const pct=Math.round((idx)/QUESTIONS.length*100);
+  let html=`<div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+    <div class="meta"><span>Questão ${idx+1} de ${QUESTIONS.length}</span><span>Acertos: ${score}</span></div>
+    <div class="tag ${q.t}">${TAGLABEL[q.t]}</div>
+    <div class="q">${q.p}</div><div id="opts">`;
+  opts.forEach((op)=>{html+=`<button class="opt" data-correct="${op.correct}">${op.t}</button>`;});
+  html+=`</div><div class="feedback" id="fb"></div><div class="nav" id="nav"></div>`;
+  card.innerHTML=html;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b,q));
+}
+
+function choose(btn,q){
+  if(answered)return;answered=true;
+  const correct=btn.dataset.correct==='true';
+  if(correct)score++;
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.correct==='true')b.classList.add('correct');
+    else if(b===btn)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb');
+  fb.className='feedback show '+(correct?'good':'bad');
+  fb.innerHTML=`<div class="verdict ${correct?'good':'bad'}">${correct?'Correto!':'Não foi dessa vez.'}</div>${q.e}`;
+  const nav=document.getElementById('nav');
+  const last=idx===QUESTIONS.length-1;
+  nav.innerHTML=`<button class="btn" id="next">${last?'Ver resultado':'Próxima'}</button>`;
+  document.getElementById('next').onclick=()=>{if(last)finish();else{idx++;render();}};
+}
+
+function finish(){
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let msg;
+  if(pct>=90)msg="Você reconhece as armas da persuasão à primeira vista.";
+  else if(pct>=70)msg="Muito bom — os princípios já estão bem claros para você.";
+  else if(pct>=50)msg="Bom começo. Vale revisar os princípios que escaparam.";
+  else msg="Hora de reler Cialdini e fixar os sete princípios.";
+  document.getElementById('card').innerHTML=`<div class="result">
+    <div class="scoremsg">Você acertou</div>
+    <div class="score">${score}/${QUESTIONS.length}</div>
+    <div class="scoresub">${pct}% — ${msg}</div>
+    <button class="btn ghost" id="again">Refazer o quiz</button>
+  </div>`;
+  document.getElementById('again').onclick=startQuiz;
+}
+
+startQuiz();
+</script>
+</body>
+</html>

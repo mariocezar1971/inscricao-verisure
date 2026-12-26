@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — A Arte da Guerra (Sun Tzu)</title>
+<meta name="claude:search" content="Quiz interativo e aprofundado de múltipla escolha sobre A Arte da Guerra, de Sun Tzu, em português. Cobre planejamento, cálculo e vitória antes da batalha, engano, economia de recursos, conhecer inimigo e a si mesmo, terreno, espionagem, liderança e vencer sem lutar. Mistura questões de conceito e de cenário; ao responder, mostra a resposta certa com explicação, exibe a pontuação final e permite refazer.">
+<style>
+:root{
+  --bg:#f0ecE6; --card:#ffffff; --ink:#2a241c; --muted:#6b6256;
+  --line:#e2dacb; --brand:#8a2f28; --brand-dark:#6b231d;
+  --ok:#2f6d4f; --ok-bg:#e8f0ea; --err:#a8372f; --err-bg:#f6e8e5;
+  --tagc:#8a5a1f; --tagbg:#f3eadb; --tag2c:#5a4a2f; --tag2bg:#efe9db;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#191410; --card:#241e18; --ink:#ece5da; --muted:#a79c8c;
+    --line:#39312a; --brand:#d98b7f; --brand-dark:#e6a89d;
+    --ok:#7fc3a0; --ok-bg:#1e3329; --err:#e39a92; --err-bg:#3a2320;
+    --tagc:#e0b878; --tagbg:#2c2416; --tag2c:#cdbfa6; --tag2bg:#2a241b;
+  }
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;padding:24px 16px 60px;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto}
+header{text-align:center;margin-bottom:24px}
+h1{font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.sub{color:var(--muted);font-size:15px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.progress{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:20px}
+.bar{height:100%;background:var(--brand);width:0;transition:width .3s ease}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:20px;
+  margin-bottom:12px;letter-spacing:.02em}
+.tag.conceito{color:var(--tag2c);background:var(--tag2bg)}
+.tag.cenario{color:var(--tagc);background:var(--tagbg)}
+.q{font-size:19px;font-weight:600;margin-bottom:18px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);
+  border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;
+  font-size:15.5px;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--err);background:var(--err-bg)}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:10px;font-size:14.5px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-bg);border:1px solid var(--ok)}
+.feedback.bad{background:var(--err-bg);border:1px solid var(--err)}
+.verdict{font-weight:600;margin-bottom:4px}
+.verdict.good{color:var(--ok)}.verdict.bad{color:var(--err)}
+.nav{margin-top:20px;display:flex;justify-content:flex-end}
+.btn{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:12px 24px;
+  font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s}
+.btn:hover{background:var(--brand-dark)}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.result{text-align:center}
+.score{font-size:48px;font-weight:700;color:var(--brand);margin:8px 0}
+.scoremsg{font-size:17px;margin-bottom:8px}
+.scoresub{color:var(--muted);font-size:14px;margin-bottom:24px}
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>A Arte da Guerra</h1>
+  <div class="sub">Sun Tzu — quiz de estudo</div>
+</header>
+<div class="card" id="card"></div>
+<div class="foot">Baseado em <em>A Arte da Guerra</em>, de Sun Tzu.</div>
+</div>
+<script>
+const QUESTIONS=[
+{t:"conceito",p:"Para Sun Tzu, a guerra é, antes de tudo:",o:["Um assunto de vital importância para o Estado, que exige estudo profundo","Uma questão de sorte, que pouco se pode planejar de antemão","Um esporte da nobreza, decidido pela coragem no campo"],c:0,e:"O livro abre afirmando que a guerra é de importância vital para o Estado — caminho para a sobrevivência ou a ruína — e por isso deve ser estudada a fundo."},
+{t:"conceito",p:"Quais são os cinco fatores fundamentais que Sun Tzu manda avaliar antes de guerrear?",o:["Doutrina (a causa), clima, terreno, comando e disciplina","Ouro, cavalos, armas, muralhas e navios","Religião, idioma, moeda, leis e tradição"],c:0,e:"Sun Tzu lista cinco constantes: a Doutrina (ou causa moral que une o povo ao líder), o Clima, o Terreno, o Comando e a Disciplina (organização). Vencem quem os domina."},
+{t:"conceito",p:"O que Sun Tzu quer dizer com 'toda guerra se baseia no engano'?",o:["Parecer incapaz quando capaz, e distante quando perto, para confundir o inimigo","Que mentir aos próprios soldados é a chave para mantê-los corajosos","Que vencer é impossível sem traição dentro do exército inimigo"],c:0,e:"O engano é central: quando forte, finja fraqueza; quando perto, pareça longe. Manter o inimigo desinformado sobre suas reais intenções é meio-caminho da vitória."},
+{t:"cenario",p:"Seu exército está pronto e forte, mas você finge desordem e recuo para atrair o inimigo. Que princípio aplica?",o:["O engano: mostrar fraqueza onde há força para induzir o inimigo ao erro","A economia: poupar tropas evitando qualquer movimento desnecessário","A retirada honrosa: ceder terreno sempre que o inimigo avança"],c:0,e:"Simular desordem exige disciplina perfeita. Fingir fraqueza para atrair o adversário a uma armadilha é aplicação direta do princípio do engano."},
+{t:"conceito",p:"O que Sun Tzu pensa sobre guerras longas e prolongadas?",o:["Devem ser evitadas: nenhum país se beneficiou de uma guerra que se arrasta","São as melhores, pois desgastam o inimigo até a rendição total","São indiferentes, já que o tempo não pesa sobre os recursos do Estado"],c:0,e:"A guerra consome tesouro e moral. Sun Tzu alerta que nunca houve país que lucrasse com guerra prolongada: a rapidez, mesmo imperfeita, é preferível à lentidão hábil."},
+{t:"conceito",p:"Sobre o abastecimento do exército, qual o conselho de Sun Tzu?",o:["Alimentar-se à custa do inimigo, pois suprir de casa esgota o Estado","Levar sempre de casa toda a comida, sem jamais tocar nos campos inimigos","Só atacar quem não tenha reservas, para não precisar de abastecimento"],c:0,e:"Transportar provisões a longas distâncias arruína o tesouro. O general sábio saqueia os recursos do inimigo: uma medida tomada do adversário vale muitas trazidas de casa."},
+{t:"conceito",p:"Qual a vitória suprema, segundo Sun Tzu?",o:["Vencer o inimigo sem lutar, submetendo-o sem combate","Destruir completamente o exército inimigo em batalha campal","Conquistar cem cidades em cem batalhas seguidas"],c:0,e:"'A excelência suprema não é vencer cem batalhas, mas subjugar o inimigo sem lutar.' Quebrar a resistência adversária sem combate é a maior habilidade."},
+{t:"conceito",p:"Na hierarquia de ataque de Sun Tzu, o que é melhor?",o:["Atacar a estratégia do inimigo; o pior é sitiar cidades muradas","Sitiar cidades muradas; o pior é atacar a estratégia do inimigo","Atacar sempre o exército no campo, acima de tudo"],c:0,e:"A ordem é: atacar os planos do inimigo, depois suas alianças, depois seu exército e, por último e pior, suas cidades. O cerco é o recurso extremo, caro e lento."},
+{t:"conceito",p:"Complete o princípio mais famoso: 'Conhece o teu inimigo e conhece-te a ti mesmo e...'",o:["'...em cem batalhas não correrás perigo'","'...jamais precisarás lutar de novo'","'...vencerás apenas pela metade das vezes'"],c:0,e:"Conhecendo inimigo e a si mesmo, cem batalhas não trazem perigo. Conhecendo só a si, vence-se metade; sem conhecer nenhum dos dois, perde-se sempre."},
+{t:"cenario",p:"Você conhece bem suas tropas, mas nada sabe sobre o inimigo. O que Sun Tzu prevê?",o:["Chances iguais: para cada vitória, uma derrota — você está pela metade","Vitória certa, pois conhecer a si mesmo já basta para qualquer guerra","Derrota garantida, pois ignorar o inimigo anula toda a preparação"],c:0,e:"Conhecer a si mesmo mas não o inimigo rende resultado parcial: uma vitória para cada derrota. Só o conhecimento dos dois lados dá segurança completa."},
+{t:"conceito",p:"O que significam as ideias de 'cheio' e 'vazio' (forças e fraquezas) na obra?",o:["Evitar o que o inimigo tem forte e golpear onde ele está desprevenido","Encher o próprio exército de tropas e esvaziar totalmente a retaguarda","Atacar sempre de frente o ponto mais bem defendido do inimigo"],c:0,e:"Como a água evita as alturas e corre para os vales, o exército evita a força (o cheio) e golpeia a fraqueza (o vazio). Atacar o desprevenido é a essência da manobra."},
+{t:"cenario",p:"O inimigo concentrou tropas ao norte. Pela lógica de cheio e vazio, onde você ataca?",o:["No sul, onde ele ficou desprevenido e fraco, evitando a concentração ao norte","No norte, de frente contra a maior concentração, para provar sua força","Em lugar nenhum: espera o inimigo decidir antes de qualquer movimento"],c:0,e:"Golpear onde o inimigo é forte é desperdício. Onde ele concentra forças, cria vazios noutro ponto — e é nesse vazio desprevenido que o ataque deve cair."},
+{t:"conceito",p:"Qual a vantagem de ser 'sem forma' (imprevisível), segundo Sun Tzu?",o:["Se o inimigo não sabe onde você atacará, precisa defender tudo e se enfraquece","Tropas sem forma lutam melhor por não seguirem ordem nenhuma","A imprevisibilidade só serve para esconder a covardia do general"],c:0,e:"O ápice da disposição é não ter forma visível. Sem saber onde virá o golpe, o inimigo se espalha para defender tudo — e, defendendo tudo, fica fraco em toda parte."},
+{t:"conceito",p:"A distinção entre força 'normal' (zheng) e 'extraordinária' (qi) ensina a:",o:["Fixar o inimigo com a força direta e vencer com a manobra inesperada","Usar só tropas de elite e dispensar completamente as tropas comuns","Atacar sempre pela frente, nunca pelos flancos ou pela retaguarda"],c:0,e:"A força direta prende o inimigo; a extraordinária, surpreendente, decide. As combinações entre as duas são inesgotáveis, como notas que geram melodias infinitas."},
+{t:"conceito",p:"Sun Tzu diz que os guerreiros vitoriosos primeiro vencem e depois guerreiam. O que isso significa?",o:["Garantem as condições da vitória antes de entrar em combate","Lutam primeiro e só depois decidem se valia a pena vencer","Vencem por sorte e só então planejam a próxima batalha"],c:0,e:"O vencedor cria primeiro as condições que tornam a vitória certa — e só então combate. O derrotado luta primeiro e espera vencer no meio do caos."},
+{t:"conceito",p:"Qual a atitude recomendada diante de um inimigo de temperamento colérico?",o:["Irritá-lo de propósito, pois a raiva lhe tira o juízo e o leva ao erro","Imitá-lo, respondendo à fúria com fúria ainda maior","Recuar para sempre, pois a cólera do inimigo é invencível"],c:0,e:"Entre as manobras, Sun Tzu aconselha provocar o general irascível: a ira nubla o julgamento. Explorar o temperamento do adversário é parte do cálculo."},
+{t:"conceito",p:"Por que Sun Tzu valoriza tanto o conhecimento do terreno?",o:["Porque conhecer distâncias e acidentes do terreno é meio-caminho da vitória","Porque o terreno não muda e por isso pode ser ignorado no planejamento","Porque só o terreno plano permite vencer qualquer batalha"],c:0,e:"O terreno é um dos cinco fatores. Saber o que é acessível ou encravado, distante ou próximo, alto ou baixo, e usá-lo a favor, é condição para o general vencer."},
+{t:"cenario",p:"Suas tropas entram num desfiladeiro estreito com o inimigo à frente em posição elevada. Pela obra, o que fazer?",o:["Evitar: terreno encravado e posições altas favorecem quem já as ocupa","Atacar morro acima imediatamente, pois a surpresa compensa a desvantagem","Acampar ali mesmo, pois o estreito protege seus flancos de qualquer ataque"],c:0,e:"Sun Tzu manda não atacar quem ocupa as alturas nem enfrentar quem vem de cima. Terreno estreito e desfavorável deve ser evitado, não disputado de frente."},
+{t:"conceito",p:"Como Sun Tzu descreve a relação do bom general com seus soldados?",o:["Trata-os como filhos: cuidado e disciplina juntos geram lealdade e obediência","Trata-os com puro terror, pois só o medo mantém a tropa em ordem","Mantém-se distante e indiferente, pois afeto enfraquece o comando"],c:0,e:"O general deve olhar os soldados como filhos amados — mas sem indulgência cega. Bondade e autoridade equilibradas fazem a tropa segui-lo até a morte."},
+{t:"conceito",p:"Qual a importância da espionagem (o 'conhecimento prévio') para Sun Tzu?",o:["É decisiva: o conhecimento antecipado vem de pessoas que conhecem o inimigo","É desonrosa e deve ser evitada por qualquer general de princípios","É inútil, pois o futuro não pode ser previsto por espiões"],c:0,e:"O capítulo final exalta os espiões: o conhecimento prévio não vem de deuses nem de cálculo, mas de homens que conhecem a situação inimiga. Gastar com espiões é economia."},
+{t:"conceito",p:"O que Sun Tzu recomenda sobre deixar uma rota de fuga ao inimigo cercado?",o:["Deixar uma saída: um inimigo totalmente encurralado luta até a morte, desesperado","Fechar toda saída sempre, para não deixar ninguém escapar jamais","Nunca cercar, pois o cerco é proibido em qualquer circunstância"],c:0,e:"'A um inimigo cercado, deixa uma saída.' Sem escapatória, o adversário combate com a força do desespero; uma brecha reduz sua vontade de resistir até o fim."},
+{t:"conceito",p:"Por que o general não deve guerrear movido por raiva, segundo Sun Tzu?",o:["Porque a ira passa, mas um Estado destruído não renasce, nem os mortos voltam","Porque a raiva deixa o general forte demais e cruel com o inimigo","Porque sentimentos nunca afetam decisões militares de verdade"],c:0,e:"Sun Tzu adverte o soberano: não mobilize por ira nem ataque por despeito. A fúria se desfaz, mas um reino arruinado não se refaz — a decisão exige frieza."},
+{t:"cenario",p:"Você pode vencer uma batalha, mas isso esgotaria seu exército e seu tesouro por anos. O que a obra sugere?",o:["Buscar o resultado sem esse custo: vitória que arruína o Estado não é vitória","Atacar assim mesmo, pois qualquer vitória vale qualquer preço pago","Guerrear o mais longamente possível, para garantir a destruição total"],c:0,e:"Vencer a todo custo contraria a obra: a melhor vitória preserva recursos. Subjugar sem destruir, vencer sem esgotar o Estado — esse é o objetivo verdadeiro."},
+{t:"conceito",p:"Em uma frase, qual é a lição central de A Arte da Guerra?",o:["Vencer pela inteligência e preparação, idealmente sem precisar combater","Vencer pela força bruta, destruindo tudo o que estiver pela frente","Vencer pela quantidade, reunindo sempre o maior exército possível"],c:0,e:"A obra, no fundo, não é sobre lutar, e sim sobre vencer com o mínimo de luta: planejamento, conhecimento, engano e economia superam a força bruta."}
+];
+
+const TAGLABEL={conceito:"Conceito",cenario:"Cenário"};
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let idx=0, score=0, answered=false;
+
+function startQuiz(){idx=0;score=0;answered=false;render();}
+
+function render(){
+  answered=false;
+  const q=QUESTIONS[idx];
+  const opts=shuffle(q.o.map((t,i)=>({t,correct:i===q.c})));
+  const card=document.getElementById('card');
+  const pct=Math.round((idx)/QUESTIONS.length*100);
+  let html=`<div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+    <div class="meta"><span>Questão ${idx+1} de ${QUESTIONS.length}</span><span>Acertos: ${score}</span></div>
+    <div class="tag ${q.t}">${TAGLABEL[q.t]}</div>
+    <div class="q">${q.p}</div><div id="opts">`;
+  opts.forEach((op)=>{html+=`<button class="opt" data-correct="${op.correct}">${op.t}</button>`;});
+  html+=`</div><div class="feedback" id="fb"></div><div class="nav" id="nav"></div>`;
+  card.innerHTML=html;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b,q));
+}
+
+function choose(btn,q){
+  if(answered)return;answered=true;
+  const correct=btn.dataset.correct==='true';
+  if(correct)score++;
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.correct==='true')b.classList.add('correct');
+    else if(b===btn)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb');
+  fb.className='feedback show '+(correct?'good':'bad');
+  fb.innerHTML=`<div class="verdict ${correct?'good':'bad'}">${correct?'Correto!':'Não foi dessa vez.'}</div>${q.e}`;
+  const nav=document.getElementById('nav');
+  const last=idx===QUESTIONS.length-1;
+  nav.innerHTML=`<button class="btn" id="next">${last?'Ver resultado':'Próxima'}</button>`;
+  document.getElementById('next').onclick=()=>{if(last)finish();else{idx++;render();}};
+}
+
+function finish(){
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let msg;
+  if(pct>=90)msg="Você domina a estratégia de Sun Tzu.";
+  else if(pct>=70)msg="Muito bom — os princípios já estão claros para você.";
+  else if(pct>=50)msg="Bom começo. Vale revisar os capítulos que escaparam.";
+  else msg="Hora de reler A Arte da Guerra com calma.";
+  document.getElementById('card').innerHTML=`<div class="result">
+    <div class="scoremsg">Você acertou</div>
+    <div class="score">${score}/${QUESTIONS.length}</div>
+    <div class="scoresub">${pct}% — ${msg}</div>
+    <button class="btn ghost" id="again">Refazer o quiz</button>
+  </div>`;
+  document.getElementById('again').onclick=startQuiz;
+}
+
+startQuiz();
+</script>
+</body>
+</html>
