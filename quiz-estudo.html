@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz de estudo</title>
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#eef1f4; --card:#ffffff; --ink:#20262e; --muted:#5e6670;
+  --line:#dde3e9; --brand:#5b3d8a; --brand-dark:#45306b;
+  --ok:#2f6d4f; --ok-bg:#e6f1ea; --err:#a8372f; --err-bg:#f7e8e6;
+  --tagc:#8a5a1f; --tagbg:#f3ecdc; --tag2c:#3c4a6b; --tag2bg:#e9edf5;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#13171c; --card:#1d2229; --ink:#e8ecf0; --muted:#9aa3ac;
+    --line:#2f3741; --brand:#b79be0; --brand-dark:#cab4ec;
+    --ok:#7fc3a0; --ok-bg:#1c3227; --err:#e39a92; --err-bg:#39221f;
+    --tagc:#e0b878; --tagbg:#2c2416; --tag2c:#aab8d6; --tag2bg:#1f2632;
+  }
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;padding:20px 16px 60px;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto}
+.top{margin-bottom:14px}
+.back{display:inline-block;font-size:13px;font-weight:600;color:var(--brand);text-decoration:none;
+  border:1.5px solid var(--line);border-radius:9px;padding:7px 12px}
+.back:hover{border-color:var(--brand)}
+header{text-align:center;margin:14px 0 24px}
+h1{font-size:23px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.sub{color:var(--muted);font-size:15px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.progress{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:20px}
+.bar{height:100%;background:var(--brand);width:0;transition:width .3s ease}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:20px;
+  margin-bottom:12px;letter-spacing:.02em}
+.tag.conceito{color:var(--tag2c);background:var(--tag2bg)}
+.tag.cenario{color:var(--tagc);background:var(--tagbg)}
+.q{font-size:19px;font-weight:600;margin-bottom:18px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);
+  border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;
+  font-size:15.5px;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--err);background:var(--err-bg)}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:10px;font-size:14.5px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-bg);border:1px solid var(--ok)}
+.feedback.bad{background:var(--err-bg);border:1px solid var(--err)}
+.verdict{font-weight:600;margin-bottom:4px}
+.verdict.good{color:var(--ok)}.verdict.bad{color:var(--err)}
+.nav{margin-top:20px;display:flex;justify-content:flex-end}
+.btn{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:12px 24px;
+  font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s}
+.btn:hover{background:var(--brand-dark)}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.result{text-align:center}
+.score{font-size:48px;font-weight:700;color:var(--brand);margin:8px 0}
+.scoremsg{font-size:17px;margin-bottom:8px}
+.scoresub{color:var(--muted);font-size:14px;margin-bottom:24px}
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="ferramentas.html">← Voltar ao Hub</a></div>
+  <header>
+    <h1 id="qTitle">Quiz de estudo</h1>
+    <div class="sub" id="qSub"></div>
+  </header>
+  <div class="card" id="card"></div>
+  <div class="foot" id="qFoot"></div>
+</div>
+<script src="quizzes-estudo.js"></script>
+<script>
+(function(){
+  var slug=new URLSearchParams(location.search).get("livro")||"persuasao";
+  var Q=(window.QUIZZES||{})[slug];
+  var card=document.getElementById("card");
+  if(!Q){
+    card.innerHTML='<p style="color:var(--muted)">Quiz não encontrado. <a href="ferramentas.html">Voltar ao Hub</a>.</p>';
+    return;
+  }
+  var root=document.documentElement.style;
+  if(Q.cor){ root.setProperty("--brand",Q.cor); root.setProperty("--brand-dark",Q.cor2||Q.cor); }
+  document.title="Quiz — "+Q.titulo;
+  document.getElementById("qTitle").textContent=Q.titulo;
+  document.getElementById("qSub").textContent=Q.autor+" — quiz de estudo";
+  document.getElementById("qFoot").innerHTML="Baseado em <em>"+Q.titulo+"</em>, de "+Q.autor+".";
+
+  var QUESTIONS=Q.q;
+  var TAGLABEL={conceito:"Conceito",cenario:"Cenário"};
+
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  var idx=0, score=0, answered=false;
+
+  function startQuiz(){idx=0;score=0;answered=false;render();}
+
+  function render(){
+    answered=false;
+    var q=QUESTIONS[idx];
+    var opts=shuffle(q.o.map(function(t,i){return {t:t,correct:i===q.c};}));
+    var pct=Math.round(idx/QUESTIONS.length*100);
+    var html='<div class="progress"><div class="bar" style="width:'+pct+'%"></div></div>'+
+      '<div class="meta"><span>Questão '+(idx+1)+' de '+QUESTIONS.length+'</span><span>Acertos: '+score+'</span></div>'+
+      '<div class="tag '+q.t+'">'+TAGLABEL[q.t]+'</div>'+
+      '<div class="q">'+q.p+'</div><div id="opts">';
+    opts.forEach(function(op){ html+='<button class="opt" data-correct="'+op.correct+'">'+op.t+'</button>'; });
+    html+='</div><div class="feedback" id="fb"></div><div class="nav" id="nav"></div>';
+    card.innerHTML=html;
+    var btns=document.querySelectorAll(".opt");
+    btns.forEach(function(b){ b.onclick=function(){choose(b,q);}; });
+  }
+
+  function choose(btn,q){
+    if(answered)return;answered=true;
+    var correct=btn.dataset.correct==="true";
+    if(correct)score++;
+    document.querySelectorAll(".opt").forEach(function(b){
+      b.disabled=true;
+      if(b.dataset.correct==="true")b.classList.add("correct");
+      else if(b===btn)b.classList.add("wrong");
+    });
+    var fb=document.getElementById("fb");
+    fb.className="feedback show "+(correct?"good":"bad");
+    fb.innerHTML='<div class="verdict '+(correct?"good":"bad")+'">'+(correct?"Correto!":"Não foi dessa vez.")+"</div>"+q.e;
+    var nav=document.getElementById("nav");
+    var last=idx===QUESTIONS.length-1;
+    nav.innerHTML='<button class="btn" id="next">'+(last?"Ver resultado":"Próxima")+"</button>";
+    document.getElementById("next").onclick=function(){ if(last)finish(); else{idx++;render();} };
+  }
+
+  function finish(){
+    var pct=Math.round(score/QUESTIONS.length*100);
+    var msg;
+    if(pct>=90)msg=Q.fin||"Você domina o conteúdo deste livro.";
+    else if(pct>=70)msg="Muito bom — os conceitos já estão claros para você.";
+    else if(pct>=50)msg="Bom começo. Vale revisar os pontos que escaparam.";
+    else msg="Hora de reler com calma e refazer o quiz.";
+    card.innerHTML='<div class="result">'+
+      '<div class="scoremsg">Você acertou</div>'+
+      '<div class="score">'+score+"/"+QUESTIONS.length+"</div>"+
+      '<div class="scoresub">'+pct+"% — "+msg+"</div>"+
+      '<button class="btn ghost" id="again">Refazer o quiz</button></div>';
+    document.getElementById("again").onclick=startQuiz;
+  }
+
+  startQuiz();
+})();
+</script>
+</body>
+</html>
