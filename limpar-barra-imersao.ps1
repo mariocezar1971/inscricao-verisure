@@ -1,9 +1,10 @@
 # ==========================================================================
 #  limpar-barra-imersao.ps1
 #  Remove os botoes HUB, ROTEIRO e PAINEL da barra de navegacao do topo
-#  em TODAS as paginas, MENOS na central.html (que continua com a barra
-#  completa e ja tem, no corpo, os atalhos para Hub, Roteiro e Painel).
-#  Sobe o service worker para verisure-v21 para as paginas novas propagarem.
+#  em TODAS as paginas, INCLUSIVE na central.html (que ja tem, no corpo,
+#  os atalhos para Hub, Roteiro, Painel e as demais paginas).
+#  Sobe o service worker para verisure-v22 para as paginas novas propagarem.
+#  Idempotente: pode rodar de novo sem problema (so mexe no que falta).
 #
 #  NAO mexe em marca/branding nem em nenhuma outra coisa.
 #  Rode DENTRO da pasta do app:
@@ -29,7 +30,7 @@ $rotA = '<a href="roteiro.html" style="' + $STYLE + '">' + $CLIP + ' Roteiro</a>
 $paiA = '<a href="painel-facilitador.html" id="vzPainel" style="' + $STYLE + '" title="Abre no computador do facilitador">' + $CHART + ' Painel</a>'
 
 $files = Get-ChildItem -Path . -Recurse -File -Include *.html |
-         Where-Object { $_.FullName -notmatch '\\\.git\\' -and $_.Name -ne 'central.html' }
+         Where-Object { $_.FullName -notmatch '\\\.git\\' }
 
 $changed = 0
 foreach ($f in $files) {
@@ -46,11 +47,11 @@ foreach ($f in $files) {
 $sw = Join-Path (Get-Location) 'sw.js'
 if (Test-Path $sw) {
     $o = [System.IO.File]::ReadAllText($sw, $enc)
-    $t = $o -creplace '"verisure-v\d+"', '"verisure-v21"'
-    if ($t -ne $o) { [System.IO.File]::WriteAllText($sw, $t, $enc); Write-Host "  sw.js -> verisure-v21" }
+    $t = $o -creplace '"verisure-v\d+"', '"verisure-v22"'
+    if ($t -ne $o) { [System.IO.File]::WriteAllText($sw, $t, $enc); Write-Host "  sw.js -> verisure-v22" }
 }
 
 Write-Host ""
-Write-Host ("Concluido. Paginas com a barra limpa: " + $changed + ". A Central manteve a navegacao completa.")
+Write-Host ("Concluido. Paginas com a barra limpa: " + $changed + " (inclusive a Central).")
 Write-Host "Publique com: git add -A ; git commit -m 'Barra so com Central' ; git push"
 Write-Host "Depois, no Hub/celular, toque em '~ Atualizar' (ou Ctrl+Shift+R)."

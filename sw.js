@@ -1,7 +1,7 @@
 /* Service Worker do Workshop Imersão — funcionamento offline (PWA).
    Faz cache das páginas e abre tudo sem internet. Só o "salvar na nuvem"
    (POST para o Supabase) continua precisando de rede. */
-var CACHE = "verisure-v21";
+var CACHE = "verisure-v22";
 
 /* Páginas públicas do app (as locais — central/admin/painel — ficam de fora de propósito).
    O cache é resiliente: se algum arquivo faltar, o resto é guardado mesmo assim. */
