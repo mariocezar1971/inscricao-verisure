@@ -60,11 +60,10 @@
   .dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .3s,width .3s;display:block}
   .dots i.on{background:var(--amber);width:28px;border-radius:7px}
 
-  /* coluna fixa: QR + wifi */
+  /* coluna fixa: wifi */
   .side{display:flex;flex-direction:column;gap:clamp(14px,1.8vw,22px);min-height:0}
   .card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,1.8vw,26px);text-align:center}
   .card .lab{font:700 clamp(11px,1.1vw,14px) "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
-  .qrbox{background:#fff;border-radius:16px;padding:14px;display:inline-flex;justify-content:center;align-items:center;min-height:170px;min-width:170px}
   .card .cap{margin-top:12px;font-size:clamp(14px,1.5vw,19px);color:var(--ink-2);font-weight:600}
   .wifi .lab{color:var(--amber)}
   .wifi .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line)}
@@ -100,11 +99,6 @@
     <div class="stage" id="stage"></div>
 
     <div class="side">
-      <div class="card">
-        <div class="lab">📲 Entre no app</div>
-        <div class="qrbox"><div id="qr"></div></div>
-        <div class="cap">Aponte a câmera para o <b>QR da sua mesa</b> — ou para este.</div>
-      </div>
       <div class="card wifi" id="wifiCard">
         <div class="lab">📶 Wi-Fi</div>
         <div id="wifiBody"></div>
@@ -122,7 +116,6 @@
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
   function $(id){return document.getElementById(id);}
@@ -135,13 +128,6 @@
   var SENHA  = qp("senha","");                        // senha do wi-fi
   $("ev").textContent = "Bem-vindo(a) ao " + TITULO + "!";
   $("inicio").textContent = INICIO;
-
-  /* ---- QR para o app (hub) ---- */
-  var PUB = "https://mariocezar1971.github.io/inscricao-verisure/";
-  function base(){ var local=(["localhost","127.0.0.1",""].indexOf(location.hostname)>=0||location.protocol==="file:"); return local?PUB:(location.origin+location.pathname.replace(/[^/]*$/,"")); }
-  var hubUrl = base()+"ferramentas.html";
-  try{ new QRCode($("qr"),{text:hubUrl,width:170,height:170,correctLevel:QRCode.CorrectLevel.M}); }
-  catch(e){ $("qr").textContent="(QR requer internet)"; $("qr").style.color="#333"; }
 
   /* ---- Wi-Fi ---- */
   if(WIFI){
