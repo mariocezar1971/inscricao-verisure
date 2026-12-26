@@ -60,10 +60,11 @@
   .dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .3s,width .3s;display:block}
   .dots i.on{background:var(--amber);width:28px;border-radius:7px}
 
-  /* coluna fixa: wifi */
+  /* coluna fixa: QR + wifi */
   .side{display:flex;flex-direction:column;gap:clamp(14px,1.8vw,22px);min-height:0}
   .card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,1.8vw,26px);text-align:center}
   .card .lab{font:700 clamp(11px,1.1vw,14px) "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+  .qrbox{background:#fff;border-radius:16px;padding:14px;display:inline-flex;justify-content:center;align-items:center;min-height:170px;min-width:170px}
   .card .cap{margin-top:12px;font-size:clamp(14px,1.5vw,19px);color:var(--ink-2);font-weight:600}
   .wifi .lab{color:var(--amber)}
   .wifi .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line)}
@@ -144,7 +145,8 @@
   renderWifi();
 
   /* ---- orientações de convivência (padrão; o Painel pode trocar ao vivo) ---- */
-  var ORIENT = ["Celular no silencioso","Pontualidade na volta dos intervalos","Um fala, os outros escutam","Participe — o dia é prático","Respeito e sigilo sobre o que for compartilhado"];
+  var DEFAULT_ORIENT = ["Celular no silencioso","Pontualidade na volta dos intervalos","Um fala, os outros escutam","Participe — o dia é prático","Respeito e sigilo sobre o que for compartilhado"];
+  var ORIENT = DEFAULT_ORIENT.slice();
 
   /* ---- painéis que giram ---- */
   function basePanels(){ return [
@@ -193,6 +195,7 @@
     if(typeof w.rede==="string"){ WIFI=w.rede; SENHA=(typeof w.senha==="string"?w.senha:""); renderWifi(); }
     if(Array.isArray(d.orientacoes)){
       var novo=d.orientacoes.map(String).map(function(s){return s.trim();}).filter(Boolean);
+      if(!novo.length) novo=DEFAULT_ORIENT.slice();   // lista vazia volta ao padrão
       if(novo.join("|")!==ORIENT.join("|")){ ORIENT=novo; mountStage(); }
     }
   }
