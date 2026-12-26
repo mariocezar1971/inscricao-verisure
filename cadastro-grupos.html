@@ -57,6 +57,16 @@
   .actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
   .foot{color:var(--muted);font-size:12.5px;margin-top:8px}
   .empty{color:var(--muted);text-align:center;padding:30px 10px;font-size:14px;border:1px dashed var(--line);border-radius:14px}
+  .insc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .insc .insch{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+  .insc .insch b{font-size:14px}
+  .insc select{font:inherit;font-size:13px;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--ink);max-width:160px}
+  .insc select:focus{outline:none;border-color:var(--amber)}
+  .inscchips{display:flex;flex-wrap:wrap;gap:6px}
+  .ichip{cursor:pointer;border:1px solid rgba(44,140,137,.4);background:rgba(44,140,137,.1);color:var(--teal);border-radius:16px;padding:5px 11px;font:600 13px system-ui;display:inline-flex;gap:6px;align-items:center}
+  .ichip:hover{background:rgba(44,140,137,.22)}
+  .ichip span{font-weight:800}
+  .hint2{color:var(--muted);font-size:12px;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -77,9 +87,22 @@
     <div class="fld"><label for="nger">Gerar grupos</label><input id="nger" class="n" type="number" min="1" max="30" value="6"></div>
     <button class="btn ghost sm" id="gerar">Gerar "Grupo 1…N"</button>
     <button class="btn ghost sm" id="addGrupo">+ Adicionar grupo</button>
+    <button class="btn ghost sm" id="puxar">👤 Inscritos</button>
     <span class="sp"></span>
     <button class="btn primary" id="salvar">Salvar na nuvem</button>
     <button class="btn ghost sm" id="carregar">Recarregar</button>
+  </div>
+
+  <div class="insc" id="inscPanel" hidden>
+    <div class="insch">
+      <b id="inscCount">0 inscritos</b>
+      <span class="sp"></span>
+      <label style="font-size:12px;color:var(--muted);font-weight:700;display:flex;gap:6px;align-items:center">Adicionar ao <select id="inscAlvo"></select></label>
+      <button class="btn ghost sm" id="distribuir">⤵ Distribuir todos</button>
+      <button class="btn ghost sm" id="inscFechar">✕ Fechar</button>
+    </div>
+    <div class="inscchips" id="inscChips"></div>
+    <p class="hint2">Clique num nome para adicioná-lo ao grupo selecionado · <b>Distribuir todos</b> espalha os que faltam igualmente entre os grupos. Ao final, clique em <b>Salvar na nuvem</b>.</p>
   </div>
 
   <div class="grid" id="grid"></div>
@@ -115,6 +138,7 @@
     Array.prototype.forEach.call($("grid").querySelectorAll("button[data-delm]"),function(b){ b.addEventListener("click",function(){ D.grupos[+b.dataset.delm].membros.splice(+b.dataset.mi,1); render(); }); });
     Array.prototype.forEach.call($("grid").querySelectorAll("button[data-addbtn]"),function(b){ b.addEventListener("click",function(){ addMembro(+b.dataset.addbtn); }); });
     Array.prototype.forEach.call($("grid").querySelectorAll("input[data-addm]"),function(inp){ inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); addMembro(+inp.dataset.addm); } }); });
+    if(INSCRITOS.length){ Array.prototype.forEach.call($("grid").querySelectorAll("input[data-addm]"),function(inp){ inp.setAttribute("list","inscDL"); inp.setAttribute("autocomplete","off"); }); }
   }
   function addMembro(gi){ var inp=$("grid").querySelector('input[data-addm="'+gi+'"]'); if(!inp)return; var v=inp.value.trim(); if(!v)return; if(!D.grupos[gi].membros)D.grupos[gi].membros=[]; D.grupos[gi].membros.push(v); inp.value=""; render(); var again=$("grid").querySelector('input[data-addm="'+gi+'"]'); if(again)again.focus(); }
 
@@ -140,6 +164,69 @@
       else { status("nenhum cadastro ainda — crie e salve"); render(); } });
   }
   $("carregar").addEventListener("click",carregar);
+
+  /* ---- inserir membros a partir da lista de inscrição ---- */
+  var ADMIN_API="https://ssolrvckfnchrwpnvegb.supabase.co/functions/v1/admin-inscricoes";
+  var TOKKEY="verisure_admin_token";
+  var INSCRITOS=[];
+  function getTok(){ try{ return sessionStorage.getItem(TOKKEY)||""; }catch(e){ return ""; } }
+  function setTok(t){ try{ sessionStorage.setItem(TOKKEY,t); }catch(e){} }
+  function norm(s){ return String(s==null?"":s).trim().toLowerCase(); }
+  function assignedSet(){ var s={}; D.grupos.forEach(function(g){ (g.membros||[]).forEach(function(m){ s[norm(m)]=1; }); }); return s; }
+  function ensureDL(){ var dl=$("inscDL"); if(!dl){ dl=document.createElement("datalist"); dl.id="inscDL"; document.body.appendChild(dl); }
+    dl.innerHTML=INSCRITOS.map(function(n){ return '<option value="'+n.replace(/"/g,"&quot;")+'"></option>'; }).join(""); }
+
+  function renderInsc(){
+    var asg=assignedSet();
+    var falta=INSCRITOS.filter(function(n){ return !asg[norm(n)]; });
+    $("inscCount").textContent=INSCRITOS.length+" inscrito(s) · "+falta.length+" sem grupo";
+    $("inscAlvo").innerHTML=D.grupos.map(function(g,i){ return '<option value="'+i+'">'+esc(g.nome||("Grupo "+(i+1)))+'</option>'; }).join("");
+    $("inscChips").innerHTML = falta.length
+      ? falta.map(function(n){ return '<button class="ichip" data-add="'+esc(n).replace(/"/g,"&quot;")+'">'+esc(n)+' <span>+</span></button>'; }).join("")
+      : '<span style="color:var(--muted);font-size:13px">Todos os inscritos já estão em algum grupo. 🎉</span>';
+    Array.prototype.forEach.call($("inscChips").querySelectorAll("button[data-add]"),function(b){ b.addEventListener("click",function(){ addInscrito(b.getAttribute("data-add")); }); });
+  }
+  function addInscrito(nome){
+    var gi=parseInt($("inscAlvo").value,10)||0; if(!D.grupos[gi]) return;
+    if(!D.grupos[gi].membros) D.grupos[gi].membros=[];
+    if(!D.grupos[gi].membros.some(function(m){ return norm(m)===norm(nome); })) D.grupos[gi].membros.push(nome);
+    render(); renderInsc();
+  }
+  function distribuir(){
+    if(!D.grupos.length){ alert("Crie os grupos primeiro (Gerar ou + Adicionar grupo)."); return; }
+    var asg=assignedSet();
+    var falta=INSCRITOS.filter(function(n){ return !asg[norm(n)]; });
+    if(!falta.length){ alert("Todos os inscritos já estão em algum grupo."); return; }
+    if(!confirm("Distribuir "+falta.length+" inscrito(s) igualmente entre os "+D.grupos.length+" grupo(s)?")) return;
+    falta.forEach(function(n){
+      var gi=0,min=Infinity;
+      D.grupos.forEach(function(g,i){ var c=(g.membros||[]).length; if(c<min){ min=c; gi=i; } });
+      if(!D.grupos[gi].membros) D.grupos[gi].membros=[];
+      D.grupos[gi].membros.push(n);
+    });
+    render(); renderInsc();
+  }
+  function puxarInscritos(){
+    var tok=getTok();
+    if(!tok){ tok=prompt("Cole o token de admin (o mesmo do Painel de Inscrições):",""); if(tok==null) return; tok=String(tok).trim(); if(!tok) return; setTok(tok); }
+    status("buscando inscritos…");
+    fetch(ADMIN_API,{method:"POST",headers:{"content-type":"application/json","x-admin-token":tok},body:JSON.stringify({action:"list"})})
+      .then(function(r){ if(r.status===401) throw new Error("401"); return r.json(); })
+      .then(function(o){
+        var rows=(o&&o.rows)||[]; var seen={},names=[];
+        rows.forEach(function(r){ var n=String(r&&r.nome||"").trim(); if(n && !seen[norm(n)]){ seen[norm(n)]=1; names.push(n); } });
+        names.sort(function(a,b){ return a.localeCompare(b,"pt"); });
+        INSCRITOS=names; ensureDL(); $("inscPanel").hidden=false; renderInsc(); render();
+        status(names.length+" inscrito(s) carregado(s)",true);
+      })
+      .catch(function(e){
+        if(String(e&&e.message)==="401"){ try{ sessionStorage.removeItem(TOKKEY); }catch(_){} status("token inválido",false); alert("Token inválido. Clique em 👤 Inscritos de novo e cole o token correto."); }
+        else { status("erro ao buscar inscritos",false); alert("Não consegui buscar os inscritos. Verifique a internet e tente de novo."); }
+      });
+  }
+  $("puxar").addEventListener("click",puxarInscritos);
+  $("distribuir").addEventListener("click",distribuir);
+  $("inscFechar").addEventListener("click",function(){ $("inscPanel").hidden=true; });
 
   carregar();
 </script>
